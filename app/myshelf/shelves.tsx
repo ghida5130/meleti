@@ -9,21 +9,23 @@ import plusBtn from "/public/myshelf/plus.svg";
 import bookFrontTest2 from "/public/test/frontTestImage2.jpg";
 import bookSideTest from "/public/test/sideTestImage.jpg";
 import bookInnerImage from "/public/test2.jpg";
+import DivideLine from "@/components/atoms/divideLine";
 
 export default function Shelves() {
     return (
         <div>
-            <Shelf />
-            <Shelf />
-            <Shelf />
-            <Shelf />
-            <Shelf />
+            <Shelf view="front" />
+            <Shelf view="side" />
+            <Shelf view="front" />
+            <Shelf view="side" />
+            <Shelf view="front" />
+            <Shelf view="side" />
         </div>
     );
 }
 
-const Shelf = () => {
-    // const booksArr = [0, 1, 2, 3, 4, 5, 6, 0, 1, 2, 3, 4, 5, 6, 0, 1, 2, 3, 4, 5, 6, 0, 1, 2, 3, 4, 5];
+const Shelf = ({ view }: { view: string }) => {
+    const booksArr = [0, 1, 2, 3, 4, 5, 6];
     // const booksArr = [0];
     const containerRef = useRef<HTMLUListElement>(null);
     const [isDragging, setIsDragging] = useState(false);
@@ -81,15 +83,21 @@ const Shelf = () => {
             <div className={styles.shelvesBackground}>
                 <p>읽고 싶은 책 ▶</p>
                 <ul className={styles.booksArea} ref={containerRef} onMouseDown={handleMouseDown}>
-                    <BookSideView handleClick={handleClick} />
-                    <BookFrontView handleClick={handleClick} />
+                    {view === "front"
+                        ? booksArr.map((_, idx) => {
+                              return <BookFrontView handleClick={handleClick} key={idx} />;
+                          })
+                        : booksArr.map((_, idx) => {
+                              return <BookSideView handleClick={handleClick} key={idx} />;
+                          })}
                     <button className={styles.plusBtn}>
                         {/* height 값은 현재 표시 책중 가장 긴 height값으로 지정해주는게 좋을듯 */}
                         <Image src={plusBtn} alt="plus button" width={50} />
                     </button>
                 </ul>
             </div>
-            <div className={styles.support} />
+            <DivideLine />
+            {/* <div className={styles.support} /> */}
         </>
     );
 };
