@@ -36,6 +36,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# service worker
+/public/sw.js
+
 .env
 .env.*
 !.env.example
