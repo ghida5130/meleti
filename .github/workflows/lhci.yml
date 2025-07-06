@@ -36,3 +36,5 @@ jobs:
                   LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
                   NEXT_PUBLIC_FIREBASE_API_KEY: ${{ secrets.NEXT_PUBLIC_FIREBASE_API_KEY }}
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+                  SERVER_BASE_URL: ${{secrets.SERVER_BASE_URL}}
+                  ALADIN_TTB_KEY: ${{secrets.ALADIN_TTB_KEY}}
