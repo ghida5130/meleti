@@ -18,6 +18,10 @@ import bookPageTextureImage from "/public/bookImage/bookPageTexture.jpg";
 import backEmptyImage from "/public/bookImage/backEmptyImage.jpg";
 import sideEmptyImage from "/public/bookImage/sideEmptyImage.jpg";
 import plusButtonIcon from "@/public/bookImage/plus.svg";
+import compareButtonIcon from "@/public/bookImage/compare.webp";
+import { useRouter } from "next/navigation";
+import { useUserData } from "@/hooks/redux/useUserData";
+import { useToast } from "@/hooks/redux/useToast";
 
 const RotatingBook: React.FC<{ rotationY: number; cover: string }> = ({ rotationY, cover }) => {
     const bookRef = useRef<Mesh>(null);
@@ -147,9 +151,14 @@ const Plane = () => (
     </mesh>
 );
 
-const BookImage: React.FC<{ cover: string }> = ({ cover }) => {
+const BookImage: React.FC<{ cover: string; isbn: string }> = ({ cover, isbn }) => {
     const [rotationY, setRotationY] = useState(3);
     const { setIsPopupOpen } = useBook();
+    const router = useRouter();
+    const { isLogin } = useUserData();
+    const { setToast } = useToast();
+
+    console.log(isLogin);
 
     const handleRotate = () => {
         switch (rotationY) {
@@ -209,8 +218,22 @@ const BookImage: React.FC<{ cover: string }> = ({ cover }) => {
                 >
                     <Image src={rightSideIcon} alt="right side button" width={35} priority />
                 </button>
-                <button className={`${styles.btn} ${styles.plusBtn}`} onClick={() => setIsPopupOpen(true)}>
+                <button
+                    className={`${styles.btn} ${styles.plusBtn}`}
+                    onClick={() => {
+                        if (isLogin) setIsPopupOpen(true);
+                        else setToast({ message: "로그인이 필요합니다", type: "error" });
+                    }}
+                >
                     <Image src={plusButtonIcon} alt="add my library button" width={30} priority />
+                </button>
+                <button
+                    className={`${styles.btn} ${styles.compareBtn}`}
+                    onClick={() => {
+                        router.push(`/book/compare/select?base=${isbn}`);
+                    }}
+                >
+                    <Image src={compareButtonIcon} alt="add my library button" width={30} priority />
                 </button>
             </div>
         </>

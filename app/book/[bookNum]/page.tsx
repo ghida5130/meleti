@@ -31,7 +31,7 @@ interface AladinItemLookUpType {
 }
 
 export async function generateMetadata({ params }: { params: { bookNum: string } }) {
-    const res = await fetch(`${process.env.SERVER_BASE_URL}/api/aladinItemLookUp?type=${params.bookNum}`, {
+    const res = await fetch(`${process.env.SERVER_BASE_URL}/api/books/aladin/lookup?type=${params.bookNum}`, {
         next: { revalidate: 0 },
     });
     const data: AladinItemLookUpType[] = await res.json();
@@ -64,7 +64,7 @@ export async function generateMetadata({ params }: { params: { bookNum: string }
 
 export default async function Book({ params }: { params: { bookNum: string } }) {
     const isbn13 = params.bookNum;
-    const res = await fetch(`${process.env.SERVER_BASE_URL}/api/aladinItemLookUp?type=${isbn13}`);
+    const res = await fetch(`${process.env.SERVER_BASE_URL}/api/books/aladin/lookup?type=${isbn13}`);
     let book = await res.json();
     book = book[0];
 
@@ -94,7 +94,7 @@ export default async function Book({ params }: { params: { bookNum: string } }) 
         <>
             <div className={styles.wrap}>
                 <BookProvider>
-                    <BookImage cover={book.cover} />
+                    <BookImage cover={book.cover} isbn={isbn13} />
                     <AddToLibraryPopup
                         isbn={params.bookNum}
                         title={book.title}
