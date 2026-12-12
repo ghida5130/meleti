@@ -35,9 +35,13 @@ function CompareValue({ label, value, otherValue, unit, prefix = "" }: CompareVa
 }
 
 export default function BookInfo({ book1, book2, thickness1, thickness2 }: BookInfoProps) {
+    // 두께는 소수점까지 추정한 값이므로 1mm 단위로 반올림하여 표시
+    const roundedThickness1 = thickness1 === null ? null : Math.round(thickness1);
+    const roundedThickness2 = thickness2 === null ? null : Math.round(thickness2);
+
     const columns = [
-        { book: book1, otherBook: book2, thickness: thickness1, otherThickness: thickness2 },
-        { book: book2, otherBook: book1, thickness: thickness2, otherThickness: thickness1 },
+        { book: book1, otherBook: book2, thickness: roundedThickness1, otherThickness: roundedThickness2 },
+        { book: book2, otherBook: book1, thickness: roundedThickness2, otherThickness: roundedThickness1 },
     ];
     const [firstColumn, secondColumn] = columns.map(({ book, otherBook, thickness, otherThickness }) => (
         <article className={styles.bookCol} key={book.itemId}>

@@ -38,6 +38,11 @@ function toBookshelfBook(book: UsersBookInfo): BookshelfBook | null {
     };
 }
 
+// 두께를 화면에 표시할 값으로 변환 (소수점까지 저장된 값이므로 1mm 단위로 반올림, 알 수 없으면 "-")
+function formatThickness(thickness: number | null): string {
+    return thickness === null ? "-" : String(Math.round(thickness));
+}
+
 export default function BookshelfPage() {
     const { isDemo } = useUserData();
     const { setToast } = useToast();
@@ -232,7 +237,7 @@ export default function BookshelfPage() {
                             <p>{selectedBook.title}</p>
                             <p>
                                 가로 {selectedBook.size.width} × 세로 {selectedBook.size.height} × 두께 약{" "}
-                                {selectedBook.size.thickness}mm
+                                {formatThickness(selectedBook.size.thickness)}mm
                             </p>
                             <p>
                                 {selectedBook.totalPages}쪽 · {selectedBook.status}
@@ -287,7 +292,8 @@ export default function BookshelfPage() {
                             <h3>
                                 {shelfIndex + 1}단{" "}
                                 <span>
-                                    {shelf.books.length}권 · 두께 합 {getShelfThickness(shelf.books)} / {MAX_SHELF_INNER_WIDTH}mm
+                                    {shelf.books.length}권 · 두께 합 {Math.round(getShelfThickness(shelf.books))} /{" "}
+                                    {MAX_SHELF_INNER_WIDTH}mm
                                 </span>
                             </h3>
                             {shelf.books.length === 0 && <p className={styles.guide}>꽂힌 책이 없습니다.</p>}
@@ -302,7 +308,8 @@ export default function BookshelfPage() {
                                             <div className={styles.selectedText}>
                                                 <p>{book.title}</p>
                                                 <p>
-                                                    세로 {book.size.height}mm · 두께 약 {book.size.thickness}mm
+                                                    세로 {book.size.height}mm · 두께 약{" "}
+                                                    {formatThickness(book.size.thickness)}mm
                                                 </p>
                                             </div>
                                             <button

@@ -7,15 +7,15 @@ export function getDemoBooks(): UsersBookInfo[] {
     const month = today.getMonth();
     const day = Math.min(today.getDate(), 20);
     const completedBooks = [
-        { id: "176787", isbn13: "9788937460449", title: "데미안", totalPages: 239, size: { width: 132, height: 225, thickness: 11 }, monthsAgo: 0 },
-        { id: "257435", isbn13: "9788937460586", title: "싯다르타", totalPages: 240, size: { width: 148, height: 210, thickness: 11 }, monthsAgo: 0 },
-        { id: "17352", isbn13: "9788937460050", title: "동물농장", totalPages: 184, size: { width: 132, height: 225, thickness: 10 }, monthsAgo: 1 },
-        { id: "2950700", isbn13: "9788937461798", title: "브람스를 좋아하세요...", totalPages: 160, size: { width: 132, height: 224, thickness: 10 }, monthsAgo: 2 },
-        { id: "8759796", isbn13: "9788998441012", title: "모순", totalPages: 308, size: { width: 128, height: 188, thickness: 16 }, monthsAgo: 2 },
-        { id: "44499829", isbn13: "9788937434488", title: "노르웨이의 숲", totalPages: 572, size: { width: 127, height: 188, thickness: 34 }, monthsAgo: 3 },
-        { id: "3239082", isbn13: "9788970128337", title: "달리기를 말할 때 내가 하고 싶은 이야기", totalPages: 280, size: { width: 142, height: 200, thickness: 21 }, monthsAgo: 4 },
-        { id: "25666436", isbn13: "9788972757719", title: "직업으로서의 소설가", totalPages: 336, size: { width: 136, height: 194, thickness: 22 }, monthsAgo: 4 },
-        { id: "122090075", isbn13: "9788954699075", title: "도시와 그 불확실한 벽", totalPages: 768, size: { width: 128, height: 188, thickness: 41 }, monthsAgo: 5 },
+        { id: "176787", isbn13: "9788937460449", title: "데미안", totalPages: 239, size: { width: 132, height: 225, thickness: 10.88 }, monthsAgo: 0 },
+        { id: "257435", isbn13: "9788937460586", title: "싯다르타", totalPages: 240, size: { width: 148, height: 210, thickness: 11.38 }, monthsAgo: 0 },
+        { id: "17352", isbn13: "9788937460050", title: "동물농장", totalPages: 184, size: { width: 132, height: 225, thickness: 9.75 }, monthsAgo: 1 },
+        { id: "2950700", isbn13: "9788937461798", title: "브람스를 좋아하세요...", totalPages: 160, size: { width: 132, height: 224, thickness: 9.52 }, monthsAgo: 2 },
+        { id: "8759796", isbn13: "9788998441012", title: "모순", totalPages: 308, size: { width: 128, height: 188, thickness: 16.14 }, monthsAgo: 2 },
+        { id: "44499829", isbn13: "9788937434488", title: "노르웨이의 숲", totalPages: 572, size: { width: 127, height: 188, thickness: 34.47 }, monthsAgo: 3 },
+        { id: "3239082", isbn13: "9788970128337", title: "달리기를 말할 때 내가 하고 싶은 이야기", totalPages: 280, size: { width: 142, height: 200, thickness: 20.67 }, monthsAgo: 4 },
+        { id: "25666436", isbn13: "9788972757719", title: "직업으로서의 소설가", totalPages: 336, size: { width: 136, height: 194, thickness: 22.47 }, monthsAgo: 4 },
+        { id: "122090075", isbn13: "9788954699075", title: "도시와 그 불확실한 벽", totalPages: 768, size: { width: 128, height: 188, thickness: 41.36 }, monthsAgo: 5 },
     ];
     // size: 책 크기 (단위: mm, thickness는 책등 이미지 비율로 추정한 두께)
     // YES24 표지 이미지 URL
@@ -55,7 +55,7 @@ export function getDemoBooks(): UsersBookInfo[] {
             status: "읽는 중인 책",
             title: "가호",
             totalPages: 376,
-            size: { width: 128, height: 188, thickness: 24 },
+            size: { width: 128, height: 188, thickness: 23.97 },
         },
         {
             id: "197648352",
@@ -69,7 +69,7 @@ export function getDemoBooks(): UsersBookInfo[] {
             status: "읽고 싶은 책",
             title: "서늘한 대화",
             totalPages: 432,
-            size: { width: 140, height: 210, thickness: 20 },
+            size: { width: 140, height: 210, thickness: 19.95 },
         },
         // 책장 성능 확인용 도서
         ...bookshelfTestBooks.map((book) => ({

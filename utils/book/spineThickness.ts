@@ -21,6 +21,7 @@ export function loadSpineRatio(sideCover: string): Promise<number | null> {
 /**
  * 책 세로 길이와 책등 이미지 비율로 두께를 추정하여 반환
  * - YES24 두께 값은 실제보다 크게 들어오는 경우가 많아 사용하지 않음
+ * - 얇은 책은 1mm 차이로도 책등 이미지가 늘어나 보이므로 반올림하지 않음 (화면에 표시할 때 반올림)
  *
  * @param height 책 세로 길이 (단위: mm)
  * @param spineRatio 책등 이미지의 가로/세로 비율
@@ -28,5 +29,5 @@ export function loadSpineRatio(sideCover: string): Promise<number | null> {
  */
 export function estimateThickness(height: number | null, spineRatio: number | null | undefined): number | null {
     if (height === null || !spineRatio) return null;
-    return Math.round(height * spineRatio);
+    return height * spineRatio;
 }

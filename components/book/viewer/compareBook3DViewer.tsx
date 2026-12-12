@@ -127,7 +127,7 @@ const SizeLabel = ({ book, x, z }: { book: CompareBook; x: number; z: number }) 
     <Html center position={[x, -1.35, z]} zIndexRange={[1, 0]} className={styles.sizeLabel}>
         <p>세로 {book.height}mm</p>
         <p>가로 {book.width}mm</p>
-        <p>두께 약 {book.thickness}mm</p>
+        <p>두께 약 {Math.round(book.thickness)}mm</p>
     </Html>
 );
 
