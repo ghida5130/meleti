@@ -57,3 +57,70 @@
     bottom: 75px;
     right: 15px;
 }
+
+// 3D 뷰어 위의 선택 버튼 (책 배치 방식, 책장 재질)
+.viewTabs {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    padding: 3px;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 100px;
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.viewTab {
+    padding: 5px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #555;
+    border-radius: 100px;
+    white-space: nowrap;
+}
+
+.viewTabActive {
+    background: white;
+    color: black;
+}
+
+// 책장에서 확대할 단을 고르는 버튼 (위에서부터 1단)
+.shelfTabs {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    padding: 3px;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 18px;
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    .viewTab {
+        padding: 7px 10px;
+    }
+}
+
+// 도서 비교 화면의 크기 라벨
+.sizeLabel,
+.diffLabel {
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: center;
+    white-space: nowrap;
+    border-radius: 10px;
+    pointer-events: none;
+}
+
+.sizeLabel {
+    color: #333;
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.diffLabel {
+    color: white;
+    background: rgb(60, 133, 228);
+}

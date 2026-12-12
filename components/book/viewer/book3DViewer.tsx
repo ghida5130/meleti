@@ -7,6 +7,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Mesh, MathUtils, Texture, TextureLoader } from "three";
 import styles from "./bookImage.module.scss";
+import { TEXTURE_ANISOTROPY } from "./bookMesh";
 import { useBook } from "@/providers/BookContext";
 
 // public
@@ -108,6 +109,9 @@ const RotatingBook = ({
                 loadSideTexture(sideCover), // 좌측
                 loader.loadAsync(bookPageTextureImage.src), // 흰색 텍스처 (기본)
             ]);
+            [coverTexture, backCoverTexture, side.texture, white].forEach((texture) => {
+                texture.anisotropy = TEXTURE_ANISOTROPY;
+            });
             return {
                 cover: coverTexture,
                 backCover: backCoverTexture,
@@ -141,12 +145,13 @@ const RotatingBook = ({
         <>
             <mesh ref={bookRef} position={[0, 0, 0]} castShadow>
                 <boxGeometry args={[bookDepth, convertedHeight, convertedWidth]} /> {/* 책 크기 */}
-                <meshBasicMaterial attach="material-0" map={loadedTextures.cover} /> {/* 앞면 */}
-                <meshBasicMaterial attach="material-1" map={loadedTextures.backCover} /> {/* 뒷면 */}
-                <meshBasicMaterial attach="material-2" map={loadedTextures.white} /> {/* 윗면 */}
-                <meshBasicMaterial attach="material-3" map={loadedTextures.white} /> {/* 아랫면 */}
-                <meshBasicMaterial attach="material-4" map={loadedTextures.left} /> {/* 좌측 */}
-                <meshBasicMaterial attach="material-5" map={loadedTextures.white} /> {/* 우측 */}
+                {/* toneMapped={false}: 화면 전체에 적용되는 색 보정을 끄고 이미지의 색을 그대로 표시 */}
+                <meshBasicMaterial attach="material-0" map={loadedTextures.cover} toneMapped={false} /> {/* 앞면 */}
+                <meshBasicMaterial attach="material-1" map={loadedTextures.backCover} toneMapped={false} /> {/* 뒷면 */}
+                <meshBasicMaterial attach="material-2" map={loadedTextures.white} toneMapped={false} /> {/* 윗면 */}
+                <meshBasicMaterial attach="material-3" map={loadedTextures.white} toneMapped={false} /> {/* 아랫면 */}
+                <meshBasicMaterial attach="material-4" map={loadedTextures.left} toneMapped={false} /> {/* 좌측 */}
+                <meshBasicMaterial attach="material-5" map={loadedTextures.white} toneMapped={false} /> {/* 우측 */}
             </mesh>
         </>
     );
@@ -215,7 +220,7 @@ export default function Book3DViewer({
     return (
         <>
             <div className={styles.wrap}>
-                <Canvas camera={{ position: [24, 0, 0], fov: 13 }} dpr={[1, 1.5]} shadows frameloop="demand">
+                <Canvas camera={{ position: [24, 0, 0], fov: 13 }} dpr={[1, 3]} shadows frameloop="demand">
                     <ambientLight intensity={0.5} />
                     <spotLight
                         position={[20, 3, 3]}

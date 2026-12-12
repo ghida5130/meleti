@@ -1,0 +1,100 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+// types
+import type { Yes24ItemLookupType } from "@/app/api/books/yes24/lookup/route";
+
+// hooks & utils
+import { estimateThickness, loadSpineRatio } from "@/utils/book/spineThickness";
+import { toXLImageUrl } from "@/utils/book/toXLImageUrl";
+
+// components
+import CompareBook3DViewer from "@/components/book/viewer/compareBook3DViewer";
+import BookImageError from "@/components/book/viewer/bookImageError";
+import BookInfo from "./bookInfo";
+
+// 책등 이미지의 가로/세로 비율
+// - undefined: 확인 중
+// - null: 책등 이미지 없음
+type SpineRatio = number | null | undefined;
+
+type BookCompareProps = {
+    book1: Yes24ItemLookupType;
+    book2: Yes24ItemLookupType;
+};
+
+// 책등 이미지를 불러와 가로/세로 비율을 반환
+function useSpineRatio(sideCover: string): SpineRatio {
+    const [spineRatio, setSpineRatio] = useState<SpineRatio>(undefined);
+
+    useEffect(() => {
+        let isCanceled = false;
+        loadSpineRatio(sideCover).then((ratio) => {
+            if (!isCanceled) setSpineRatio(ratio);
+        });
+
+        return () => {
+            isCanceled = true;
+        };
+    }, [sideCover]);
+
+    return spineRatio;
+}
+
+export default function BookCompare({ book1, book2 }: BookCompareProps) {
+    const spineRatio1 = useSpineRatio(book1.sideCover);
+    const spineRatio2 = useSpineRatio(book2.sideCover);
+
+    const thickness1 = estimateThickness(book1.size.height, spineRatio1);
+    const thickness2 = estimateThickness(book2.size.height, spineRatio2);
+
+    const renderViewer = () => {
+        if (spineRatio1 === undefined || spineRatio2 === undefined) {
+            return <BookImageError message="책 크기를 확인하는 중입니다." />;
+        }
+
+        const { width: width1, height: height1 } = book1.size;
+        const { width: width2, height: height2 } = book2.size;
+
+        // 두 책 중 하나라도 가로, 세로, 두께를 알 수 없으면 비교 불가
+        if (
+            width1 === null ||
+            height1 === null ||
+            thickness1 === null ||
+            width2 === null ||
+            height2 === null ||
+            thickness2 === null
+        ) {
+            return <BookImageError message="크기 정보가 부족해 두 책을 비교할 수 없습니다." />;
+        }
+
+        return (
+            <CompareBook3DViewer
+                book1={{
+                    cover: toXLImageUrl(book1.cover),
+                    sideCover: toXLImageUrl(book1.sideCover),
+                    backCover: toXLImageUrl(book1.backCover),
+                    width: width1,
+                    height: height1,
+                    thickness: thickness1,
+                }}
+                book2={{
+                    cover: toXLImageUrl(book2.cover),
+                    sideCover: toXLImageUrl(book2.sideCover),
+                    backCover: toXLImageUrl(book2.backCover),
+                    width: width2,
+                    height: height2,
+                    thickness: thickness2,
+                }}
+            />
+        );
+    };
+
+    return (
+        <div>
+            {renderViewer()}
+            <BookInfo book1={book1} book2={book2} thickness1={thickness1} thickness2={thickness2} />
+        </div>
+    );
+}

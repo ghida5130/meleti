@@ -2,8 +2,7 @@ import { notFound } from "next/navigation";
 import { Yes24ItemLookupType } from "@/app/api/books/yes24/lookup/route";
 
 // components
-import CompareBook3DViewer from "@/components/book/viewer/compareBook3DViewer";
-import BookInfo from "@/components/book/compare/bookInfo";
+import BookCompare from "@/components/book/compare/bookCompare";
 
 export default async function BookComparePage({ itemIdPair }: { itemIdPair: string }) {
     const [itemId1, itemId2] = itemIdPair.split("_");
@@ -23,10 +22,5 @@ export default async function BookComparePage({ itemIdPair }: { itemIdPair: stri
     const book1 = (await res1.json()) as Yes24ItemLookupType;
     const book2 = (await res2.json()) as Yes24ItemLookupType;
 
-    return (
-        <div>
-            <CompareBook3DViewer book1={book1} book2={book2} />
-            <BookInfo book1={book1} book2={book2} />
-        </div>
-    );
+    return <BookCompare book1={book1} book2={book2} />;
 }
