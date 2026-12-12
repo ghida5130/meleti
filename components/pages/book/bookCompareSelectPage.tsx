@@ -6,12 +6,12 @@ import styles from "./bookCompareSelectPage.module.scss";
 import Image from "next/image";
 
 // types
-import { AladinItemLookupType } from "@/app/api/books/aladin/lookup/route";
+import { Yes24ItemLookupType } from "@/app/api/books/yes24/lookup/route";
+import { Yes24SearchResultType } from "@/types/yes24";
 
 // hooks & utils
 import { useToast } from "@/hooks/redux/useToast";
 import { usePublicGetQuery } from "@/hooks/queries/usePublicGetQuery";
-import { splitBookTitle } from "@/utils/book/splitBookTitle";
 
 // components
 import Loading from "@/app/loading";
@@ -20,38 +20,25 @@ import Loading from "@/app/loading";
 import searchBtn from "@/public/ui/searchBtn.svg";
 import emptyBookIcon from "@/public/bookImage/compare.webp";
 
-interface AladinSearchResultType {
-    customerReviewRank: number;
-    title: string;
-    author: string;
-    publisher: string;
-    pubDate: string;
-    priceStandard: string;
-    priceSales: string;
-    cover: string;
-    isbn13: string;
-    [key: string]: unknown;
-}
-
-export default function BookCompareSelectPage({ baseIsbn }: { baseIsbn: string | null }) {
+export default function BookCompareSelectPage({ baseItemId }: { baseItemId: string | null }) {
     const router = useRouter();
     const { setToast } = useToast();
     const [searchKeyword, setSearchKeyword] = useState("");
-    const [searchResult, setSearchResult] = useState<AladinSearchResultType[] | []>([]);
+    const [searchResult, setSearchResult] = useState<Yes24SearchResultType[] | []>([]);
     const [selectedBookTitle, setSelectedBookTitle] = useState("-");
     const [selectedBookCover, setSelectedBookCover] = useState<string | null>(null);
-    const [selectedBookIsbn, setSelectedBookIsbn] = useState<string | null>(null);
+    const [selectedBookItemId, setSelectedBookItemId] = useState<number | null>(null);
 
-    // 사용자가 초기 선택한 도서 isbn으로 도서 정보 API 요청
+    // 사용자가 초기 선택한 도서 itemId로 도서 정보 API 요청
     const {
         data: baseData,
         isLoading: isBaseLoading,
         error: baseError,
-    } = usePublicGetQuery<AladinItemLookupType>(`/api/books/aladin/lookup?type=${baseIsbn}`);
+    } = usePublicGetQuery<Yes24ItemLookupType>(`/api/books/yes24/lookup?itemId=${baseItemId}`);
 
     // 검색 버튼 입력시 searchKeyword로 검색 결과 API 요청
-    const { isFetching: isSearchLoading, refetch: refetchSearch } = usePublicGetQuery<AladinSearchResultType[]>(
-        `/api/books/aladin/search?query=${searchKeyword}`,
+    const { isFetching: isSearchLoading, refetch: refetchSearch } = usePublicGetQuery<Yes24SearchResultType[]>(
+        `/api/books/yes24/search?query=${searchKeyword}`,
         {
             enabled: false,
         }
@@ -66,8 +53,8 @@ export default function BookCompareSelectPage({ baseIsbn }: { baseIsbn: string |
 
     // 비교 버튼 누르면 compare 페이지로 이동
     const handleCompare = () => {
-        if (baseIsbn && selectedBookIsbn) {
-            router.push(`/book/compare/${baseIsbn}_${selectedBookIsbn}`);
+        if (baseItemId && selectedBookItemId) {
+            router.push(`/book/compare/${baseItemId}_${selectedBookItemId}`);
         } else {
             setToast({ message: "비교할 책을 선택해주세요.", type: "error" });
         }
@@ -116,8 +103,8 @@ export default function BookCompareSelectPage({ baseIsbn }: { baseIsbn: string |
                     <p className={styles.selectedBookText}>{selectedBookTitle}</p>
                 </div>
             </div>
-            <button onClick={handleCompare} className={`${styles.compareBtn} ${selectedBookIsbn && styles.bgBluePink}`}>
-                {selectedBookIsbn ? "선택 완료" : "비교할 도서 선택"}
+            <button onClick={handleCompare} className={`${styles.compareBtn} ${selectedBookItemId && styles.bgBluePink}`}>
+                {selectedBookItemId ? "선택 완료" : "비교할 도서 선택"}
             </button>
             <div className={styles.searchArea}>
                 <input
@@ -143,22 +130,21 @@ export default function BookCompareSelectPage({ baseIsbn }: { baseIsbn: string |
                 ) : searchResult.length ? (
                     <div className={styles.resultGrid}>
                         {searchResult.map((val) => {
-                            const [title] = splitBookTitle("val.title", "");
                             return (
                                 <button
                                     onClick={() => {
                                         setSelectedBookTitle(val.title);
                                         setSelectedBookCover(val.cover);
-                                        setSelectedBookIsbn(val.isbn13);
+                                        setSelectedBookItemId(val.itemId);
                                         scrollToTop();
                                     }}
                                     className={styles.resultItemButton}
-                                    key={val.title}
+                                    key={val.itemId}
                                 >
                                     <div className={styles.resultImageArea}>
                                         <Image
                                             src={val.cover}
-                                            alt={title}
+                                            alt={val.title}
                                             fill
                                             sizes="100px"
                                             style={{ objectFit: "contain" }}

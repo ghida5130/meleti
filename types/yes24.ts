@@ -1,0 +1,48 @@
+// YES24 Open API 도서 응답 중 서비스에서 사용하는 필드
+// - subTitle 이하 필드는 detail=Y로 요청했을 때만 내려옴
+export interface Yes24GoodsInfo {
+    itemId: number;
+    title: string;
+    author: string;
+    goodsSortNm: string;
+    publisher: string;
+    isbn13: string;
+    shopPrice: number;
+    salePrice: number;
+    publishDate: string;
+    cover: string;
+    sideCover: string;
+    backCover: string;
+    link: string;
+    contentDetail: {
+        bookIntroduction: string | null;
+    } | null;
+    subTitle?: string;
+    pages?: number | null;
+    weight?: number | null;
+    width?: number | null;
+    length?: number | null;
+    height?: number | null;
+    starScore?: number;
+}
+
+// 도서 목록 (베스트셀러, 신간, 스테디셀러)
+export interface Yes24ItemsType {
+    itemId: number;
+    title: string;
+    author: string;
+    cover: string;
+}
+
+// 도서 검색 결과
+export interface Yes24SearchResultType {
+    itemId: number;
+    title: string;
+    author: string;
+    publisher: string;
+    publishDate: string;
+    shopPrice: number;
+    salePrice: number;
+    starScore: number;
+    cover: string;
+}

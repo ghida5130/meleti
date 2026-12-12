@@ -16,7 +16,7 @@ const nextConfig = {
         remotePatterns: [
             {
                 protocol: "https",
-                hostname: "image.aladin.co.kr",
+                hostname: "image.yes24.com",
             },
             {
                 protocol: "https",

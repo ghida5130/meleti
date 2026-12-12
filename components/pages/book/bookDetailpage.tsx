@@ -1,7 +1,8 @@
 import styles from "@/components/book/book.module.scss";
 import Image from "next/image";
-import { AladinItemLookupType } from "@/app/api/books/aladin/lookup/route";
-import { splitBookTitle } from "@/utils/book/splitBookTitle";
+import { notFound } from "next/navigation";
+import { Yes24ItemLookupType } from "@/app/api/books/yes24/lookup/route";
+import { parseAuthorNames } from "@/utils/book/parseAuthorNames";
 import { BookProvider } from "../../../providers/BookContext";
 
 // image
@@ -17,52 +18,59 @@ import AddToLibraryPopup from "@/components/book/popup/AddToLibraryPopup";
 import Book3DViewer from "@/components/book/viewer/book3DViewer";
 
 export default async function BookDetailPage({ bookNum }: { bookNum: string }) {
-    const isbn13 = bookNum;
-    const res = await fetch(`${process.env.SERVER_BASE_URL}/api/books/aladin/lookup?type=${isbn13}`, {
+    const res = await fetch(`${process.env.SERVER_BASE_URL}/api/books/yes24/lookup?itemId=${bookNum}`, {
         next: { revalidate: 0 },
     });
-    const book = (await res.json()) as AladinItemLookupType;
+    if (!res.ok) notFound();
 
-    const [title, subtitle] = splitBookTitle(book.title, book.subInfo.subTitle ?? "");
+    const book = (await res.json()) as Yes24ItemLookupType;
 
     // json-LD
     const jsonLD = {
         "@context": "https://schema.org",
         "@type": "Book",
-        "name": title,
-        "alternativeHeadline": subtitle || undefined,
+        "name": book.title,
+        "alternativeHeadline": book.subTitle || undefined,
         "inLanguage": "ko",
-        "author": {
+        "author": parseAuthorNames(book.author).map((name) => ({
             "@type": "Person",
-            "name": book.author,
-        },
+            "name": name,
+        })),
         "publisher": {
             "@type": "Organization",
             "name": book.publisher,
         },
-        "datePublished": book.pubDate,
-        "isbn": book.isbn13,
+        "datePublished": book.publishDate,
+        "isbn": book.isbn13 ?? undefined,
         "description": book.description,
         "image": book.cover,
-        "genre": book.categoryName,
-        "numberOfPages": book.subInfo.itemPage,        "url": `https://meleti-sigma.vercel.app/book/${bookNum}`,
+        "genre": book.goodsSortNm,
+        "numberOfPages": book.pages ?? undefined,
+        "url": `https://meleti-sigma.vercel.app/book/${bookNum}`,
     };
 
     return (
         <>
             <div className={styles.wrap}>
                 <BookProvider>
-                    <Book3DViewer cover={book.cover} isbn={isbn13} packing={book.subInfo.packing} />
+                    <Book3DViewer
+                        itemId={bookNum}
+                        cover={book.cover}
+                        sideCover={book.sideCover}
+                        backCover={book.backCover}
+                        size={book.size}
+                    />
                     <AddToLibraryPopup
-                        isbn={bookNum}
-                        title={title}
-                        totalPages={book.subInfo.itemPage}
+                        itemId={bookNum}
+                        isbn13={book.isbn13}
+                        title={book.title}
+                        totalPages={book.pages ?? 0}
                         cover={book.cover}
                     />
                 </BookProvider>
                 <section className={styles.basicInfoArea}>
-                    <h1 style={{ fontSize: "25px", fontWeight: "600" }}>{title}</h1>
-                    {subtitle && <h2 style={{ fontSize: "20px" }}>{subtitle}</h2>}
+                    <h1 style={{ fontSize: "25px", fontWeight: "600" }}>{book.title}</h1>
+                    {book.subTitle && <h2 style={{ fontSize: "20px" }}>{book.subTitle}</h2>}
                     <p>
                         <Image
                             src={authorIcon}
@@ -81,19 +89,25 @@ export default async function BookDetailPage({ bookNum }: { bookNum: string }) {
                             style={{ display: "inline-block" }}
                             priority
                         />
-                        <span className={styles.publisher}>&nbsp;{book.publisher}</span> | {book.pubDate}
+                        <span className={styles.publisher}>&nbsp;{book.publisher}</span> | {book.publishDate}
                     </p>
                     <p>
                         <Image src={pagesIcon} alt="pageIcon" width={14} style={{ display: "inline-block" }} priority />
-                        &nbsp;{book.subInfo.itemPage} 페이지
+                        &nbsp;{book.pages ?? "-"} 페이지
                     </p>
                 </section>
                 <DivideLine />
                 <section className={styles.infoArea}>
                     <SectionTitle title="• 카테고리" />
-                    <p>{book.categoryName}</p>
+                    <p>{book.goodsSortNm}</p>
                     <SectionTitle title="• 책 소개" />
-                    <p style={{ lineHeight: "1.5" }}>{book.description}</p>
+                    <p style={{ lineHeight: "1.5", whiteSpace: "pre-line" }}>{book.description}</p>
+                    <p style={{ fontSize: "14px" }}>
+                        도서 정보 제공: YES24 |{" "}
+                        <a href={book.link} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline" }}>
+                            YES24에서 보기
+                        </a>
+                    </p>
                 </section>
                 <DivideLine />
                 <section className={styles.quotesArea}>

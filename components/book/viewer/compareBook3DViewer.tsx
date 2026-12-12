@@ -16,9 +16,8 @@ import backEmptyImage from "@/public/bookImage/backEmptyImage.webp";
 import sideEmptyImage from "@/public/bookImage/sideEmptyImage.webp";
 
 // hooks & utils
-import { generateBookCoverUrl } from "@/utils/book/generateBookCoverUrl";
 import { calculateCompareBookSize } from "@/utils/book/calculateCompareBookSize";
-import type { AladinItemLookupType } from "@/app/api/books/aladin/lookup/route";
+import type { Yes24ItemLookupType } from "@/app/api/books/yes24/lookup/route";
 
 // components
 import BookImageError from "./bookImageError";
@@ -26,19 +25,21 @@ import BookImageError from "./bookImageError";
 type RotatingBookType = {
     rotationY: number;
     cover: string;
+    sideCover: string;
+    backCover: string;
     width: number;
     height: number;
     depth: number;
 };
 
+type CompareBook = Pick<Yes24ItemLookupType, "cover" | "sideCover" | "backCover" | "size">;
+
 type CompareBook3DViewerProps = {
-    cover1: string;
-    cover2: string;
-    packing1: AladinItemLookupType["subInfo"]["packing"] | undefined;
-    packing2: AladinItemLookupType["subInfo"]["packing"] | undefined;
+    book1: CompareBook;
+    book2: CompareBook;
 };
 
-const RotatingBook = ({ rotationY, cover, width, height, depth }: RotatingBookType) => {
+const RotatingBook = ({ rotationY, cover, sideCover, backCover, width, height, depth }: RotatingBookType) => {
     const bookRef = useRef<Mesh>(null);
     const { invalidate } = useThree();
 
@@ -69,9 +70,6 @@ const RotatingBook = ({ rotationY, cover, width, height, depth }: RotatingBookTy
         white: Texture;
     } | null>(null);
 
-    // 책 표지, 옆면, 뒷면 이미지 가져오기 (URL)
-    const { coverImage: front, sideImage: side, backImage: back } = generateBookCoverUrl(cover);
-
     const textures = useMemo(() => {
         const loader = new TextureLoader();
 
@@ -86,20 +84,29 @@ const RotatingBook = ({ rotationY, cover, width, height, depth }: RotatingBookTy
             });
         };
 
+        // YES24는 옆면 이미지가 없으면 표지 비율의 대체 이미지를 내려주므로
+        // 세로로 긴 이미지가 아니면 기본 옆면 이미지 사용
+        const loadSideTexture = async (url: string): Promise<Texture> => {
+            const texture = await loadTexture(url, sideEmptyImage.src);
+            const image: HTMLImageElement | undefined = texture.image;
+            if (!image || image.width * 2 < image.height) return texture;
+            return loader.loadAsync(sideEmptyImage.src);
+        };
+
         const loadAllTextures = async () => {
-            const [cover, backCover, left, white] = await Promise.all([
-                loadTexture(front, backEmptyImage.src), // 앞면
-                loadTexture(back, backEmptyImage.src), // 뒷면
-                loadTexture(side, sideEmptyImage.src), // 좌측
+            const [coverTexture, backCoverTexture, left, white] = await Promise.all([
+                loadTexture(cover, backEmptyImage.src), // 앞면
+                loadTexture(backCover, backEmptyImage.src), // 뒷면
+                loadSideTexture(sideCover), // 좌측
                 loader.loadAsync(bookPageTextureImage.src), // 흰색 텍스처 (기본)
             ]);
-            return { cover, backCover, left, white };
+            return { cover: coverTexture, backCover: backCoverTexture, left, white };
         };
 
         const texturesPromise = loadAllTextures();
 
         return texturesPromise;
-    }, [front, back, side]);
+    }, [cover, backCover, sideCover]);
 
     useEffect(() => {
         textures.then((loadedTextures) => {
@@ -137,7 +144,7 @@ const Plane = () => (
     </mesh>
 );
 
-export default function CompareBook3DViewer({ cover1, cover2, packing1, packing2 }: CompareBook3DViewerProps) {
+export default function CompareBook3DViewer({ book1, book2 }: CompareBook3DViewerProps) {
     const [rotationY, setRotationY] = useState(3);
 
     const handleRotate = () => {
@@ -164,12 +171,8 @@ export default function CompareBook3DViewer({ cover1, cover2, packing1, packing2
     };
 
     // 두 책의 실제 사이즈
-    const w1 = Number(packing1?.sizeWidth) || null;
-    const h1 = Number(packing1?.sizeHeight) || null;
-    const d1 = Number(packing1?.sizeDepth) || null;
-    const w2 = Number(packing2?.sizeWidth) || null;
-    const h2 = Number(packing2?.sizeHeight) || null;
-    const d2 = Number(packing2?.sizeDepth) || null;
+    const { width: w1, height: h1, thickness: d1 } = book1.size;
+    const { width: w2, height: h2, thickness: d2 } = book2.size;
 
     // 두 책의 너비, 높이중 하나라도 없다면 비교가 불가능하므로 null 반환
     if (w1 === null || w2 === null || h1 === null || h2 === null) return <BookImageError />;
@@ -191,10 +194,26 @@ export default function CompareBook3DViewer({ cover1, cover2, packing1, packing2
                         shadow-radius={50}
                     />
                     <group position={[0, 2.6, 0]}>
-                        <RotatingBook rotationY={rotationY} cover={cover1} width={cw1} height={ch1} depth={cd1} />
+                        <RotatingBook
+                            rotationY={rotationY}
+                            cover={book1.cover}
+                            sideCover={book1.sideCover}
+                            backCover={book1.backCover}
+                            width={cw1}
+                            height={ch1}
+                            depth={cd1}
+                        />
                     </group>
                     <group position={[0, -2.6, 0]}>
-                        <RotatingBook rotationY={rotationY} cover={cover2} width={cw2} height={ch2} depth={cd2} />
+                        <RotatingBook
+                            rotationY={rotationY}
+                            cover={book2.cover}
+                            sideCover={book2.sideCover}
+                            backCover={book2.backCover}
+                            width={cw2}
+                            height={ch2}
+                            depth={cd2}
+                        />
                     </group>
                     <Plane />
                 </Canvas>

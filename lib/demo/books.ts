@@ -6,28 +6,31 @@ export function getDemoBooks(): UsersBookInfo[] {
     const month = today.getMonth();
     const day = Math.min(today.getDate(), 20);
     const completedBooks = [
-        { id: "9788936434120", title: "데모 독서 기록 · 작은 습관", totalPages: 341, monthsAgo: 0 },
-        { id: "9780000000002", title: "데모 독서 기록 · 일상의 발견", totalPages: 224, monthsAgo: 0 },
-        { id: "9780000000003", title: "데모 독서 기록 · 생각 정리", totalPages: 280, monthsAgo: 1 },
-        { id: "9780000000004", title: "데모 독서 기록 · 나만의 속도", totalPages: 192, monthsAgo: 2 },
-        { id: "9780000000005", title: "데모 독서 기록 · 읽는 즐거움", totalPages: 256, monthsAgo: 2 },
-        { id: "9780000000006", title: "데모 독서 기록 · 새로운 시선", totalPages: 308, monthsAgo: 3 },
-        { id: "9780000000007", title: "데모 독서 기록 · 마음의 여유", totalPages: 216, monthsAgo: 4 },
-        { id: "9780000000008", title: "데모 독서 기록 · 기록의 힘", totalPages: 272, monthsAgo: 4 },
-        { id: "9780000000009", title: "데모 독서 기록 · 첫 번째 문장", totalPages: 180, monthsAgo: 5 },
+        { id: "176787", isbn13: "9788937460449", title: "데미안", totalPages: 239, monthsAgo: 0 },
+        { id: "257435", isbn13: "9788937460586", title: "싯다르타", totalPages: 240, monthsAgo: 0 },
+        { id: "17352", isbn13: "9788937460050", title: "동물농장", totalPages: 184, monthsAgo: 1 },
+        { id: "2950700", isbn13: "9788937461798", title: "브람스를 좋아하세요...", totalPages: 160, monthsAgo: 2 },
+        { id: "8759796", isbn13: "9788998441012", title: "모순", totalPages: 308, monthsAgo: 2 },
+        { id: "44499829", isbn13: "9788937434488", title: "노르웨이의 숲", totalPages: 572, monthsAgo: 3 },
+        { id: "3239082", isbn13: "9788970128337", title: "달리기를 말할 때 내가 하고 싶은 이야기", totalPages: 280, monthsAgo: 4 },
+        { id: "25666436", isbn13: "9788972757719", title: "직업으로서의 소설가", totalPages: 336, monthsAgo: 4 },
+        { id: "122090075", isbn13: "9788954699075", title: "도시와 그 불확실한 벽", totalPages: 768, monthsAgo: 5 },
     ];
+    // YES24 표지 이미지 URL
+    const getCover = (id: string) => `https://image.yes24.com/goods/${id}/L`;
     const addedAt = Math.floor(new Date(year, month, 1).getTime() / 1000);
 
     return [
-        ...completedBooks.map((book, index) => {
+        ...completedBooks.map((book) => {
             // - 연초에도 올해 차트에 표시되도록 완독 월을 1월 이후로 설정
             const finishedMonth = Math.max(0, month - book.monthsAgo);
             const startedAt = new Date(year, finishedMonth, 1);
 
             return {
                 id: book.id,
+                isbn13: book.isbn13,
                 addedAt: { _seconds: Math.floor(startedAt.getTime() / 1000), _nanoseconds: 0 },
-                cover: index % 2 === 0 ? "/test/frontTestImage.jpg" : "/test/frontTestImage2.jpg",
+                cover: getCover(book.id),
                 finishedAt: new Date(year, finishedMonth, day).toISOString(),
                 quotes: [],
                 readPage: book.totalPages,
@@ -38,28 +41,30 @@ export function getDemoBooks(): UsersBookInfo[] {
             };
         }),
         {
-            id: "9780000000010",
+            id: "197068949",
+            isbn13: "9791141691370",
             addedAt: { _seconds: addedAt, _nanoseconds: 0 },
-            cover: "/test/frontTestImage.jpg",
+            cover: getCover("197068949"),
             finishedAt: "",
             quotes: [],
             readPage: 120,
             startedAt: new Date(year, month, 1).toISOString(),
             status: "읽는 중인 책",
-            title: "읽는 중인 데모 도서",
-            totalPages: 320,
+            title: "가호",
+            totalPages: 376,
         },
         {
-            id: "9788934972464",
+            id: "197648352",
+            isbn13: "9791167743350",
             addedAt: { _seconds: addedAt, _nanoseconds: 0 },
-            cover: "/test/frontTestImage2.jpg",
+            cover: getCover("197648352"),
             finishedAt: "",
             quotes: [],
             readPage: 0,
             startedAt: "",
             status: "읽고 싶은 책",
-            title: "읽고 싶은 데모 도서",
-            totalPages: 200,
+            title: "서늘한 대화",
+            totalPages: 432,
         },
     ];
 }

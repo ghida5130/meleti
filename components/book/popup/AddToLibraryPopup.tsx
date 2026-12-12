@@ -15,14 +15,16 @@ import ReadBookInfo from "./readBookInfo";
 import FinishedBookInfo from "./finishedBookInfo";
 
 interface BookTypes {
-    isbn: string;
+    itemId: string;
+    isbn13: string | null;
     title: string;
     totalPages: number;
     cover: string;
 }
 
 type AddToLibraryInput = {
-    isbn: string;
+    itemId: string;
+    isbn13: string | null;
     status: string;
     title: string;
     totalPages?: number;
@@ -32,7 +34,7 @@ type AddToLibraryInput = {
     readPage: number;
 };
 
-export default function AddToLibraryPopup({ isbn, title, totalPages, cover }: BookTypes) {
+export default function AddToLibraryPopup({ itemId, isbn13, title, totalPages, cover }: BookTypes) {
     const [isOpen, setIsOpen] = useState(false);
     const [startedAt, setStartedAt] = useState<Date | null>(new Date());
     const [finishedAt, setFinishedAt] = useState<Date | null>(new Date());
@@ -64,7 +66,8 @@ export default function AddToLibraryPopup({ isbn, title, totalPages, cover }: Bo
 
         try {
             await addToLibrary({
-                isbn,
+                itemId,
+                isbn13,
                 status: selectedStatus,
                 title,
                 totalPages,

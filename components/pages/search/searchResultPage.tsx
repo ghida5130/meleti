@@ -1,23 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./searchResultPage.module.scss";
-
-interface AladinSearchResultType {
-    customerReviewRank: number;
-    title: string;
-    author: string;
-    publisher: string;
-    pubDate: string;
-    priceStandard: string;
-    priceSales: string;
-    cover: string;
-    isbn13: string;
-    [key: string]: unknown;
-}
+import { Yes24SearchResultType } from "@/types/yes24";
 
 export default async function SearchResultPage({ query }: { query: string | undefined }) {
-    const searchResultResponse = await fetch(`${process.env.SERVER_BASE_URL}/api/books/aladin/search?query=${query}`);
-    const searchResultData: AladinSearchResultType[] = await searchResultResponse.json();
+    const searchResultResponse = await fetch(`${process.env.SERVER_BASE_URL}/api/books/yes24/search?query=${query}`);
+    const searchResultData: Yes24SearchResultType[] = await searchResultResponse.json();
 
     return (
         <div className={styles.wrap}>
@@ -29,12 +17,10 @@ export default async function SearchResultPage({ query }: { query: string | unde
             <div className={styles.main}>
                 {searchResultData.length !== 0 ? (
                     searchResultData.map((val) => {
+                        // 정가 대비 판매가 할인율
+                        const discountRate = val.shopPrice > 0 ? Math.round((1 - val.salePrice / val.shopPrice) * 100) : 0;
                         return (
-                            <Link
-                                href={`/book/${val.isbn13}`}
-                                className={styles.item}
-                                key={`${val.title} ${val.pubDate}`}
-                            >
+                            <Link href={`/book/${val.itemId}`} className={styles.item} key={val.itemId}>
                                 <div className={styles.bookCoverImage}>
                                     <Image
                                         src={val.cover}
@@ -45,18 +31,19 @@ export default async function SearchResultPage({ query }: { query: string | unde
                                     />
                                 </div>
                                 <div className={styles.bookInfo}>
-                                    <p style={{ fontSize: "18px" }}>⭐ {val.customerReviewRank || "-"}</p>
+                                    <p style={{ fontSize: "18px" }}>⭐ {val.starScore || "-"}</p>
                                     <p style={{ fontSize: "18px", fontWeight: "700" }}>{val.title}</p>
                                     <p style={{ fontSize: "14px" }}>
                                         <span>{val.author}</span> | <span>{val.publisher}</span> |{" "}
-                                        <span>{val.pubDate}</span>
+                                        <span>{val.publishDate}</span>
                                     </p>
                                     <p>
                                         <span style={{ fontSize: "14px" }}>
-                                            정가 {val.priceStandard.toLocaleString()}원 →{" "}
+                                            정가 {val.shopPrice.toLocaleString()}원 →{" "}
                                         </span>
                                         <span style={{ fontWeight: "600", color: "rgb(60, 133, 228)" }}>
-                                            {val.priceSales.toLocaleString()}원 (10% 할인)
+                                            {val.salePrice.toLocaleString()}원
+                                            {discountRate > 0 && ` (${discountRate}% 할인)`}
                                         </span>
                                     </p>
                                 </div>
@@ -67,6 +54,7 @@ export default async function SearchResultPage({ query }: { query: string | unde
                     <p>검색 결과가 없습니다.</p>
                 )}
             </div>
+            <p style={{ fontSize: "14px" }}>도서 정보 제공: YES24</p>
         </div>
     );
 }

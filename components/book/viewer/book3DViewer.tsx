@@ -23,18 +23,27 @@ import compareButtonIcon from "@/public/bookImage/compare.webp";
 import { useUserData } from "@/hooks/redux/useUserData";
 import { useToast } from "@/hooks/redux/useToast";
 import { normalizeBookSize } from "@/utils/book/normalizeBookSize";
-import { generateBookCoverUrl } from "@/utils/book/generateBookCoverUrl";
-import type { AladinItemLookupType } from "@/app/api/books/aladin/lookup/route";
+import type { Yes24ItemLookupType } from "@/app/api/books/yes24/lookup/route";
 
 type RotatingBookPropsType = {
     rotationY: number;
     cover: string;
+    sideCover: string;
+    backCover: string;
     convertedWidth: number;
     convertedHeight: number;
     convertedDepth: number;
 };
 
-const RotatingBook = ({ rotationY, cover, convertedWidth, convertedHeight, convertedDepth }: RotatingBookPropsType) => {
+const RotatingBook = ({
+    rotationY,
+    cover,
+    sideCover,
+    backCover,
+    convertedWidth,
+    convertedHeight,
+    convertedDepth,
+}: RotatingBookPropsType) => {
     const bookRef = useRef<Mesh>(null);
     const { invalidate } = useThree();
 
@@ -58,9 +67,6 @@ const RotatingBook = ({ rotationY, cover, convertedWidth, convertedHeight, conve
         }
     });
 
-    // 책 표지, 옆면, 뒷면 이미지 가져오기 (URL)
-    const { coverImage: front, sideImage: side, backImage: back } = generateBookCoverUrl(cover);
-
     const [loadedTextures, setLoadedTextures] = useState<{
         cover: Texture;
         backCover: Texture;
@@ -82,20 +88,29 @@ const RotatingBook = ({ rotationY, cover, convertedWidth, convertedHeight, conve
             });
         };
 
+        // YES24는 옆면 이미지가 없으면 표지 비율의 대체 이미지를 내려주므로
+        // 세로로 긴 이미지가 아니면 기본 옆면 이미지 사용
+        const loadSideTexture = async (url: string): Promise<Texture> => {
+            const texture = await loadTexture(url, sideEmptyImage.src);
+            const image: HTMLImageElement | undefined = texture.image;
+            if (!image || image.width * 2 < image.height) return texture;
+            return loader.loadAsync(sideEmptyImage.src);
+        };
+
         const loadAllTextures = async () => {
-            const [cover, backCover, left, white] = await Promise.all([
-                loadTexture(front, backEmptyImage.src), // 앞면
-                loadTexture(back, backEmptyImage.src), // 뒷면
-                loadTexture(side, sideEmptyImage.src), // 좌측
+            const [coverTexture, backCoverTexture, left, white] = await Promise.all([
+                loadTexture(cover, backEmptyImage.src), // 앞면
+                loadTexture(backCover, backEmptyImage.src), // 뒷면
+                loadSideTexture(sideCover), // 좌측
                 loader.loadAsync(bookPageTextureImage.src), // 흰색 텍스처 (기본)
             ]);
-            return { cover, backCover, left, white };
+            return { cover: coverTexture, backCover: backCoverTexture, left, white };
         };
 
         const texturesPromise = loadAllTextures();
 
         return texturesPromise;
-    }, [front, back, side]);
+    }, [cover, backCover, sideCover]);
 
     useEffect(() => {
         textures.then((loadedTextures) => {
@@ -134,13 +149,17 @@ const Plane = () => (
 );
 
 export default function Book3DViewer({
+    itemId,
     cover,
-    isbn,
-    packing,
+    sideCover,
+    backCover,
+    size,
 }: {
+    itemId: string;
     cover: string;
-    isbn: string;
-    packing: AladinItemLookupType["subInfo"]["packing"] | undefined;
+    sideCover: string;
+    backCover: string;
+    size: Yes24ItemLookupType["size"];
 }) {
     const [rotationY, setRotationY] = useState(3);
     const { setIsPopupOpen } = useBook();
@@ -171,13 +190,12 @@ export default function Book3DViewer({
         }
     };
 
-    // 책의 실제 사이즈
-    const width = Number(packing?.sizeWidth) || null;
-    const height = Number(packing?.sizeHeight) || null;
-    const depth = Number(packing?.sizeDepth) || null;
-
     // 표시영역에 맞춰 책 사이즈 계산
-    const [convertedWidth, convertedHeight, convertedDepth] = normalizeBookSize({ width, height, depth });
+    const [convertedWidth, convertedHeight, convertedDepth] = normalizeBookSize({
+        width: size.width,
+        height: size.height,
+        depth: size.thickness,
+    });
 
     return (
         <>
@@ -195,6 +213,8 @@ export default function Book3DViewer({
                     <RotatingBook
                         rotationY={rotationY}
                         cover={cover}
+                        sideCover={sideCover}
+                        backCover={backCover}
                         convertedWidth={convertedWidth}
                         convertedHeight={convertedHeight}
                         convertedDepth={convertedDepth}
@@ -233,7 +253,7 @@ export default function Book3DViewer({
                 <button
                     className={`${styles.btn} ${styles.compareBtn}`}
                     onClick={() => {
-                        router.push(`/book/compare/select?base=${isbn}`);
+                        router.push(`/book/compare/select?base=${itemId}`);
                     }}
                 >
                     <Image src={compareButtonIcon} alt="add my library button" width={30} priority />

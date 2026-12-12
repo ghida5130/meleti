@@ -3,14 +3,14 @@ import { admin } from "@/lib/firebase/firebaseAdmin";
 import { verifySession } from "@/lib/auth/session";
 import { getDemoBooks } from "@/lib/demo/books";
 
-export async function GET(req: NextRequest, { params }: { params: { isbn: string } }) {
+export async function GET(req: NextRequest, { params }: { params: { itemId: string } }) {
     const session = await verifySession(req);
     if (session instanceof Response) return session;
-    if (!/^\d{13}$/.test(params.isbn)) {
-        return NextResponse.json({ error: "ISBN이 올바르지 않습니다" }, { status: 400 });
+    if (!/^\d+$/.test(params.itemId)) {
+        return NextResponse.json({ error: "itemId가 올바르지 않습니다" }, { status: 400 });
     }
     if (session.isDemo) {
-        const book = getDemoBooks().find((item) => item.id === params.isbn);
+        const book = getDemoBooks().find((item) => item.id === params.itemId);
         return book
             ? NextResponse.json(book, { headers: { "Cache-Control": "no-store" } })
             : NextResponse.json({ error: "서재에 없는 책입니다" }, { status: 404 });
@@ -18,7 +18,7 @@ export async function GET(req: NextRequest, { params }: { params: { isbn: string
 
     try {
         const bookDoc = await admin.firestore().collection("users").doc(session.uid)
-            .collection("library").doc(params.isbn).get();
+            .collection("library").doc(params.itemId).get();
         if (!bookDoc.exists) return NextResponse.json({ error: "서재에 없는 책입니다" }, { status: 404 });
         return NextResponse.json({ id: bookDoc.id, ...bookDoc.data() }, { headers: { "Cache-Control": "no-store" } });
     } catch (error) {

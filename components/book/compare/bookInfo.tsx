@@ -1,48 +1,47 @@
 import styles from "./bookInfo.module.scss";
 
 // types
-import { AladinItemLookupType } from "@/app/api/books/aladin/lookup/route";
-
-// hooks & utils
-import { splitBookTitle } from "@/utils/book/splitBookTitle";
+import { Yes24ItemLookupType } from "@/app/api/books/yes24/lookup/route";
 
 type BookInfoProps = {
-    book1: AladinItemLookupType;
-    book2: AladinItemLookupType;
+    book1: Yes24ItemLookupType;
+    book2: Yes24ItemLookupType;
 };
 
-export default function BookInfo({ book1, book2 }: BookInfoProps) {
-    const [title1] = splitBookTitle(book1.title, book1.subInfo.subTitle);
-    const [title2] = splitBookTitle(book2.title, book2.subInfo.subTitle);
+// 값이 없으면 "-"로 표시
+function formatValue(value: number | null, unit: string): string {
+    return value === null ? "-" : `${value}${unit}`;
+}
 
+export default function BookInfo({ book1, book2 }: BookInfoProps) {
     return (
         <section className={styles.booksInfoArea} aria-label="도서 정보 비교">
             <article className={styles.bookCol}>
-                <h2 className={styles.titleText}>{title1}</h2>
+                <h2 className={styles.titleText}>{book1.title}</h2>
                 <dl>
                     <div className={styles.value}>
                         <dt>가로</dt>
-                        <dd>{book1.subInfo.packing.sizeWidth}cm</dd>
+                        <dd>{formatValue(book1.size.width, "mm")}</dd>
                     </div>
                     <div className={styles.value}>
                         <dt>세로</dt>
-                        <dd>{book1.subInfo.packing.sizeHeight}cm</dd>
+                        <dd>{formatValue(book1.size.height, "mm")}</dd>
                     </div>
                     <div className={styles.value}>
                         <dt>두께</dt>
-                        <dd>{book1.subInfo.packing.sizeDepth}cm</dd>
+                        <dd>{formatValue(book1.size.thickness, "mm")}</dd>
                     </div>
                     <div className={styles.value}>
                         <dt>무게</dt>
-                        <dd>{book1.subInfo.packing.weight}g</dd>
+                        <dd>{formatValue(book1.weight, "g")}</dd>
                     </div>
                     <div className={styles.value}>
                         <dt>페이지수</dt>
-                        <dd>{book1.subInfo.itemPage}p</dd>
+                        <dd>{formatValue(book1.pages, "p")}</dd>
                     </div>
                     <div className={styles.value}>
                         <dt>출판일</dt>
-                        <dd>{book1.pubDate}</dd>
+                        <dd>{book1.publishDate}</dd>
                     </div>
                 </dl>
             </article>
@@ -58,31 +57,31 @@ export default function BookInfo({ book1, book2 }: BookInfoProps) {
             </div>
 
             <article className={styles.bookCol}>
-                <h2 className={styles.titleText}>{title2}</h2>
+                <h2 className={styles.titleText}>{book2.title}</h2>
                 <dl>
                     <div className={styles.value}>
                         <dt>가로</dt>
-                        <dd>{book2.subInfo.packing.sizeWidth}cm</dd>
+                        <dd>{formatValue(book2.size.width, "mm")}</dd>
                     </div>
                     <div className={styles.value}>
                         <dt>세로</dt>
-                        <dd>{book2.subInfo.packing.sizeHeight}cm</dd>
+                        <dd>{formatValue(book2.size.height, "mm")}</dd>
                     </div>
                     <div className={styles.value}>
                         <dt>두께</dt>
-                        <dd>{book2.subInfo.packing.sizeDepth}cm</dd>
+                        <dd>{formatValue(book2.size.thickness, "mm")}</dd>
                     </div>
                     <div className={styles.value}>
                         <dt>무게</dt>
-                        <dd>{book2.subInfo.packing.weight}g</dd>
+                        <dd>{formatValue(book2.weight, "g")}</dd>
                     </div>
                     <div className={styles.value}>
                         <dt>페이지수</dt>
-                        <dd>{book2.subInfo.itemPage}p</dd>
+                        <dd>{formatValue(book2.pages, "p")}</dd>
                     </div>
                     <div className={styles.value}>
                         <dt>출판일</dt>
-                        <dd>{book2.pubDate}</dd>
+                        <dd>{book2.publishDate}</dd>
                     </div>
                 </dl>
             </article>

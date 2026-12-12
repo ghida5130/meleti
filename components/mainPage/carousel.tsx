@@ -6,10 +6,10 @@ import Image from "next/image";
 import Link from "next/link";
 
 // types
-import { AladinItemsType } from "@/types/aladin";
+import { Yes24ItemsType } from "@/types/yes24";
 
 interface CarouselData {
-    data?: AladinItemsType[];
+    data?: Yes24ItemsType[];
 }
 
 export default function Carousel({ data }: CarouselData) {
@@ -70,15 +70,14 @@ export default function Carousel({ data }: CarouselData) {
             <ul className={styles.bestSellerWrap} ref={containerRef} onMouseDown={handleMouseDown}>
                 {data ? (
                     data.map((val, idx) => {
-                        const coverImageUrl = val.cover.replace("coversum", "cover200");
-                        const title = val.title.split(" - ")[0];
-                        const author = val.author.split(" (지은이)")[0];
+                        // "저자 저/역자 역" 형태에서 첫 번째 저자 표기만 표시
+                        const author = val.author.split("/")[0];
                         return (
-                            <Link key={`best seller ${idx + 1}`} href={`/book/${val.isbn13}`} onClick={handleClick}>
+                            <Link key={`best seller ${idx + 1}`} href={`/book/${val.itemId}`} onClick={handleClick}>
                                 <div className={styles.bestSellerItem}>
                                     <div className={styles.bookImage}>
                                         <Image
-                                            src={coverImageUrl}
+                                            src={val.cover}
                                             alt={val.title}
                                             fill
                                             sizes="140px"
@@ -86,7 +85,7 @@ export default function Carousel({ data }: CarouselData) {
                                         />
                                     </div>
                                     <div className={styles.bestSellerTitleArea}>
-                                        <p className={styles.bookTitle}>{title}</p>
+                                        <p className={styles.bookTitle}>{val.title}</p>
                                         <p className={styles.bookAuthor}>{author}</p>
                                     </div>
                                 </div>

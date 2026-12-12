@@ -6,6 +6,6 @@ export const metadata: Metadata = {
 };
 
 export default function Select({ searchParams }: { searchParams: { base?: string | string[] } }) {
-  const baseIsbn = typeof searchParams.base === "string" ? searchParams.base : null;
-  return <BookCompareSelectPage baseIsbn={baseIsbn} />;
+  const baseItemId = typeof searchParams.base === "string" ? searchParams.base : null;
+  return <BookCompareSelectPage baseItemId={baseItemId} />;
 }

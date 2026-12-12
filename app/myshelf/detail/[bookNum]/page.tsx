@@ -5,7 +5,7 @@ export const metadata = {
 };
 
 export default async function Detail({ params }: { params: Promise<{ bookNum: string }> }) {
-    const isbn = (await params).bookNum;
-    return <MyShelfDetailPage isbn={isbn} />;
+    const itemId = (await params).bookNum;
+    return <MyShelfDetailPage itemId={itemId} />;
 }
  

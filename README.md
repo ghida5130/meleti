@@ -6,7 +6,7 @@
 
 로그인 세션은 Firestore `sessions` 컬렉션에 저장됩니다. 만료된 문서 정리를 위해 Firebase 콘솔에서 `sessions` 컬렉션 그룹의 `expiresAt` 필드에 TTL 정책을 설정하세요. 서버는 TTL 삭제 여부와 관계없이 만료 시각을 직접 확인합니다.
 
-또는 세 개의 Firebase 인증 변수 대신 서비스 계정 JSON 전체를 `FIREBASE_SERVICE_ACCOUNT`에 넣을 수 있습니다. 이 경우 JSON에 `project_id`, `client_email`, `private_key`가 모두 있어야 합니다. 알라딘 도서 목록을 보려면 `ALADIN_TTB_KEY`도 설정하세요. `.env.local`은 Git에서 제외되며, 환경 변수를 수정한 뒤에는 개발 서버를 다시 시작해야 합니다.
+또는 세 개의 Firebase 인증 변수 대신 서비스 계정 JSON 전체를 `FIREBASE_SERVICE_ACCOUNT`에 넣을 수 있습니다. 이 경우 JSON에 `project_id`, `client_email`, `private_key`가 모두 있어야 합니다. YES24 도서 정보를 보려면 `YES24_API_KEY`도 설정하세요. `.env.local`은 Git에서 제외되며, 환경 변수를 수정한 뒤에는 개발 서버를 다시 시작해야 합니다.
 
 <div align="center">
 <br>
@@ -23,7 +23,7 @@
 
 ## 프로젝트 간단 소개
 - Next.js와 firebase의 firestore로 개발했으며 개인 프로젝트입니다.
-- 도서정보, 도서검색 등 도서 전반의 기능에 Aladin API를 활용했습니다.
+- 도서정보, 도서검색 등 도서 전반의 기능에 YES24 Open API를 활용했습니다.
 - 유저별 독서기록 기능을 제공하며 책 정보 및 구절 공유 커뮤니티 기능을 제공합니다. 관련 데이터는 firestore에서 관리합니다.
 - 도서 상세페이지에는 SEO를 적용했고 three.js로 도서를 입체적으로 확인할 수 있습니다.
 <br><br>

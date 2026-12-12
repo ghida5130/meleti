@@ -9,8 +9,8 @@ import DivideLine from "@/components/ui/divideLine";
 import SectionTitle from "@/components/ui/sectionTitle";
 import prevPageIcon from "@/public/myshelf/backArrow.svg";
 
-export default function MyShelfDetailPage({ isbn }: { isbn: string }) {
-    const { data: book, isLoading, error } = useSecureGetQuery<UsersBookInfo>(`/api/users/library/${isbn}`);
+export default function MyShelfDetailPage({ itemId }: { itemId: string }) {
+    const { data: book, isLoading, error } = useSecureGetQuery<UsersBookInfo>(`/api/users/library/${itemId}`);
 
     if (isLoading) return <p>독서 기록을 불러오는 중입니다.</p>;
     if (error || !book) return <p>{error?.message ?? "독서 기록을 찾을 수 없습니다."}</p>;

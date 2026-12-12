@@ -5,7 +5,9 @@ import { checkOrigin } from "@/lib/auth/checkOrigin";
 import { getDemoBooks } from "@/lib/demo/books";
 
 export interface UsersBookInfo {
+    // YES24 상품번호 (itemId)
     id: string;
+    isbn13: string | null;
     addedAt: {
         _seconds: number;
         _nanoseconds: number;
@@ -39,6 +41,7 @@ export async function GET(req: NextRequest) {
             const data = doc.data();
             return {
                 id: doc.id,
+                isbn13: data.isbn13 ?? null,
                 addedAt: data.addedAt ?? "",
                 cover: data.cover ?? "",
                 finishedAt: data.finishedAt ?? "",
@@ -67,15 +70,16 @@ export async function POST(req: NextRequest) {
         if (result instanceof Response) return result;
         const { uid } = result;
 
-        const { isbn, status, title, totalPages, cover, startedAt, finishedAt, readPage } = await req.json();
+        const { itemId, isbn13, status, title, totalPages, cover, startedAt, finishedAt, readPage } = await req.json();
 
         const allowedStatuses = ["읽고 싶은 책", "읽는 중인 책", "읽은 책"];
         const finishDate = finishedAt ? new Date(finishedAt) : null;
         const startDate = startedAt ? new Date(startedAt) : null;
         if (
-            typeof isbn !== "string" || !/^\d{13}$/.test(isbn) ||
+            typeof itemId !== "string" || !/^\d+$/.test(itemId) ||
+            (isbn13 !== null && (typeof isbn13 !== "string" || !/^\d{13}$/.test(isbn13))) ||
             typeof title !== "string" || !title.trim() ||
-            typeof cover !== "string" || !cover.startsWith("https://image.aladin.co.kr/") ||
+            typeof cover !== "string" || !cover.startsWith("https://image.yes24.com/") ||
             !allowedStatuses.includes(status) ||
             !Number.isInteger(totalPages) || totalPages < 0 ||
             !Number.isInteger(readPage) || readPage < 0 || (totalPages > 0 && readPage > totalPages) ||
@@ -88,7 +92,7 @@ export async function POST(req: NextRequest) {
         }
 
         const db = admin.firestore();
-        const libraryRef = db.collection("users").doc(uid).collection("library").doc(isbn);
+        const libraryRef = db.collection("users").doc(uid).collection("library").doc(itemId);
 
         await db.runTransaction(async (transaction) => {
             const existing = await transaction.get(libraryRef);
@@ -98,6 +102,7 @@ export async function POST(req: NextRequest) {
             transaction.set(libraryRef, {
                 status,
                 addedAt: admin.firestore.FieldValue.serverTimestamp(),
+                isbn13,
                 title,
                 totalPages,
                 cover,

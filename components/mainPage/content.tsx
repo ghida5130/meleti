@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import styles from "./home.module.scss";
 
 // hooks & utils
-import { fetchAladinItems } from "@/lib/api/fetchAladinItems";
+import { fetchYes24Items } from "@/lib/api/fetchYes24Items";
 
 // components
 import SectionTitle from "../ui/sectionTitle";
@@ -10,13 +10,13 @@ import CarouselSlot from "./carouselSlot";
 import CarouselSkeleton from "../skeletons/carouselSkeleton";
 
 const sections = [
-    { type: "BestSeller", title: "베스트 셀러" },
-    { type: "ItemNewSpecial", title: "주목할만한 신간" },
-    { type: "BlogBest", title: "블로그 베스트셀러" },
+    { type: "bestseller", title: "베스트 셀러" },
+    { type: "newproductAttention", title: "주목할만한 신간" },
+    { type: "bestsellerSteady", title: "스테디셀러" },
 ];
 
 async function CarouselSection({ type }: { type: string }) {
-    const data = await fetchAladinItems(type);
+    const data = await fetchYes24Items(type);
 
     return <CarouselSlot data={data} />;
 }
@@ -32,6 +32,7 @@ export default function Content() {
                     </Suspense>
                 </section>
             ))}
+            <p style={{ fontSize: "14px", padding: "20px 0" }}>도서 정보 제공: YES24</p>
         </div>
     );
 }
