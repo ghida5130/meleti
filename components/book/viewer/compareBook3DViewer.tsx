@@ -10,7 +10,7 @@ import styles from "./bookImage.module.scss";
 import { calculateCompareBookSize } from "@/utils/book/calculateCompareBookSize";
 
 // components
-import BookMesh from "./bookMesh";
+import BookMesh, { disposeBookTextures } from "./bookMesh";
 
 // 비교할 도서 (크기 단위: mm)
 type CompareBook = {
@@ -292,6 +292,9 @@ const CompareScene = ({ book1, book2, arrangement }: CompareBook3DViewerProps & 
 };
 
 export default function CompareBook3DViewer({ book1, book2 }: CompareBook3DViewerProps) {
+    // 화면을 떠날 때 보관한 책 이미지 비우기
+    useEffect(() => disposeBookTextures, []);
+
     const [arrangement, setArrangement] = useState(arrangements[0]);
 
     return (

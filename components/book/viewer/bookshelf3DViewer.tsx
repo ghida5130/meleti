@@ -11,7 +11,7 @@ import { MAX_SHELF_INNER_WIDTH, MIN_SHELF_INNER_WIDTH } from "@/utils/book/books
 import { getExposedBookFaces } from "@/utils/book/exposedBookFaces";
 
 // components
-import BookMesh from "./bookMesh";
+import BookMesh, { disposeBookTextures } from "./bookMesh";
 
 // 책장에 꽂을 도서 (크기 단위: mm)
 export type BookshelfBook = {
@@ -380,6 +380,9 @@ export default function Bookshelf3DViewer({
     onSelectBook,
     playInsert,
 }: Bookshelf3DViewerProps) {
+    // 화면을 떠날 때 보관한 책 이미지 비우기
+    useEffect(() => disposeBookTextures, []);
+
     return (
         <div className={styles.wrap}>
             {/* onPointerMissed: 책도 판재도 아닌 빈 곳을 누르면 선택 해제 */}

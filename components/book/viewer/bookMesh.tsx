@@ -77,15 +77,32 @@ function createSpineEdgeTexture(sideTexture: Texture, edge: number): Texture {
 
 const loader = new TextureLoader();
 
-// 이미지를 텍스처로 불러오기 (불러오지 못하면 대체 이미지 사용)
+// 한 번 불러온 책 이미지 (이미지 주소별로 보관)
+// - 책이 화면에서 사라졌다가 다시 나타날 때 이미지를 다시 받거나 그래픽 장치에 다시 올리지 않도록 함
+const bookTextures = new Map<string, Promise<Texture>>();
+
+// 이미지를 텍스처로 불러오기 (불러온 적이 있으면 보관한 텍스처 사용, 불러오지 못하면 대체 이미지 사용)
 function loadTexture(url: string, fallback: string): Promise<Texture> {
-    return new Promise((resolve) => {
+    const loadedTexture = bookTextures.get(url);
+    if (loadedTexture) return loadedTexture;
+
+    const texture = new Promise<Texture>((resolve) => {
         const prepare = (texture: Texture) => {
             texture.anisotropy = TEXTURE_ANISOTROPY;
             resolve(texture);
         };
         loader.load(url, prepare, undefined, () => loader.load(fallback, prepare));
     });
+    bookTextures.set(url, texture);
+    return texture;
+}
+
+// 보관한 책 이미지를 모두 비우기 (책을 표시하던 화면을 떠날 때 호출)
+export function disposeBookTextures() {
+    bookTextures.forEach((texture) => {
+        texture.then((loadedTexture) => loadedTexture.dispose());
+    });
+    bookTextures.clear();
 }
 
 // 모든 책이 함께 쓰는 텍스처 (처음 필요할 때 한 번만 불러옴)
