@@ -1,4 +1,5 @@
 import type { UsersBookInfo } from "@/app/api/users/library/route";
+import { bookshelfTestBooks } from "./bookshelfTestBooks";
 
 export function getDemoBooks(): UsersBookInfo[] {
     const today = new Date();
@@ -70,5 +71,20 @@ export function getDemoBooks(): UsersBookInfo[] {
             totalPages: 432,
             size: { width: 140, height: 210, thickness: 20 },
         },
+        // 책장 성능 확인용 도서
+        ...bookshelfTestBooks.map((book) => ({
+            id: book.id,
+            isbn13: book.isbn13,
+            addedAt: { _seconds: addedAt, _nanoseconds: 0 },
+            cover: getCover(book.id),
+            finishedAt: "",
+            quotes: [],
+            readPage: 0,
+            startedAt: "",
+            status: "읽고 싶은 책",
+            title: book.title,
+            totalPages: book.totalPages,
+            size: book.size,
+        })),
     ];
 }
