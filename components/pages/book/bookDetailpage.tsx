@@ -30,6 +30,8 @@ export default async function BookDetailPage({ bookNum }: { bookNum: string }) {
         "@context": "https://schema.org",
         "@type": "Book",
         "name": title,
+        "alternativeHeadline": subtitle || undefined,
+        "inLanguage": "ko",
         "author": {
             "@type": "Person",
             "name": book.author,
@@ -42,9 +44,8 @@ export default async function BookDetailPage({ bookNum }: { bookNum: string }) {
         "isbn": book.isbn13,
         "description": book.description,
         "image": book.cover,
-        "category": book.categoryName,
-        "numberOfPages": book.subInfo.itemPage,
-        "url": `https://meleti-sigma.vercel.app/book/${bookNum}`,
+        "genre": book.categoryName,
+        "numberOfPages": book.subInfo.itemPage,        "url": `https://meleti-sigma.vercel.app/book/${bookNum}`,
     };
 
     return (

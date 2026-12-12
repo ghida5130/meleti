@@ -4,10 +4,6 @@ import { AladinItemLookupType } from "@/app/api/books/aladin/lookup/route";
 import CompareBook3DViewer from "@/components/book/viewer/compareBook3DViewer";
 import BookInfo from "@/components/book/compare/bookInfo";
 
-export const metadata = {
-    title: "Meleti 도서 비교",
-};
-
 export default async function BookComparePage({ isbnPair }: { isbnPair: string }) {
     const [isbn1, isbn2] = isbnPair.split("_");
 

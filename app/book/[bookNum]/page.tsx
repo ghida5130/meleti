@@ -1,30 +1,50 @@
+import type { Metadata } from "next";
 import { AladinItemLookupType } from "@/app/api/books/aladin/lookup/route";
 import BookDetailPage from "@/components/pages/book/bookDetailpage";
+import { splitBookTitle } from "@/utils/book/splitBookTitle";
 
 // 동적 메타데이터
-export async function generateMetadata({ params }: { params: { bookNum: string } }) {
+export async function generateMetadata({ params }: { params: { bookNum: string } }): Promise<Metadata> {
     const isbn13 = params.bookNum;
     const res = await fetch(`${process.env.SERVER_BASE_URL}/api/books/aladin/lookup?type=${isbn13}`, {
         next: { revalidate: 0 },
     });
+
+    if (!res.ok) {
+        return { title: "Meleti - 도서 정보" };
+    }
+
     const book = (await res.json()) as AladinItemLookupType;
+    const [title] = splitBookTitle(book.title, book.subInfo.subTitle ?? "");
+    const pageTitle = `Meleti - ${title}`;
+    const coverImage = { url: book.cover, alt: `${title} 표지` };
 
     return {
-        title: `Meleti - ${book.title}`,
+        title: pageTitle,
         description: book.description,
+        keywords: [title, book.author, book.publisher, book.categoryName],
+        authors: [{ name: book.author }],
         openGraph: {
-            title: book.title,
+            type: "book",
+            siteName: "Meleti",
+            locale: "ko_KR",
+            url: `/book/${isbn13}`,
+            title: pageTitle,
             description: book.description,
-            images: [book.cover],
+            images: [coverImage],
+            isbn: book.isbn13,
+            releaseDate: book.pubDate,
+            authors: [book.author],
+            tags: [book.categoryName],
         },
         twitter: {
-            card: "summary_large_image",
-            title: book.title,
+            card: "summary",
+            title: pageTitle,
             description: book.description,
-            images: [book.cover],
+            images: [coverImage],
         },
         alternates: {
-            canonical: `https://meleti-sigma.vercel.app/book/${params.bookNum}`,
+            canonical: `/book/${isbn13}`,
         },
         robots: {
             index: true,
