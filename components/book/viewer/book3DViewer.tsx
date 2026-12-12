@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 import { Mesh, MathUtils, Texture, TextureLoader } from "three";
 import styles from "./bookImage.module.scss";
 import { TEXTURE_ANISOTROPY } from "./bookMesh";
+import { createBookGeometry } from "./bookGeometry";
 import { useBook } from "@/providers/BookContext";
 
 // public
@@ -132,19 +133,29 @@ const RotatingBook = ({
         });
     }, [textures]);
 
+    // YES24 두께 값은 실제보다 크게 들어오는 경우가 많아 옆면 이미지 비율로 두께 계산
+    // 옆면 이미지가 없으면 YES24 두께 값(없으면 기본값) 사용
+    const spineRatio = loadedTextures ? loadedTextures.spineRatio : null;
+    const bookDepth = spineRatio !== null ? convertedHeight * spineRatio : convertedDepth;
+
+    // 책등 모서리가 둥근 책 도형 (책 크기가 바뀌거나 책이 사라질 때 비움)
+    const geometry = useMemo(
+        () => createBookGeometry(bookDepth, convertedHeight, convertedWidth),
+        [bookDepth, convertedHeight, convertedWidth]
+    );
+
+    useEffect(() => {
+        return () => geometry.dispose();
+    }, [geometry]);
+
     if (!loadedTextures) {
         return null;
     }
 
-    // YES24 두께 값은 실제보다 크게 들어오는 경우가 많아 옆면 이미지 비율로 두께 계산
-    // 옆면 이미지가 없으면 YES24 두께 값(없으면 기본값) 사용
-    const bookDepth =
-        loadedTextures.spineRatio !== null ? convertedHeight * loadedTextures.spineRatio : convertedDepth;
-
     return (
         <>
             <mesh ref={bookRef} position={[0, 0, 0]} castShadow>
-                <boxGeometry args={[bookDepth, convertedHeight, convertedWidth]} /> {/* 책 크기 */}
+                <primitive object={geometry} attach="geometry" />
                 {/* toneMapped={false}: 화면 전체에 적용되는 색 보정을 끄고 이미지의 색을 그대로 표시 */}
                 <meshBasicMaterial attach="material-0" map={loadedTextures.cover} toneMapped={false} /> {/* 앞면 */}
                 <meshBasicMaterial attach="material-1" map={loadedTextures.backCover} toneMapped={false} /> {/* 뒷면 */}

@@ -3,6 +3,7 @@
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Group, Mesh, Texture, TextureLoader } from "three";
+import { createBookGeometry } from "./bookGeometry";
 
 // public
 import bookPageTextureImage from "@/public/bookImage/bookPageTexture.webp";
@@ -180,6 +181,13 @@ export default function BookMesh({
         loadSharedTextures().then(setShared);
     }, []);
 
+    // 책등 모서리가 둥근 책 도형 (책 크기가 바뀌거나 책이 사라질 때 비움)
+    const geometry = useMemo(() => createBookGeometry(depth, height, width), [depth, height, width]);
+
+    useEffect(() => {
+        return () => geometry.dispose();
+    }, [geometry]);
+
     // 꽂히는 동안 가려진 표지, 뒷면에 입히는 텍스처 (그 면과 맞닿은 책등 끝의 색으로 채움)
     const spineEdgeTextures = useMemo(() => {
         if (isInserted || !sideTexture) return null;
@@ -280,7 +288,7 @@ export default function BookMesh({
             {/* 꽂히는 움직임을 적용하는 그룹 */}
             <group ref={motionRef}>
                 <mesh ref={meshRef} castShadow receiveShadow={lit}>
-                    <boxGeometry args={[depth, height, width]} /> {/* 책 크기 */}
+                    <primitive object={geometry} attach="geometry" />
                     {/* 앞면 */}
                     <Material attach="material-0" map={coverMap} visible={coverMap !== null} {...materialProps} />
                     {/* 뒷면 */}
