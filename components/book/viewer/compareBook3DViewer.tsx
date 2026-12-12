@@ -5,25 +5,23 @@ import { Canvas, useThree } from "@react-three/fiber";
 import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Mesh, MathUtils, Texture, TextureLoader } from "three";
-import styles from "@/styles/bookImage.module.scss";
+import styles from "./bookImage.module.scss";
 
 // public
 import rotateIcon from "@/public/bookPage/rotate.svg";
-import leftSideIcon from "@/public/bookPage/leftSide.png";
-import rightSideIcon from "@/public/bookPage/rightSide.png";
-import bookPageTextureImage from "@/public/bookImage/bookPageTexture.jpg";
-import backEmptyImage from "@/public/bookImage/backEmptyImage.jpg";
-import sideEmptyImage from "@/public/bookImage/sideEmptyImage.jpg";
+import leftSideIcon from "@/public/bookPage/leftSide.webp";
+import rightSideIcon from "@/public/bookPage/rightSide.webp";
+import bookPageTextureImage from "@/public/bookImage/bookPageTexture.webp";
+import backEmptyImage from "@/public/bookImage/backEmptyImage.webp";
+import sideEmptyImage from "@/public/bookImage/sideEmptyImage.webp";
 
 // hooks & utils
 import { generateBookCoverUrl } from "@/utils/book/generateBookCoverUrl";
 import { calculateCompareBookSize } from "@/utils/book/calculateCompareBookSize";
-import useBookSize from "@/hooks/utils/useBookSize";
-import { useToast } from "@/hooks/redux/useToast";
+import type { AladinItemLookupType } from "@/app/api/books/aladin/lookup/route";
 
 // components
 import BookImageError from "./bookImageError";
-import BookImageSkeleton from "./bookImageSkeleton";
 
 type RotatingBookType = {
     rotationY: number;
@@ -33,7 +31,12 @@ type RotatingBookType = {
     depth: number;
 };
 
-type CompareBook3DViewerProps = { cover1: string; cover2: string; isbn1: string; isbn2: string };
+type CompareBook3DViewerProps = {
+    cover1: string;
+    cover2: string;
+    packing1: AladinItemLookupType["subInfo"]["packing"] | undefined;
+    packing2: AladinItemLookupType["subInfo"]["packing"] | undefined;
+};
 
 const RotatingBook = ({ rotationY, cover, width, height, depth }: RotatingBookType) => {
     const bookRef = useRef<Mesh>(null);
@@ -134,9 +137,8 @@ const Plane = () => (
     </mesh>
 );
 
-export default function CompareBook3DViewer({ cover1, cover2, isbn1, isbn2 }: CompareBook3DViewerProps) {
+export default function CompareBook3DViewer({ cover1, cover2, packing1, packing2 }: CompareBook3DViewerProps) {
     const [rotationY, setRotationY] = useState(3);
-    const { setToast } = useToast();
 
     const handleRotate = () => {
         switch (rotationY) {
@@ -162,12 +164,12 @@ export default function CompareBook3DViewer({ cover1, cover2, isbn1, isbn2 }: Co
     };
 
     // 두 책의 실제 사이즈
-    const { size: size1, isLoading: isLoading1, error: error1 } = useBookSize(isbn1);
-    const { size: size2, isLoading: isLoading2, error: error2 } = useBookSize(isbn2);
-    const [w1, h1, d1] = size1;
-    const [w2, h2, d2] = size2;
-
-    if (isLoading1 || isLoading2) return <BookImageSkeleton />;
+    const w1 = Number(packing1?.sizeWidth) || null;
+    const h1 = Number(packing1?.sizeHeight) || null;
+    const d1 = Number(packing1?.sizeDepth) || null;
+    const w2 = Number(packing2?.sizeWidth) || null;
+    const h2 = Number(packing2?.sizeHeight) || null;
+    const d2 = Number(packing2?.sizeDepth) || null;
 
     // 두 책의 너비, 높이중 하나라도 없다면 비교가 불가능하므로 null 반환
     if (w1 === null || w2 === null || h1 === null || h2 === null) return <BookImageError />;
@@ -175,21 +177,17 @@ export default function CompareBook3DViewer({ cover1, cover2, isbn1, isbn2 }: Co
     // 두 책의 사이즈를 비교하여 화면에 표시하기 적절한 사이즈로 조정
     const [cw1, ch1, cd1, cw2, ch2, cd2] = calculateCompareBookSize({ w1, h1, d1, w2, h2, d2 });
 
-    if (error1 || error2) {
-        setToast({ message: "책 사이즈 정보가 없어 기본 사이즈로 표시합니다.", type: "error" });
-    }
-
     return (
         <>
             <div className={styles.wrap}>
-                <Canvas camera={{ position: [50, 0, 0], fov: 13 }} shadows frameloop="demand">
+                <Canvas camera={{ position: [50, 0, 0], fov: 13 }} dpr={[1, 1.5]} shadows frameloop="demand">
                     <ambientLight intensity={0.5} />
                     <spotLight
                         position={[30, 3, 3]}
                         angle={0.2}
                         castShadow
-                        shadow-mapSize-width={512}
-                        shadow-mapSize-height={512}
+                        shadow-mapSize-width={256}
+                        shadow-mapSize-height={256}
                         shadow-radius={50}
                     />
                     <group position={[0, 2.6, 0]}>

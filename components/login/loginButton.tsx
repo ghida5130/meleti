@@ -1,4 +1,4 @@
-import styles from "@/styles/login.module.scss";
+import styles from "./login.module.scss";
 
 // hooks & utils
 import { useUserData } from "@/hooks/redux/useUserData";
@@ -17,13 +17,12 @@ export default function LoginButton({ provider }: LoginButtonProps) {
                 provider === "google" ? signInWithGoogle : provider === "github" ? signInWithGithub : signInDemo;
 
             const data = await signInFn();
-            console.log(data.userImage);
             setUserData({
-                accessToken: data.accessToken,
+                uid: data.uid,
                 name: data.name,
                 email: data.email,
                 userImage: data.userImage,
-                expiresIn: Date.now() + 15 * 60 * 1000,
+                isDemo: data.isDemo ?? false,
             });
             window.location.href = "/";
         } catch (err) {
