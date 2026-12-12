@@ -1,6 +1,8 @@
 "use client";
 
+import { useState } from "react";
 import Image, { StaticImageData } from "next/image";
+import Link from "next/link";
 import styles from "./myshelf.module.scss";
 
 // public
@@ -17,6 +19,9 @@ import { useSecureGetQuery } from "@/hooks/queries/useSecureGetQuery";
 import Loading from "@/app/loading";
 import BookCard from "./bookCard";
 
+// 서재 목록을 걸러 보는 탭 ("전체" 또는 독서 상태)
+const statusTabs = ["전체", "읽는 중인 책", "읽은 책", "읽고 싶은 책"];
+
 export default function MyShelfClient() {
     const { userName } = useUserData();
     const { data, isLoading, error } = useSecureGetQuery<UsersBookInfo[]>("/api/users/library");
@@ -26,6 +31,10 @@ export default function MyShelfClient() {
     const thisYear = new Date().getFullYear();
     const finishedThisYear = finishedBooks.filter((book) => book.finishedAt && new Date(book.finishedAt).getFullYear() === thisYear);
     const wishedBooks = books.filter((book) => book.status === "읽고 싶은 책");
+    const readingBooks = books.filter((book) => book.status === "읽는 중인 책");
+
+    const [selectedTab, setSelectedTab] = useState(statusTabs[0]);
+    const booksToShow = selectedTab === "전체" ? books : books.filter((book) => book.status === selectedTab);
 
     if (error) return <p>사용자 서재 데이터 불러오기 실패</p>;
 
@@ -42,14 +51,61 @@ export default function MyShelfClient() {
                 />
                 <RecordBox imageSrc={planReadIcon} imageAlt="plan read icon" title="읽고 싶은 책" data={`${wishedBooks.length}권`} />
             </div>
-            <div className={styles.diaryArea}>
-                {isLoading ? (
-                    <Loading />
-                ) : (
-                    books.map((val) => {
-                        return <BookCard key={val.id} val={val} />;
-                    })
-                )}
+            {readingBooks.map((book) => {
+                const progress = book.totalPages > 0 ? Math.round((book.readPage / book.totalPages) * 100) : 0;
+
+                return (
+                    <Link key={book.id} className={styles.readingCard} href={`/myshelf/detail/${book.id}`}>
+                        <div className={styles.readingCover}>
+                            <Image
+                                src={book.cover}
+                                alt={`${book.title} cover image`}
+                                fill
+                                sizes="80px"
+                                style={{ objectFit: "cover", objectPosition: "top" }}
+                            />
+                        </div>
+                        <div className={styles.readingInfo}>
+                            <p>읽는 중</p>
+                            <p>{book.title}</p>
+                            <div
+                                className={styles.progressBar}
+                                role="progressbar"
+                                aria-valuenow={progress}
+                                aria-valuemin={0}
+                                aria-valuemax={100}
+                            >
+                                <div style={{ width: `${progress}%` }} />
+                            </div>
+                            <p>
+                                {book.readPage} / {book.totalPages}쪽 · {progress}%
+                            </p>
+                        </div>
+                    </Link>
+                );
+            })}
+            <Link className={styles.bookshelfLink} href="/myshelf/bookshelf">
+                책장에서 확인하기
+            </Link>
+            <div className={styles.statusTabs} role="group" aria-label="독서 상태">
+                {statusTabs.map((tab) => (
+                    <button
+                        key={tab}
+                        type="button"
+                        aria-pressed={tab === selectedTab}
+                        className={tab === selectedTab ? styles.statusTabActive : ""}
+                        onClick={() => setSelectedTab(tab)}
+                    >
+                        {tab}
+                    </button>
+                ))}
+            </div>
+            {isLoading && <Loading />}
+            {!isLoading && booksToShow.length === 0 && <p className={styles.emptyText}>해당하는 책이 없습니다.</p>}
+            <div className={styles.bookGrid}>
+                {booksToShow.map((val) => (
+                    <BookCard key={val.id} val={val} />
+                ))}
             </div>
         </>
     );
