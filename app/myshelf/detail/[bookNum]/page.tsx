@@ -8,3 +8,4 @@ export default async function Detail({ params }: { params: Promise<{ bookNum: st
     const isbn = (await params).bookNum;
     return <MyShelfDetailPage isbn={isbn} />;
 }
+ 
