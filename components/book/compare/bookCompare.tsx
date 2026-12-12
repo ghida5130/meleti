@@ -43,8 +43,9 @@ function useSpineRatio(sideCover: string): SpineRatio {
 }
 
 export default function BookCompare({ book1, book2 }: BookCompareProps) {
-    const spineRatio1 = useSpineRatio(book1.sideCover);
-    const spineRatio2 = useSpineRatio(book2.sideCover);
+    // 3D에 입히는 책등 이미지(XL)와 같은 이미지로 비율을 재야 책등이 늘어나 보이지 않음
+    const spineRatio1 = useSpineRatio(toXLImageUrl(book1.sideCover));
+    const spineRatio2 = useSpineRatio(toXLImageUrl(book2.sideCover));
 
     const thickness1 = estimateThickness(book1.size.height, spineRatio1);
     const thickness2 = estimateThickness(book2.size.height, spineRatio2);

@@ -67,7 +67,7 @@ export default async function BookDetailPage({ bookNum }: { bookNum: string }) {
                         title={book.title}
                         totalPages={book.pages ?? 0}
                         cover={book.cover}
-                        sideCover={book.sideCover}
+                        sideCover={toXLImageUrl(book.sideCover)}
                         width={book.size.width}
                         height={book.size.height}
                     />
