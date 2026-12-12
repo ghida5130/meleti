@@ -8,6 +8,7 @@ import styles from "./bookImage.module.scss";
 
 // hooks & utils
 import { MAX_SHELF_INNER_WIDTH, MIN_SHELF_INNER_WIDTH } from "@/utils/book/bookshelfLimits";
+import { getExposedBookFaces } from "@/utils/book/exposedBookFaces";
 
 // components
 import BookMesh from "./bookMesh";
@@ -321,10 +322,16 @@ const Bookshelf = ({
 
             {/* 책등이 정면을 향하도록 뒤판에 붙여서 꽂기 */}
             {shelves.map((books, shelfIndex) => {
+                // 옆 책에 가려진 표지, 뒷면은 이미지를 불러오지 않음
+                // - 선택해서 빼낸 책과, 그 책이 빠지면서 드러나는 양옆 책의 면은 항상 불러옴
+                const exposedFaces = getExposedBookFaces(books);
+
                 return books.map((book, bookIndex) => {
                     // 왼쪽 벽에서부터 이 책 앞에 꽂힌 책들의 두께 합
                     const offset = books.slice(0, bookIndex).reduce((sum, prevBook) => sum + prevBook.thickness, 0);
                     const isSelected = book.itemId === selectedBookId;
+                    const isNextSelected = books[bookIndex + 1]?.itemId === selectedBookId;
+                    const isPrevSelected = books[bookIndex - 1]?.itemId === selectedBookId;
 
                     return (
                         <ShelfBook
@@ -347,6 +354,8 @@ const Bookshelf = ({
                                 rotation={[0, Math.PI / 2, 0]}
                                 dimmed={selectedBookId !== null && !isSelected}
                                 lit
+                                coverHidden={!isSelected && !isNextSelected && !exposedFaces[bookIndex].cover}
+                                backCoverHidden={!isSelected && !isPrevSelected && !exposedFaces[bookIndex].backCover}
                             />
                         </ShelfBook>
                     );

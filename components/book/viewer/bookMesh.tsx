@@ -20,6 +20,9 @@ type BookMeshProps = {
     dimmed?: boolean;
     // 조명과 그림자의 영향을 받을지 여부 (기본: 이미지의 색을 그대로 표시)
     lit?: boolean;
+    // 표지, 뒷면이 다른 책에 가려져 있는지 여부 (가려진 면은 이미지를 불러오지 않고 그리지도 않음)
+    coverHidden?: boolean;
+    backCoverHidden?: boolean;
 };
 
 // 비스듬히 본 면의 이미지가 뭉개지지 않도록 하는 비등방성 필터링 단계 (기기가 지원하는 최댓값으로 자동 제한됨)
@@ -63,10 +66,13 @@ function loadSharedTextures() {
 }
 
 // 책의 한 면에 입힐 이미지 불러오기
-function useFaceTexture(url: string, fallback: string): Texture | null {
+// - url이 null이면 불러오지 않고, 한 번 불러온 이미지는 url이 다시 null이 되어도 유지
+function useFaceTexture(url: string | null, fallback: string): Texture | null {
     const [texture, setTexture] = useState<Texture | null>(null);
 
     useEffect(() => {
+        if (url === null) return;
+
         let isCanceled = false;
         loadTexture(url, fallback).then((loadedTexture) => {
             if (!isCanceled) setTexture(loadedTexture);
@@ -92,9 +98,14 @@ export default function BookMesh({
     rotation,
     dimmed,
     lit,
+    coverHidden,
+    backCoverHidden,
 }: BookMeshProps) {
-    const coverTexture = useFaceTexture(cover, backEmptyImage.src);
-    const backCoverTexture = useFaceTexture(backCover, backEmptyImage.src);
+    const coverUrl = coverHidden ? null : cover;
+    const backCoverUrl = backCoverHidden ? null : backCover;
+
+    const coverTexture = useFaceTexture(coverUrl, backEmptyImage.src);
+    const backCoverTexture = useFaceTexture(backCoverUrl, backEmptyImage.src);
     const sideTexture = useFaceTexture(sideCover, sideEmptyImage.src);
     const [shared, setShared] = useState<{ paper: Texture; emptyCover: Texture } | null>(null);
 
@@ -115,16 +126,20 @@ export default function BookMesh({
         return null;
     }
 
-    // 표지, 뒷면 이미지가 준비될 때까지는 빈 표지를 표시
-    const coverMap = coverTexture ?? shared.emptyCover;
-    const backCoverMap = backCoverTexture ?? shared.emptyCover;
+    // 표지, 뒷면에 입힐 이미지
+    // - 드러난 면: 불러온 이미지 (이미지가 준비될 때까지 빈 표지)
+    // - 가려져 있고 불러온 적도 없는 면: null (그리지 않음)
+    const coverMap = coverTexture ?? (coverUrl === null ? null : shared.emptyCover);
+    const backCoverMap = backCoverTexture ?? (backCoverUrl === null ? null : shared.emptyCover);
 
     return (
         <group rotation={rotation}>
             <mesh castShadow receiveShadow={lit}>
                 <boxGeometry args={[depth, height, width]} /> {/* 책 크기 */}
-                <Material attach="material-0" map={coverMap} {...materialProps} /> {/* 앞면 */}
-                <Material attach="material-1" map={backCoverMap} {...materialProps} /> {/* 뒷면 */}
+                {/* 앞면 */}
+                <Material attach="material-0" map={coverMap} visible={coverMap !== null} {...materialProps} />
+                {/* 뒷면 */}
+                <Material attach="material-1" map={backCoverMap} visible={backCoverMap !== null} {...materialProps} />
                 <Material attach="material-2" map={shared.paper} {...materialProps} /> {/* 윗면 */}
                 <Material attach="material-3" map={shared.paper} {...materialProps} /> {/* 아랫면 */}
                 <Material attach="material-4" map={sideTexture} {...materialProps} /> {/* 좌측 */}
