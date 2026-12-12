@@ -62,6 +62,8 @@ export default function BookshelfPage() {
     const [editedBookshelves, setEditedBookshelves] = useState<BookshelfData[] | null>(null);
     // 보고 있는 책장 (0: 책장 1)
     const [bookshelfIndex, setBookshelfIndex] = useState(0);
+    // 책이 꽂히는 움직임을 이미 재생한 책장 (다른 책장으로 넘어갈 때 추가, 다시 열면 재생하지 않음)
+    const [playedBookshelves, setPlayedBookshelves] = useState<number[]>([]);
     // 꽂힌 책 목록(순서 변경)은 접어 두고 필요할 때만 펼치기
     const [isOrderListOpen, setIsOrderListOpen] = useState(false);
     // 몇 단에 추가할지 고르는 중인 책
@@ -183,6 +185,9 @@ export default function BookshelfPage() {
                             aria-pressed={index === bookshelfIndex}
                             className={index === bookshelfIndex ? styles.bookshelfTabActive : ""}
                             onClick={() => {
+                                if (index !== bookshelfIndex) {
+                                    setPlayedBookshelves([...playedBookshelves, bookshelfIndex]);
+                                }
                                 setBookshelfIndex(index);
                                 setFocusedShelf(null);
                             }}
@@ -210,6 +215,7 @@ export default function BookshelfPage() {
                     onFocusedShelfChange={setFocusedShelf}
                     selectedBookId={selectedBookId}
                     onSelectBook={setSelectedBookId}
+                    playInsert={!playedBookshelves.includes(bookshelfIndex)}
                 />
                 {selectedBook && (
                     <div className={styles.bookPopup} role="dialog" aria-label="도서 정보">

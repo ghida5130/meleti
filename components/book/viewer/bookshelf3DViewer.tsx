@@ -50,6 +50,7 @@ type BookshelfProps = {
     focusedShelf: number | null;
     selectedBookId: string | null;
     onSelectBook: (itemId: string | null) => void;
+    playInsert: boolean;
 };
 
 type Bookshelf3DViewerProps = {
@@ -64,6 +65,8 @@ type Bookshelf3DViewerProps = {
     // 선택한 책의 상품번호 (null: 선택한 책 없음)
     selectedBookId: string | null;
     onSelectBook: (itemId: string | null) => void;
+    // 책이 차례로 책장에 꽂히는 움직임을 재생할지 여부 (false: 준비되는 대로 바로 표시)
+    playInsert: boolean;
 };
 
 // 책장 재질 (나무, 흰색: 유광, 투명: 외곽선만 남기고 투명하게 표시)
@@ -179,6 +182,7 @@ const Bookshelf = ({
     focusedShelf,
     selectedBookId,
     onSelectBook,
+    playInsert,
 }: BookshelfProps) => {
     const viewport = useThree((state) => state.viewport);
     const invalidate = useThree((state) => state.invalidate);
@@ -354,6 +358,7 @@ const Bookshelf = ({
                                 rotation={[0, Math.PI / 2, 0]}
                                 dimmed={selectedBookId !== null && !isSelected}
                                 lit
+                                playInsert={playInsert}
                                 coverHidden={!isSelected && !isNextSelected && !exposedFaces[bookIndex].cover}
                                 backCoverHidden={!isSelected && !isPrevSelected && !exposedFaces[bookIndex].backCover}
                             />
@@ -373,6 +378,7 @@ export default function Bookshelf3DViewer({
     onFocusedShelfChange,
     selectedBookId,
     onSelectBook,
+    playInsert,
 }: Bookshelf3DViewerProps) {
     return (
         <div className={styles.wrap}>
@@ -409,6 +415,7 @@ export default function Bookshelf3DViewer({
                     focusedShelf={focusedShelf}
                     selectedBookId={selectedBookId}
                     onSelectBook={onSelectBook}
+                    playInsert={playInsert}
                 />
                 {/* 터치(드래그)로 회전 */}
                 <OrbitControls
