@@ -68,6 +68,7 @@ const RotatingBook = ({ rotationY, cover, sideCover, backCover, width, height, d
         backCover: Texture;
         left: Texture;
         white: Texture;
+        spineRatio: number | null;
     } | null>(null);
 
     const textures = useMemo(() => {
@@ -84,23 +85,32 @@ const RotatingBook = ({ rotationY, cover, sideCover, backCover, width, height, d
             });
         };
 
+        // 옆면 텍스처와 옆면 이미지의 가로/세로 비율(spineRatio)을 반환
         // YES24는 옆면 이미지가 없으면 표지 비율의 대체 이미지를 내려주므로
-        // 세로로 긴 이미지가 아니면 기본 옆면 이미지 사용
-        const loadSideTexture = async (url: string): Promise<Texture> => {
+        // 세로로 긴 이미지가 아니면 기본 옆면 이미지를 사용하고 비율은 null 반환
+        const loadSideTexture = async (url: string): Promise<{ texture: Texture; spineRatio: number | null }> => {
             const texture = await loadTexture(url, sideEmptyImage.src);
             const image: HTMLImageElement | undefined = texture.image;
-            if (!image || image.width * 2 < image.height) return texture;
-            return loader.loadAsync(sideEmptyImage.src);
+            if (image && image.width * 2 < image.height) {
+                return { texture, spineRatio: image.width / image.height };
+            }
+            return { texture: await loader.loadAsync(sideEmptyImage.src), spineRatio: null };
         };
 
         const loadAllTextures = async () => {
-            const [coverTexture, backCoverTexture, left, white] = await Promise.all([
+            const [coverTexture, backCoverTexture, side, white] = await Promise.all([
                 loadTexture(cover, backEmptyImage.src), // 앞면
                 loadTexture(backCover, backEmptyImage.src), // 뒷면
                 loadSideTexture(sideCover), // 좌측
                 loader.loadAsync(bookPageTextureImage.src), // 흰색 텍스처 (기본)
             ]);
-            return { cover: coverTexture, backCover: backCoverTexture, left, white };
+            return {
+                cover: coverTexture,
+                backCover: backCoverTexture,
+                left: side.texture,
+                white,
+                spineRatio: side.spineRatio,
+            };
         };
 
         const texturesPromise = loadAllTextures();
@@ -118,10 +128,14 @@ const RotatingBook = ({ rotationY, cover, sideCover, backCover, width, height, d
         return null;
     }
 
+    // YES24 두께 값은 실제보다 크게 들어오는 경우가 많아 옆면 이미지 비율로 두께 계산
+    // 옆면 이미지가 없으면 YES24 두께 값(없으면 기본값) 사용
+    const bookDepth = loadedTextures.spineRatio !== null ? height * loadedTextures.spineRatio : depth;
+
     return (
         <>
             <mesh ref={bookRef} position={[0, 0, 0]} castShadow>
-                <boxGeometry args={[depth, height, width]} /> {/* 책 크기 */}
+                <boxGeometry args={[bookDepth, height, width]} /> {/* 책 크기 */}
                 <meshBasicMaterial attach="material-0" map={loadedTextures.cover} /> {/* 앞면 */}
                 <meshBasicMaterial attach="material-1" map={loadedTextures.backCover} /> {/* 뒷면 */}
                 <meshBasicMaterial attach="material-2" map={loadedTextures.white} /> {/* 윗면 */}

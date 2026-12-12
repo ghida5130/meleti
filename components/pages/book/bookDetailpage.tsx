@@ -17,6 +17,11 @@ import SectionTitle from "@/components/ui/sectionTitle";
 import AddToLibraryPopup from "@/components/book/popup/AddToLibraryPopup";
 import Book3DViewer from "@/components/book/viewer/book3DViewer";
 
+// YES24 이미지 URL(.../L)을 고화질(XL) 사이즈로 변환
+function toXLImageUrl(url: string): string {
+    return url.replace(/\/L$/, "/XL");
+}
+
 export default async function BookDetailPage({ bookNum }: { bookNum: string }) {
     const res = await fetch(`${process.env.SERVER_BASE_URL}/api/books/yes24/lookup?itemId=${bookNum}`, {
         next: { revalidate: 0 },
@@ -55,9 +60,9 @@ export default async function BookDetailPage({ bookNum }: { bookNum: string }) {
                 <BookProvider>
                     <Book3DViewer
                         itemId={bookNum}
-                        cover={book.cover}
-                        sideCover={book.sideCover}
-                        backCover={book.backCover}
+                        cover={toXLImageUrl(book.cover)}
+                        sideCover={toXLImageUrl(book.sideCover)}
+                        backCover={toXLImageUrl(book.backCover)}
                         size={book.size}
                     />
                     <AddToLibraryPopup
