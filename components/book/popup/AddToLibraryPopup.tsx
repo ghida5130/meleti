@@ -9,6 +9,7 @@ import { useSecurePostMutation } from "@/hooks/queries/useSecurePostMutation";
 import { useToast } from "@/hooks/redux/useToast";
 import { useUserData } from "@/hooks/redux/useUserData";
 import { useQueryClient } from "@tanstack/react-query";
+import { estimateThickness, loadSpineRatio } from "@/utils/book/spineThickness";
 
 // components
 import ReadBookInfo from "./readBookInfo";
@@ -20,6 +21,10 @@ interface BookTypes {
     title: string;
     totalPages: number;
     cover: string;
+    sideCover: string;
+    // 책 가로, 세로 (단위: mm)
+    width: number | null;
+    height: number | null;
 }
 
 type AddToLibraryInput = {
@@ -29,12 +34,22 @@ type AddToLibraryInput = {
     title: string;
     totalPages?: number;
     cover?: string;
+    size: { width: number | null; height: number | null; thickness: number | null };
     startedAt: Date | null;
     finishedAt: Date | null;
     readPage: number;
 };
 
-export default function AddToLibraryPopup({ itemId, isbn13, title, totalPages, cover }: BookTypes) {
+export default function AddToLibraryPopup({
+    itemId,
+    isbn13,
+    title,
+    totalPages,
+    cover,
+    sideCover,
+    width,
+    height,
+}: BookTypes) {
     const [isOpen, setIsOpen] = useState(false);
     const [startedAt, setStartedAt] = useState<Date | null>(new Date());
     const [finishedAt, setFinishedAt] = useState<Date | null>(new Date());
@@ -65,6 +80,9 @@ export default function AddToLibraryPopup({ itemId, isbn13, title, totalPages, c
         }
 
         try {
+            // 책장에 꽂을 때 사용할 두께를 책등 이미지 비율로 추정하여 함께 저장
+            const spineRatio = await loadSpineRatio(sideCover);
+
             await addToLibrary({
                 itemId,
                 isbn13,
@@ -72,6 +90,7 @@ export default function AddToLibraryPopup({ itemId, isbn13, title, totalPages, c
                 title,
                 totalPages,
                 cover,
+                size: { width, height, thickness: estimateThickness(height, spineRatio) },
                 startedAt: selectedStatus === "읽고 싶은 책" ? null : startedAt,
                 finishedAt: selectedStatus === "읽은 책" ? finishedAt : null,
                 readPage: selectedStatus === "읽은 책" ? totalPages : Number(readPage),

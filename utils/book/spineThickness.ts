@@ -1,0 +1,32 @@
+/**
+ * 책등 이미지를 불러와 가로/세로 비율을 반환
+ *
+ * @param sideCover YES24 책등 이미지 URL
+ * @returns 책등 이미지의 가로/세로 비율, 책등 이미지가 없으면 null
+ */
+export function loadSpineRatio(sideCover: string): Promise<number | null> {
+    return new Promise((resolve) => {
+        const image = new Image();
+        image.onload = () => {
+            // YES24는 책등 이미지가 없으면 표지 비율의 대체 이미지를 내려주므로
+            // 세로로 긴 이미지만 책등 이미지로 판단
+            const isSpineImage = image.naturalWidth * 2 < image.naturalHeight;
+            resolve(isSpineImage ? image.naturalWidth / image.naturalHeight : null);
+        };
+        image.onerror = () => resolve(null);
+        image.src = sideCover;
+    });
+}
+
+/**
+ * 책 세로 길이와 책등 이미지 비율로 두께를 추정하여 반환
+ * - YES24 두께 값은 실제보다 크게 들어오는 경우가 많아 사용하지 않음
+ *
+ * @param height 책 세로 길이 (단위: mm)
+ * @param spineRatio 책등 이미지의 가로/세로 비율
+ * @returns 추정 두께 (단위: mm), 추정할 수 없으면 null
+ */
+export function estimateThickness(height: number | null, spineRatio: number | null | undefined): number | null {
+    if (height === null || !spineRatio) return null;
+    return Math.round(height * spineRatio);
+}

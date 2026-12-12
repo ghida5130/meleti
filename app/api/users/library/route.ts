@@ -20,6 +20,22 @@ export interface UsersBookInfo {
     status: string;
     title: string;
     totalPages: number;
+    // 책 크기 (단위: mm, 알 수 없는 값은 null) - thickness는 책등 이미지 비율로 추정한 두께
+    size: {
+        width: number | null;
+        height: number | null;
+        thickness: number | null;
+    };
+}
+
+// 책 크기 값 검사 (각 값은 양수 또는 null)
+function isValidBookSize(size: unknown): boolean {
+    if (!size || typeof size !== "object") return false;
+    const { width, height, thickness } = size as Record<string, unknown>;
+
+    return [width, height, thickness].every(
+        (value) => value === null || (typeof value === "number" && Number.isFinite(value) && value > 0)
+    );
 }
 
 // 사용자 서재 목록 조회
@@ -51,6 +67,7 @@ export async function GET(req: NextRequest) {
                 status: data.status ?? "",
                 title: data.title ?? "",
                 totalPages: data.totalPages ?? 0,
+                size: data.size ?? { width: null, height: null, thickness: null },
             };
         });
 
@@ -70,7 +87,7 @@ export async function POST(req: NextRequest) {
         if (result instanceof Response) return result;
         const { uid } = result;
 
-        const { itemId, isbn13, status, title, totalPages, cover, startedAt, finishedAt, readPage } = await req.json();
+        const { itemId, isbn13, status, title, totalPages, cover, size, startedAt, finishedAt, readPage } = await req.json();
 
         const allowedStatuses = ["읽고 싶은 책", "읽는 중인 책", "읽은 책"];
         const finishDate = finishedAt ? new Date(finishedAt) : null;
@@ -80,6 +97,7 @@ export async function POST(req: NextRequest) {
             (isbn13 !== null && (typeof isbn13 !== "string" || !/^\d{13}$/.test(isbn13))) ||
             typeof title !== "string" || !title.trim() ||
             typeof cover !== "string" || !cover.startsWith("https://image.yes24.com/") ||
+            !isValidBookSize(size) ||
             !allowedStatuses.includes(status) ||
             !Number.isInteger(totalPages) || totalPages < 0 ||
             !Number.isInteger(readPage) || readPage < 0 || (totalPages > 0 && readPage > totalPages) ||
@@ -106,6 +124,7 @@ export async function POST(req: NextRequest) {
                 title,
                 totalPages,
                 cover,
+                size: { width: size.width, height: size.height, thickness: size.thickness },
                 readPage,
                 startedAt,
                 finishedAt,

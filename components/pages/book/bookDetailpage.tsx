@@ -3,6 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Yes24ItemLookupType } from "@/app/api/books/yes24/lookup/route";
 import { parseAuthorNames } from "@/utils/book/parseAuthorNames";
+import { toXLImageUrl } from "@/utils/book/toXLImageUrl";
 import { BookProvider } from "../../../providers/BookContext";
 
 // image
@@ -16,11 +17,6 @@ import Carousel from "@/components/mainPage/carousel";
 import SectionTitle from "@/components/ui/sectionTitle";
 import AddToLibraryPopup from "@/components/book/popup/AddToLibraryPopup";
 import Book3DViewer from "@/components/book/viewer/book3DViewer";
-
-// YES24 이미지 URL(.../L)을 고화질(XL) 사이즈로 변환
-function toXLImageUrl(url: string): string {
-    return url.replace(/\/L$/, "/XL");
-}
 
 export default async function BookDetailPage({ bookNum }: { bookNum: string }) {
     const res = await fetch(`${process.env.SERVER_BASE_URL}/api/books/yes24/lookup?itemId=${bookNum}`, {
@@ -71,6 +67,9 @@ export default async function BookDetailPage({ bookNum }: { bookNum: string }) {
                         title={book.title}
                         totalPages={book.pages ?? 0}
                         cover={book.cover}
+                        sideCover={book.sideCover}
+                        width={book.size.width}
+                        height={book.size.height}
                     />
                 </BookProvider>
                 <section className={styles.basicInfoArea}>
