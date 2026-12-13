@@ -1,127 +1,95 @@
+@use "../../../styles/mixins" as *;
+
 .wrap {
-    width: 100%;
-    h2 {
-        margin-top: 10px;
-        width: 100%;
-        text-align: center;
-    }
+    padding-bottom: var(--section-gap);
 }
+
+.message {
+    padding: 60px var(--page-padding);
+    color: var(--color-text-sub);
+    text-align: center;
+}
+
 .header {
     display: flex;
-    position: relative;
-    overflow: hidden;
-    & > :nth-child(1) {
-        margin-left: 15px;
-    }
-    & > :nth-child(2) {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        width: 65%;
-        text-align: center;
-        text-overflow: ellipsis;
-        overflow: hidden;
-        white-space: nowrap;
-    }
-}
-.bookInfoArea {
-    width: 90%;
-    margin: 20px auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    p:nth-of-type(1) {
-        margin-top: 10px;
-    }
-}
-
-.readProgressArea {
-    width: 90%;
-    margin: 0 auto 20px;
-    display: flex;
-    flex-direction: column;
     align-items: center;
     gap: 8px;
-}
+    padding: 8px var(--page-padding) 16px 12px;
 
-.progressBarArea {
-    width: 90%;
-    position: relative;
-    margin-bottom: 10px;
-}
-.progressBarBackground {
-    position: absolute;
-    width: 100%;
-    height: 30px;
-    background: grey;
-    border-radius: 15px;
-}
-.progressBar {
-    width: 100%;
-    height: 30px;
-    background: linear-gradient(to right, #5ec4ff, #9285ff, #ea91fc);
-    border-radius: 15px;
-}
-.progressPageButton {
-    height: 50px;
-    width: 250px;
-    margin: 10px 0 0;
-    background: rgb(236, 236, 236);
-    border: 2px rgb(190, 190, 190) solid;
-    border-radius: 25px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 20px;
-    font-weight: 600;
-}
-.readHistoryArea {
-    width: 90%;
-    margin: 0 auto 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-
-    button:nth-of-type(1) {
+    h1 {
+        @include ellipsis;
+        font-size: var(--font-page-title);
         font-weight: 800;
     }
-
-    button,
-    p:not(:nth-of-type(1)) {
-        display: block;
-        height: 50px;
-        width: 100%;
-        background: rgb(236, 236, 236);
-        border: 2px rgb(190, 190, 190) solid;
-        border-radius: 25px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 0 20px;
-        font-weight: 600;
-    }
 }
 
-.quotesArea {
-    width: 90%;
-    margin: 0 auto 20px;
+.bookInfoArea {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 20px;
-    p:not(:nth-of-type(1)) {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
+    gap: 16px;
+    padding: 8px var(--page-padding) 28px;
+
+    img {
+        @include cover-shadow;
+        object-fit: contain;
     }
 }
 
-.addQuoteButton {
-    padding: 15px;
-    background: rgb(236, 236, 236);
-    border: 2px rgb(190, 190, 190) solid;
-    border-radius: 50px;
+.status {
+    padding: 5px 14px;
+    border-radius: 20px;
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+    font-size: var(--font-sub);
+    font-weight: 700;
+}
+
+.section {
+    padding: 24px var(--page-padding);
+}
+
+.progressBar {
+    height: 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    background: var(--color-surface-muted);
+    overflow: hidden;
+
+    div {
+        height: 100%;
+        border-radius: 5px;
+        background: var(--color-accent);
+    }
+}
+
+.subText {
+    color: var(--color-text-sub);
+    font-size: var(--font-sub);
+}
+
+.history {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--color-text-sub);
+    font-size: 14px;
+}
+
+.quoteList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.quoteButton {
+    display: block;
+    margin-top: 14px;
+    padding: 13px;
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    background: var(--color-surface);
+    font-size: var(--font-sub);
+    font-weight: 600;
+    text-align: center;
 }
