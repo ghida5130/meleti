@@ -12,153 +12,115 @@ import { Yes24SearchResultType } from "@/types/yes24";
 // hooks & utils
 import { useToast } from "@/hooks/redux/useToast";
 import { usePublicGetQuery } from "@/hooks/queries/usePublicGetQuery";
+import { useBookSearch } from "@/hooks/queries/useBookSearch";
 
 // components
 import Loading from "@/app/loading";
+import PageTitle from "@/components/ui/pageTitle";
 
 // public
 import searchBtn from "@/public/ui/searchBtn.svg";
 import emptyBookIcon from "@/public/bookImage/compare.webp";
 
+// 크기를 비교할 두 번째 책을 검색해서 고르는 화면 - baseItemId: 먼저 선택한 책
 export default function BookCompareSelectPage({ baseItemId }: { baseItemId: string | null }) {
     const router = useRouter();
     const { setToast } = useToast();
-    const [searchKeyword, setSearchKeyword] = useState("");
-    const [searchResult, setSearchResult] = useState<Yes24SearchResultType[] | []>([]);
-    const [selectedBookTitle, setSelectedBookTitle] = useState("-");
-    const [selectedBookCover, setSelectedBookCover] = useState<string | null>(null);
-    const [selectedBookItemId, setSelectedBookItemId] = useState<number | null>(null);
+    const [selectedBook, setSelectedBook] = useState<Yes24SearchResultType | null>(null);
+    const { keyword, setKeyword, search, searchedKeyword, results, isSearching } = useBookSearch();
 
-    // 사용자가 초기 선택한 도서 itemId로 도서 정보 API 요청
     const {
         data: baseData,
         isLoading: isBaseLoading,
         error: baseError,
     } = usePublicGetQuery<Yes24ItemLookupType>(`/api/books/yes24/lookup?itemId=${baseItemId}`);
 
-    // 검색 버튼 입력시 searchKeyword로 검색 결과 API 요청
-    const { isFetching: isSearchLoading, refetch: refetchSearch } = usePublicGetQuery<Yes24SearchResultType[]>(
-        `/api/books/yes24/search?query=${searchKeyword}`,
-        {
-            enabled: false,
-        }
-    );
-
-    // 검색 버튼 입력시 refetch 및 searchResult 갱신
-    const handleSearch = async () => {
-        const { data } = await refetchSearch();
-        if (data) setSearchResult(data);
-        else setSearchResult([]);
-    };
-
     // 비교 버튼 누르면 compare 페이지로 이동
     const handleCompare = () => {
-        if (baseItemId && selectedBookItemId) {
-            router.push(`/book/compare/${baseItemId}_${selectedBookItemId}`);
+        if (baseItemId && selectedBook) {
+            router.push(`/book/compare/${baseItemId}_${selectedBook.itemId}`);
         } else {
             setToast({ message: "비교할 책을 선택해주세요.", type: "error" });
         }
     };
 
-    // 페이지 최상단으로 스크롤
-    const scrollToTop = () => {
+    // 고른 책이 위쪽에 보이도록 화면 맨 위로 이동
+    const handleSelect = (book: Yes24SearchResultType) => {
+        setSelectedBook(book);
         window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
     if (isBaseLoading) return <Loading />;
-    if (baseError) return <div>base error</div>;
-    if (!baseData) return <div>데이터 없음</div>;
+    if (baseError || !baseData) return <p className={styles.message}>도서 정보를 불러오지 못했습니다.</p>;
+
     return (
         <div className={styles.wrap}>
-            <div className={styles.header}>
-                <p style={{ fontSize: "25px", fontWeight: "800" }}>책 사이즈 비교하기</p>
-            </div>
+            <PageTitle title="책 사이즈 비교하기" />
             <div className={styles.selectedArea}>
                 <div className={styles.selectedBook}>
                     <div className={styles.selectedBookImage}>
-                        <Image
-                            src={baseData.cover}
-                            alt="첫번째 선택 도서 표지"
-                            fill
-                            sizes="100px"
-                            style={{ objectFit: "contain" }}
-                        />
+                        <Image src={baseData.cover} alt="" fill sizes="110px" />
                     </div>
-                    <p className={styles.selectedBookText}>{baseData.title}</p>
+                    <p>{baseData.title}</p>
                 </div>
+                <span className={styles.versus}>VS</span>
                 <div className={styles.selectedBook}>
-                    <div className={`${styles.selectedBookImage} ${!selectedBookCover && styles.emptySelectedBook}`}>
-                        {selectedBookCover ? (
-                            <Image
-                                src={selectedBookCover}
-                                alt="두번째 선택 도서 표지"
-                                fill
-                                sizes="100px"
-                                style={{ objectFit: "contain" }}
-                            />
-                        ) : (
-                            <Image src={emptyBookIcon} alt="두번째 도서가 선택되지 않음" width={30} />
-                        )}
-                    </div>
-                    <p className={styles.selectedBookText}>{selectedBookTitle}</p>
+                    {selectedBook ? (
+                        <div className={styles.selectedBookImage}>
+                            <Image src={selectedBook.cover} alt="" fill sizes="110px" />
+                        </div>
+                    ) : (
+                        <div className={`${styles.selectedBookImage} ${styles.emptySelectedBook}`}>
+                            <Image src={emptyBookIcon} alt="" width={28} />
+                        </div>
+                    )}
+                    <p>{selectedBook ? selectedBook.title : "비교할 책을 골라 주세요"}</p>
                 </div>
             </div>
-            <button onClick={handleCompare} className={`${styles.compareBtn} ${selectedBookItemId && styles.bgBluePink}`}>
-                {selectedBookItemId ? "선택 완료" : "비교할 도서 선택"}
+            <button onClick={handleCompare} className={styles.compareBtn} aria-disabled={!selectedBook}>
+                {selectedBook ? "크기 비교하기" : "비교할 도서 선택"}
             </button>
-            <div className={styles.searchArea}>
+
+            <form
+                className={styles.searchArea}
+                onSubmit={(e) => {
+                    e.preventDefault();
+                    search();
+                }}
+            >
                 <input
-                    className={styles.searchInput}
-                    value={searchKeyword}
+                    value={keyword}
                     placeholder="비교할 책을 검색해주세요."
-                    onChange={(e) => {
-                        setSearchKeyword(e.target.value);
-                    }}
-                    onKeyDown={(e) => {
-                        if (e.key === "Enter") {
-                            handleSearch();
-                        }
-                    }}
-                ></input>
-                <button onClick={handleSearch} aria-label="검색">
-                    <Image src={searchBtn} alt="" width={20} />
+                    aria-label="비교할 책 검색어"
+                    onChange={(e) => setKeyword(e.target.value)}
+                />
+                <button type="submit" aria-label="검색">
+                    <Image src={searchBtn} alt="" width={18} />
                 </button>
-            </div>
-            <div className={styles.resultArea}>
-                {isSearchLoading ? (
-                    <Loading />
-                ) : searchResult.length ? (
-                    <div className={styles.resultGrid}>
-                        {searchResult.map((val) => {
-                            return (
-                                <button
-                                    onClick={() => {
-                                        setSelectedBookTitle(val.title);
-                                        setSelectedBookCover(val.cover);
-                                        setSelectedBookItemId(val.itemId);
-                                        scrollToTop();
-                                    }}
-                                    className={styles.resultItemButton}
-                                    key={val.itemId}
-                                >
-                                    <div className={styles.resultImageArea}>
-                                        <Image
-                                            src={val.cover}
-                                            alt={val.title}
-                                            fill
-                                            sizes="100px"
-                                            style={{ objectFit: "contain" }}
-                                        />
-                                    </div>
-                                    <p className={styles.resultItemText}>{val.title}</p>
-                                </button>
-                            );
-                        })}
-                    </div>
-                ) : (
-                    <div style={{ height: "1000px" }}>검색결과가 없습니다.</div>
-                )}
-            </div>
+            </form>
+
+            {isSearching && <Loading />}
+            {!isSearching && searchedKeyword && !results.length && (
+                <p className={styles.message}>검색 결과가 없습니다.</p>
+            )}
+            {!isSearching && (
+                <div className={styles.resultGrid}>
+                    {results.map((book) => (
+                        <button
+                            key={book.itemId}
+                            className={styles.resultItem}
+                            aria-pressed={selectedBook?.itemId === book.itemId}
+                            onClick={() => handleSelect(book)}
+                        >
+                            <div className={styles.resultImage}>
+                                <Image src={book.cover} alt="" fill sizes="120px" />
+                            </div>
+                            <p className={styles.resultTitle}>{book.title}</p>
+                            <p className={styles.resultAuthor}>{book.author.split("/")[0]}</p>
+                        </button>
+                    ))}
+                </div>
+            )}
         </div>
     );
 }
