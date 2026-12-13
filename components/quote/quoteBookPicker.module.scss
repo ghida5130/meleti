@@ -1,0 +1,54 @@
+@use "../../styles/mixins" as *;
+
+.searchBar {
+    @include search-bar;
+}
+
+.empty {
+    padding: 30px 0;
+    color: var(--color-text-sub);
+    font-size: var(--font-sub);
+    text-align: center;
+}
+
+.results {
+    display: flex;
+    flex-direction: column;
+    max-height: 320px;
+    margin-top: 10px;
+    overflow-y: auto;
+}
+
+.resultItem {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 8px 4px;
+    border-bottom: 1px solid var(--color-line);
+
+    img {
+        flex-shrink: 0;
+        object-fit: cover;
+        border-radius: 2px;
+    }
+}
+
+.bookInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.bookTitle {
+    @include ellipsis;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.bookAuthor {
+    @include ellipsis;
+    color: var(--color-text-sub);
+    font-size: var(--font-caption);
+}
