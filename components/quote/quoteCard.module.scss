@@ -1,0 +1,94 @@
+.card {
+    padding: 22px 20px 16px;
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    box-shadow: 0 2px 10px rgb(40 32 25 / 6%);
+}
+
+.text {
+    position: relative;
+    padding-top: 22px;
+    font-family: var(--font-quote), serif;
+    font-size: 16px;
+    line-height: 1.8;
+    word-break: keep-all;
+    white-space: pre-line;
+
+    // 여는 따옴표 장식
+    &::before {
+        content: "“";
+        position: absolute;
+        top: -10px;
+        left: -2px;
+        color: var(--color-accent);
+        font-size: 40px;
+        line-height: 1;
+    }
+}
+
+.book {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+    padding: 10px;
+    border-radius: var(--radius-small);
+    background: var(--color-bg);
+}
+
+.cover {
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 2px;
+    box-shadow: 0 1px 3px rgb(40 32 25 / 20%);
+}
+
+.bookInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.bookTitle {
+    overflow: hidden;
+    font-size: var(--font-sub);
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.bookAuthor {
+    overflow: hidden;
+    color: var(--color-text-sub);
+    font-size: var(--font-caption);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.footer {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    color: var(--color-text-faint);
+    font-size: var(--font-caption);
+}
+
+.authorImage {
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.authorName {
+    margin-right: auto;
+    color: var(--color-text-sub);
+    font-weight: 600;
+}
+
+.privateBadge {
+    padding: 2px 8px;
+    border-radius: 20px;
+    background: var(--color-surface-muted);
+    color: var(--color-text-sub);
+}
