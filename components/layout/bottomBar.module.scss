@@ -17,6 +17,24 @@
   }
 }
 
+// 하단바로 이동하는 동안 이전 화면을 덮는 로딩 화면 (금방 끝나는 이동에서는 보이지 않도록 조금 늦게 나타남)
+.movingScreen {
+  position: fixed;
+  top: 60px;
+  bottom: 0;
+  width: 100%;
+  max-width: 480px;
+  background: var(--color-bg);
+  z-index: 9998;
+  animation: showMovingScreen 0.15s 0.12s both;
+}
+
+@keyframes showMovingScreen {
+  from {
+    opacity: 0;
+  }
+}
+
 .bottomBar {
   position: relative;
   display: grid;
