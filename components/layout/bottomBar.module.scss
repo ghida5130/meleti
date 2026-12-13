@@ -2,7 +2,7 @@
   position: fixed;
   bottom: calc(12px + env(safe-area-inset-bottom, 0px));
   width: 100%;
-  max-width: 600px;
+  max-width: 480px;
   padding: 0 16px;
   pointer-events: none;
   z-index: 9999;

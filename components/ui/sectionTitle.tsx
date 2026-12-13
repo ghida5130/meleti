@@ -1,15 +1,6 @@
-export default function SectionTitle({ title, width = "100%" }: { title: string; width?: string }) {
-    return (
-        <h2
-            style={{
-                fontWeight: "700",
-                fontSize: "18px",
-                width: `${width}`,
-                padding: "20px 0",
-                margin: "0 auto",
-            }}
-        >
-            {title}
-        </h2>
-    );
+import styles from "./title.module.scss";
+
+// 화면 안의 한 구역 제목
+export default function SectionTitle({ title }: { title: string }) {
+    return <h2 className={styles.sectionTitle}>{title}</h2>;
 }

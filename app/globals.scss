@@ -1,6 +1,34 @@
 $background: rgb(215, 215, 215);
 $main_color: rgb(31, 31, 31);
 
+// 서비스 전체에서 함께 쓰는 색, 글자 크기, 간격
+:root {
+    // 색 - 무채색 바탕에 책갈피 같은 갈색 하나만 강조색으로 사용
+    --color-bg: rgb(245, 245, 245);
+    --color-surface: #ffffff;
+    --color-surface-muted: #ecebe9;
+    --color-text: rgb(31, 31, 31);
+    --color-text-sub: #6f6a65;
+    --color-text-faint: #9c9791;
+    --color-line: #e1dfdc;
+    --color-accent: #8a6a52;
+    --color-accent-soft: #f1e9e2;
+    --color-error: #c0392b;
+
+    // 글자 크기
+    --font-page-title: 22px;
+    --font-section-title: 17px;
+    --font-body: 15px;
+    --font-sub: 13px;
+    --font-caption: 12px;
+
+    // 간격과 모서리
+    --page-padding: 20px;
+    --section-gap: 28px;
+    --radius-card: 14px;
+    --radius-small: 8px;
+}
+
 @layer base {
     html,
     body {
@@ -11,6 +39,8 @@ $main_color: rgb(31, 31, 31);
         box-sizing: border-box;
         user-select: none;
         font-weight: 400;
+        font-size: var(--font-body);
+        line-height: 1.45;
         color: $main_color;
         background: $background;
         -webkit-font-smoothing: antialiased;
@@ -52,9 +82,12 @@ $main_color: rgb(31, 31, 31);
         font-weight: inherit;
         font-size: inherit;
     }
-    input {
+    input,
+    textarea,
+    select {
         font-family: inherit;
         font-size: inherit;
+        color: inherit;
     }
     ul,
     li {
