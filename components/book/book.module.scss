@@ -9,53 +9,90 @@
 }
 
 .basicInfoArea {
-    width: 90%;
-    margin: 15px auto;
-    p,
-    h1,
-    h2 {
-        margin-top: 7px;
-        max-width: 100%;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+    padding: 20px var(--page-padding) 24px;
+}
+
+.title {
+    font-size: var(--font-page-title);
+    font-weight: 800;
+    line-height: 1.35;
+    word-break: keep-all;
+}
+
+.subTitle {
+    margin-top: 6px;
+    color: var(--color-text-sub);
+    word-break: keep-all;
+}
+
+// 저자, 출판사, 쪽수, 분야
+.metaList {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 18px;
+    color: var(--color-text-sub);
+    font-size: 14px;
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
     }
-    h1 {
-        margin-top: 20px;
-    }
-    p:nth-of-type(1) {
-        margin-top: 20px;
+
+    img {
+        flex-shrink: 0;
+        opacity: 0.6;
     }
 }
 
-.publisher {
-    display: inline-block;
-    vertical-align: bottom;
-    max-width: 160px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+.section {
+    padding: 24px var(--page-padding);
 }
 
-.infoArea {
-    width: 90%;
-    margin: 0 auto;
-    p {
-        margin-bottom: 20px;
+.description {
+    color: var(--color-text-sub);
+    line-height: 1.7;
+    white-space: pre-line;
+}
+
+.source {
+    margin-top: 16px;
+    color: var(--color-text-faint);
+    font-size: var(--font-caption);
+
+    a {
+        text-decoration: underline;
     }
 }
 
-.bookRecommendArea {
-    width: 90%;
-    margin: 0 auto 20px;
+.quoteList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
-.quotesArea {
-    width: 90%;
-    margin: 0 auto;
-    p:not(:nth-of-type(1)) {
-        margin-bottom: 20px;
-    }
+.emptyQuote {
+    padding: 20px 0;
+    color: var(--color-text-sub);
+    font-size: var(--font-sub);
+    text-align: center;
+}
+
+.quoteButton {
+    display: block;
+    margin-top: 14px;
+    padding: 13px;
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    background: var(--color-surface);
+    font-size: var(--font-sub);
+    font-weight: 600;
+    text-align: center;
+}
+
+.relatedSection {
+    margin-bottom: var(--section-gap);
 }
 
 .popupArea {
