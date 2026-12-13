@@ -1,0 +1,49 @@
+.wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 12px var(--page-padding) var(--section-gap);
+
+    div {
+        border-radius: var(--radius-small);
+        background: var(--color-surface-muted);
+        animation: pulse 1.5s ease-in-out infinite;
+    }
+}
+
+.viewer {
+    height: 320px;
+    margin-bottom: 10px;
+}
+
+.titleLine {
+    width: 55%;
+    height: 24px;
+}
+
+.line {
+    height: 14px;
+}
+
+.shortLine {
+    width: 70%;
+    height: 14px;
+}
+
+.card {
+    height: 150px;
+    margin-top: 6px;
+    border-radius: var(--radius-card);
+}
+
+@keyframes pulse {
+    50% {
+        opacity: 0.5;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wrap div {
+        animation: none;
+    }
+}
