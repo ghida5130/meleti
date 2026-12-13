@@ -13,23 +13,23 @@ export default function QuoteBookPicker({ onSelect }: { onSelect: (book: Yes24Se
 
     return (
         <div>
-            <form
-                className={styles.searchBar}
-                onSubmit={(e) => {
-                    e.preventDefault();
-                    search();
-                }}
-            >
+            {/* 글귀 작성 폼 안에 놓이므로 form 대신 Enter 키와 버튼으로 검색 */}
+            <div className={styles.searchBar}>
                 <input
                     value={keyword}
                     onChange={(e) => setKeyword(e.target.value)}
+                    onKeyDown={(e) => {
+                        if (e.key !== "Enter") return;
+                        e.preventDefault();
+                        search();
+                    }}
                     placeholder="책 제목이나 저자를 검색해 주세요"
                     aria-label="책 검색어"
                 />
-                <button type="submit" aria-label="검색">
+                <button type="button" aria-label="검색" onClick={search}>
                     <Image src={searchBtn} alt="" width={18} />
                 </button>
-            </form>
+            </div>
 
             {isSearching && <Loading />}
             {!isSearching && searchedKeyword && !results.length && (
