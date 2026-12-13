@@ -1,9 +1,12 @@
+import { revalidateTag, unstable_cache } from "next/cache";
 import { admin } from "@/lib/firebase/firebaseAdmin";
 import { Quote, QuoteInput } from "@/types/quote";
 
 // Firestore quotes 컬렉션
 // - 문서 하나가 글귀 하나이고, 작성자 이름과 책 정보를 함께 담아 목록을 한 번의 조회로 표시
 // - isPublic이 true인 글귀만 커뮤니티와 도서 상세에 노출
+const PUBLIC_QUOTES_TAG = "public-quotes";
+
 const quotesRef = () => admin.firestore().collection("quotes");
 
 function toQuotes(snapshot: FirebaseFirestore.QuerySnapshot): Quote[] {
@@ -29,12 +32,17 @@ function toQuotes(snapshot: FirebaseFirestore.QuerySnapshot): Quote[] {
 }
 
 // 공개된 글귀 목록 조회 (itemId를 주면 그 책의 글귀만)
-export async function getPublicQuotes(itemId?: string): Promise<Quote[]> {
-    const publicQuotes = quotesRef().where("isPublic", "==", true);
-    const query = itemId ? publicQuotes.where("itemId", "==", itemId) : publicQuotes;
+// 조회 결과를 보관해 두고, 새 글귀가 작성되면 createQuote에서 보관분을 비움
+export const getPublicQuotes = unstable_cache(
+    async (itemId?: string): Promise<Quote[]> => {
+        const publicQuotes = quotesRef().where("isPublic", "==", true);
+        const query = itemId ? publicQuotes.where("itemId", "==", itemId) : publicQuotes;
 
-    return toQuotes(await query.get());
-}
+        return toQuotes(await query.get());
+    },
+    ["public-quotes"],
+    { tags: [PUBLIC_QUOTES_TAG] }
+);
 
 // 사용자가 남긴 글귀 조회 (비공개 포함, itemId를 주면 그 책의 글귀만)
 export async function getUserQuotes(uid: string, itemId?: string): Promise<Quote[]> {
@@ -61,4 +69,7 @@ export async function createQuote(
         isPublic: input.isPublic,
         createdAt: admin.firestore.FieldValue.serverTimestamp(),
     });
+
+    // 커뮤니티, 도서 상세, 메인의 글귀가 다음 방문부터 새로 조회되도록 함
+    if (input.isPublic) revalidateTag(PUBLIC_QUOTES_TAG);
 }
