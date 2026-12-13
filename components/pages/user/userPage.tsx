@@ -5,47 +5,37 @@ import Link from "next/link";
 import MyPageUserInfoArea from "@/components/myPage/myPageUserInfoArea";
 import UserMonthlyStatsChart from "@/components/myPage/userMonthlyStatsChart";
 import LogoutButton from "@/components/myPage/logoutButton";
+import DivideLine from "@/components/ui/divideLine";
+import SectionTitle from "@/components/ui/sectionTitle";
 
 export default function UserPage() {
     return (
         <div className={styles.wrap}>
             <MyPageUserInfoArea />
-            <div className={styles.divide} />
-            <div className={styles.chartArea}>
-                <div className={styles.menuTitle}>{new Date().getFullYear()}년 독서 통계</div>
+            <DivideLine />
+            <section className={styles.chartArea}>
+                <SectionTitle title={`${new Date().getFullYear()}년 독서 통계`} />
                 <UserMonthlyStatsChart />
-            </div>
-            <div className={styles.divide} />
-            <div className={styles.menuArea}>
-                <div className={styles.menuTitle}>보관함</div>
+            </section>
+            <DivideLine />
+            <nav className={styles.menuArea}>
+                <h2 className={styles.menuTitle}>나의 기록</h2>
                 <ul>
                     <li>
-                        <Link href="/">즐겨찾기</Link>
+                        <Link href="/myshelf">나의 서재</Link>
                     </li>
                     <li>
-                        <Link href="/">좋아요 표시한 구절</Link>
+                        <Link href="/user/quotes">내가 쓴 글귀</Link>
                     </li>
                 </ul>
-                <div className={styles.menuTitle}>독서 기록 관리</div>
+                <h2 className={styles.menuTitle}>계정</h2>
                 <ul>
                     <li>
-                        <Link href="/myshelf">나의 독서일기</Link>
-                    </li>
-                    <li>
-                        <Link href="/">독서 기록 통계</Link>
-                    </li>
-                    <li>
-                        <Link href="/">기록 초기화</Link>
-                    </li>
-                </ul>
-                <div className={styles.menuTitle}>계정 정보</div>
-                <ul>
-                    <li>
-                        <Link href="/">개인정보 관리</Link>
+                        <Link href="/user/profile">개인정보 관리</Link>
                     </li>
                     <LogoutButton />
                 </ul>
-            </div>
+            </nav>
         </div>
     );
 }

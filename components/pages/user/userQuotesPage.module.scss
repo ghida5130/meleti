@@ -1,0 +1,23 @@
+@use "../../../styles/mixins" as *;
+
+.wrap {
+    padding-bottom: var(--section-gap);
+}
+
+.newButton {
+    @include outline-button;
+    flex-shrink: 0;
+}
+
+.quoteList {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 0 var(--page-padding);
+}
+
+.message {
+    padding: 60px var(--page-padding);
+    color: var(--color-text-sub);
+    text-align: center;
+}

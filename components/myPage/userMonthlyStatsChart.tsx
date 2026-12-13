@@ -30,7 +30,7 @@ export default function UserMonthlyStatsChart() {
 
     if (isLoading) return <ChartSkeleton />;
     if (error) return <div>에러: {error.message}</div>;
-    const colors = ["#aab5c7", "#cac6d1", "#cfc7bd"];
+    const colors = ["#8a6a52", "#b5a293", "#d6cdc5"];
 
     const chartData = fillMissingMonths(data?.data ?? [], year).map((item, index) => ({
         ...item,

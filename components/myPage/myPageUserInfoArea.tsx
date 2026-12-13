@@ -12,55 +12,39 @@ import { useSecureGetQuery } from "@/hooks/queries/useSecureGetQuery";
 
 // public
 import defaultProfileImage from "@/public/mypage/defaultProfileImage.webp";
-import Link from "next/link";
 
+const readingStatuses = [
+    { key: "wish", label: "읽고 싶은 책" },
+    { key: "reading", label: "읽고 있는 책" },
+    { key: "finished", label: "다 읽은 책" },
+] as const;
+
+// 마이페이지 맨 위 - 프로필과 독서 상태별 권수
 export default function MyPageUserInfoArea() {
-  const { userName, userImage } = useUserData();
-  const { data, isLoading, error } = useSecureGetQuery<CountByStatusType>(
-    "/api/users/library/count",
-  );
+    const { userName, userEmail, userImage } = useUserData();
+    const { data, isLoading } = useSecureGetQuery<CountByStatusType>("/api/users/library/count");
 
-  return (
-    <>
-      <div className={styles.header}>
-        <p>
-          반갑습니다, <span>{userName}</span>님.
-        </p>
-      </div>
-      <div className={styles.profileArea}>
-        <div className={styles.profileImage}>
-          <Image
-            src={userImage ?? defaultProfileImage}
-            alt="profile image"
-            fill
-            priority
-            placeholder="empty"
-          />
-        </div>
-        <Link href="/user/profile/image/edit">프로필 이미지 수정</Link>
-        {/* <p>{userName}</p> */}
-        {/* <p>{userEmail}</p> */}
-      </div>
-      <div className={styles.readingStatusArea}>
-        {isLoading ? (
-          <p>서재 개수 불러오는중...</p>
-        ) : (
-          <>
-            <div className={styles.readingInfo}>
-              <p>{error ? "-" : (data?.wish ?? 0)}</p>
-              <p>읽고 싶은 책</p>
+    return (
+        <>
+            <div className={styles.profileArea}>
+                <div className={styles.profileImage}>
+                    <Image src={userImage ?? defaultProfileImage} alt="" fill sizes="64px" priority />
+                </div>
+                <div>
+                    <p className={styles.greeting}>
+                        반갑습니다, <strong>{userName}</strong>님.
+                    </p>
+                    <p className={styles.email}>{userEmail}</p>
+                </div>
             </div>
-            <div className={styles.readingInfo}>
-              <p>{error ? "-" : (data?.reading ?? 0)}</p>
-              <p>읽고 있는 책</p>
-            </div>
-            <div className={styles.readingInfo}>
-              <p>{error ? "-" : (data?.finished ?? 0)}</p>
-              <p>다 읽은 책</p>
-            </div>
-          </>
-        )}
-      </div>
-    </>
-  );
+            <ul className={styles.readingStatusArea}>
+                {readingStatuses.map(({ key, label }) => (
+                    <li key={key}>
+                        <strong>{isLoading ? "-" : (data?.[key] ?? "-")}</strong>
+                        <span>{label}</span>
+                    </li>
+                ))}
+            </ul>
+        </>
+    );
 }
