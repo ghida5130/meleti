@@ -2,25 +2,29 @@
     width: 100%;
     max-width: 480px;
     min-width: 320px;
+    padding: 0 var(--page-padding);
+    box-sizing: border-box;
     position: fixed;
     z-index: 99999;
     bottom: calc(96px + env(safe-area-inset-bottom, 0px));
     display: flex;
     justify-content: center;
+    pointer-events: none;
     visibility: visible;
     opacity: 1;
     transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
 }
 
 .toast {
-    background: white;
-    padding: 8px 20px;
-    border-radius: 50px;
-    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-
-    p {
-        font-size: 17px;
-    }
+    padding: 11px 18px;
+    border-radius: 12px;
+    background: var(--color-text);
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
+    word-break: keep-all;
 }
 
 .hide {
