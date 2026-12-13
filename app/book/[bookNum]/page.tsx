@@ -1,20 +1,18 @@
 import type { Metadata } from "next";
-import { Yes24ItemLookupType } from "@/app/api/books/yes24/lookup/route";
+import { fetchYes24Book, isYes24ItemId } from "@/lib/api/fetchYes24Book";
 import BookDetailPage from "@/components/pages/book/bookDetailpage";
 import { parseAuthorNames } from "@/utils/book/parseAuthorNames";
 
 // 동적 메타데이터
 export async function generateMetadata({ params }: { params: { bookNum: string } }): Promise<Metadata> {
     const itemId = params.bookNum;
-    const res = await fetch(`${process.env.SERVER_BASE_URL}/api/books/yes24/lookup?itemId=${itemId}`, {
-        next: { revalidate: 0 },
-    });
+    // 본문과 같은 조회 결과를 함께 사용 (하루 동안 보관)
+    const book = isYes24ItemId(itemId) ? await fetchYes24Book(itemId) : null;
 
-    if (!res.ok) {
+    if (!book) {
         return { title: "Meleti - 도서 정보" };
     }
 
-    const book = (await res.json()) as Yes24ItemLookupType;
     const authorNames = parseAuthorNames(book.author);
     const pageTitle = `Meleti - ${book.title}`;
     // 책 소개의 줄바꿈을 공백으로 바꾸고 검색 결과에 표시되는 길이로 자름

@@ -1,7 +1,7 @@
 import styles from "@/components/book/book.module.scss";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { Yes24ItemLookupType } from "@/app/api/books/yes24/lookup/route";
+import { fetchYes24Book, isYes24ItemId } from "@/lib/api/fetchYes24Book";
 import { parseAuthorNames } from "@/utils/book/parseAuthorNames";
 import { toXLImageUrl } from "@/utils/book/toXLImageUrl";
 import { BookProvider } from "../../../providers/BookContext";
@@ -21,12 +21,8 @@ import AddToLibraryPopup from "@/components/book/popup/AddToLibraryPopup";
 import Book3DViewer from "@/components/book/viewer/book3DViewer";
 
 export default async function BookDetailPage({ bookNum }: { bookNum: string }) {
-    const res = await fetch(`${process.env.SERVER_BASE_URL}/api/books/yes24/lookup?itemId=${bookNum}`, {
-        next: { revalidate: 0 },
-    });
-    if (!res.ok) notFound();
-
-    const book = (await res.json()) as Yes24ItemLookupType;
+    const book = isYes24ItemId(bookNum) ? await fetchYes24Book(bookNum) : null;
+    if (!book) notFound();
 
     // json-LD
     const jsonLD = {
