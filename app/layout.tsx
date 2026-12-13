@@ -2,12 +2,12 @@ import type { Metadata, Viewport } from "next";
 import "./tailwind.css";
 import "./globals.scss";
 import styles from "./layout.module.scss";
-import { suit } from "@/lib/fonts";
+import { quoteFont, suit } from "@/lib/fonts";
 
 // 하단 메뉴의 첫 내부 이동 시 스타일이 늦게 적용되지 않도록 주요 화면의 CSS를 초기 로드에 포함
 import "@/components/mainPage/home.module.scss";
-import "@/components/mainPage/carousel.module.scss";
-import "@/components/skeletons/carouselSkeleton.module.scss";
+import "@/components/book/carousel/carousel.module.scss";
+import "@/components/book/carousel/carouselSkeleton.module.scss";
 import "@/components/search/search.module.scss";
 import "@/components/myshelf/myshelf.module.scss";
 import "@/components/pages/community/communityPage.module.scss";
@@ -46,7 +46,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ko" className={suit.className}>
+    <html lang="ko" className={`${suit.className} ${quoteFont.variable}`}>
       <body>
         <div className={styles.pageWrap}>
           <StoreProvider>

@@ -1,4 +1,5 @@
 import localFont from "next/font/local";
+import { Gowun_Batang } from "next/font/google";
 
 export const suit = localFont({
     src: [
@@ -10,4 +11,13 @@ export const suit = localFont({
     ],
     display: "swap",
     preload: true,
+});
+
+// 글귀에만 쓰는 명조 계열 글꼴 (CSS에서는 var(--font-quote)로 사용)
+export const quoteFont = Gowun_Batang({
+    weight: ["400", "700"],
+    subsets: ["latin"],
+    display: "swap",
+    preload: false,
+    variable: "--font-quote",
 });

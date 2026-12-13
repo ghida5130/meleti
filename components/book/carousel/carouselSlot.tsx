@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { Yes24ItemsType } from "@/types/yes24";
-import CarouselSkeleton from "@/components/skeletons/carouselSkeleton";
+import CarouselSkeleton from "./carouselSkeleton";
 
 const Carousel = dynamic(() => import("./carousel"), {
     loading: () => <CarouselSkeleton />,

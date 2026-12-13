@@ -1,79 +1,71 @@
+@use "../../../styles/mixins" as *;
+
+// 화면 양옆 여백까지 목록이 이어지도록 여백만큼 바깥으로 넓힘
 .wrap {
-    width: 100%;
+    margin: 0 calc(var(--page-padding) * -1);
 }
 
-.bestSellerWrap {
+.list {
     display: flex;
-    gap: 8px;
+    gap: 14px;
     overflow-x: auto;
+    padding: 4px var(--page-padding) 8px;
     cursor: grab;
     user-select: none;
     -ms-overflow-style: none;
     scrollbar-width: none;
-    padding: 2px 2px 12px;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
 
     &:active {
         cursor: grabbing;
     }
 
-    > a {
-        flex: 0 0 140px;
-        color: inherit;
-        text-decoration: none;
+    > li {
+        flex: 0 0 116px;
     }
 
-    > a:focus-visible {
-        outline: 2px solid #9b806c;
+    a {
+        display: block;
+    }
+
+    a:focus-visible {
+        outline: 2px solid var(--color-accent);
         outline-offset: 2px;
         border-radius: 4px;
     }
+}
 
-    .bestSellerItem {
-        width: 140px;
-        height: 240px;
+.bookImage {
+    position: relative;
+    width: 100%;
+    height: 168px;
+
+    img {
+        @include cover-shadow;
+        object-fit: contain;
+        object-position: center bottom;
+        transition: transform 0.2s ease;
     }
+}
 
-    .bookImage {
-        position: relative;
-        width: 100%;
-        height: 176px;
+a:hover .bookImage img {
+    transform: translateY(-3px);
+}
 
-        img {
-            object-fit: contain;
-            object-position: center bottom;
-            filter: drop-shadow(0 4px 4px rgb(40 32 25 / 18%));
-            transition: transform 0.2s ease;
-        }
-    }
+.bookTitle {
+    @include line-clamp(2);
+    margin-top: 10px;
+    font-size: var(--font-sub);
+    font-weight: 600;
+    line-height: 1.35;
+}
 
-    > a:hover .bookImage img {
-        transform: translateY(-3px);
-    }
-
-    .bestSellerTitleArea {
-        height: 64px;
-        width: calc(100% - 12px);
-        margin: 0 auto;
-        padding-top: 10px;
-    }
-
-    .bookTitle {
-        display: -webkit-box;
-        overflow: hidden;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 2;
-        font-size: 13px;
-        font-weight: 600;
-        line-height: 1.25;
-    }
-
-    .bookAuthor {
-        overflow: hidden;
-        margin-top: 3px;
-        color: #77716c;
-        font-size: 12px;
-        line-height: 1.2;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-    }
+.bookAuthor {
+    @include ellipsis;
+    margin-top: 3px;
+    color: var(--color-text-sub);
+    font-size: var(--font-caption);
 }

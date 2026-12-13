@@ -1,0 +1,103 @@
+// 여러 화면에서 함께 쓰는 스타일 조각
+
+// 화면의 주된 동작 버튼 (작성 완료, 선택 완료 등)
+@mixin primary-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    height: 50px;
+    border-radius: 12px;
+    background: var(--color-text);
+    color: white;
+    font-size: var(--font-body);
+    font-weight: 600;
+
+    &:disabled {
+        background: var(--color-text-faint);
+        cursor: default;
+    }
+}
+
+// 덜 강조되는 보조 버튼
+@mixin outline-button {
+    padding: 7px 14px;
+    border: 1px solid var(--color-line);
+    border-radius: 20px;
+    background: var(--color-surface);
+    color: var(--color-text-sub);
+    font-size: var(--font-sub);
+    font-weight: 600;
+}
+
+// 입력 칸
+@mixin text-field {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--color-line);
+    border-radius: 10px;
+    background: var(--color-surface);
+    outline: none;
+
+    &::placeholder {
+        color: var(--color-text-faint);
+    }
+
+    &:focus {
+        border-color: var(--color-accent);
+    }
+}
+
+// 검색어 입력 줄 (입력 칸과 검색 버튼)
+@mixin search-bar {
+    display: flex;
+    align-items: center;
+    height: 46px;
+    padding: 0 6px 0 18px;
+    border: 1px solid var(--color-line);
+    border-radius: 23px;
+    background: var(--color-surface);
+
+    &:focus-within {
+        border-color: var(--color-accent);
+    }
+
+    input {
+        flex: 1;
+        min-width: 0;
+        height: 100%;
+        border: none;
+        background: none;
+        outline: none;
+    }
+
+    button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 40px;
+        height: 40px;
+    }
+}
+
+// 한 줄을 넘는 글자는 말줄임
+@mixin ellipsis {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+// 여러 줄을 넘는 글자는 말줄임
+@mixin line-clamp($lines) {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: $lines;
+}
+
+// 책 표지 아래에 깔리는 그림자
+@mixin cover-shadow {
+    filter: drop-shadow(0 4px 5px rgb(40 32 25 / 18%));
+}

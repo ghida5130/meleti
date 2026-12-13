@@ -1,0 +1,31 @@
+// 화면 양옆 여백까지 이어지도록 여백만큼 바깥으로 넓힌 가로 목록
+.chips {
+    display: flex;
+    gap: 8px;
+    margin: 0 calc(var(--page-padding) * -1);
+    padding: 2px var(--page-padding);
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    a {
+        display: block;
+        padding: 8px 15px;
+        border: 1px solid var(--color-line);
+        border-radius: 20px;
+        background: var(--color-surface);
+        color: var(--color-text-sub);
+        font-size: var(--font-sub);
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    a[aria-current="true"] {
+        border-color: var(--color-text);
+        background: var(--color-text);
+        color: white;
+    }
+}

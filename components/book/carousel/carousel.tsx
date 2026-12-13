@@ -8,11 +8,8 @@ import Link from "next/link";
 // types
 import { Yes24ItemsType } from "@/types/yes24";
 
-interface CarouselData {
-    data?: Yes24ItemsType[];
-}
-
-export default function Carousel({ data }: CarouselData) {
+// 책 표지를 가로로 넘겨 보는 목록 (마우스로 끌어서도 넘길 수 있음)
+export default function Carousel({ data }: { data: Yes24ItemsType[] }) {
     const containerRef = useRef<HTMLUListElement>(null);
     const [isDragging, setIsDragging] = useState(false);
     const [startX, setStartX] = useState(0);
@@ -67,34 +64,22 @@ export default function Carousel({ data }: CarouselData) {
 
     return (
         <div className={styles.wrap} onDragStart={(e) => e.preventDefault()}>
-            <ul className={styles.bestSellerWrap} ref={containerRef} onMouseDown={handleMouseDown}>
-                {data ? (
-                    data.map((val, idx) => {
-                        // "저자 저/역자 역" 형태에서 첫 번째 저자 표기만 표시
-                        const author = val.author.split("/")[0];
-                        return (
-                            <Link key={`best seller ${idx + 1}`} href={`/book/${val.itemId}`} onClick={handleClick}>
-                                <div className={styles.bestSellerItem}>
-                                    <div className={styles.bookImage}>
-                                        <Image
-                                            src={val.cover}
-                                            alt={val.title}
-                                            fill
-                                            sizes="140px"
-                                            priority={idx < 3}
-                                        />
-                                    </div>
-                                    <div className={styles.bestSellerTitleArea}>
-                                        <p className={styles.bookTitle}>{val.title}</p>
-                                        <p className={styles.bookAuthor}>{author}</p>
-                                    </div>
+            <ul className={styles.list} ref={containerRef} onMouseDown={handleMouseDown}>
+                {data.map((val) => {
+                    // "저자 저/역자 역" 형태에서 첫 번째 저자 표기만 표시
+                    const author = val.author.split("/")[0];
+                    return (
+                        <li key={val.itemId}>
+                            <Link href={`/book/${val.itemId}`} onClick={handleClick}>
+                                <div className={styles.bookImage}>
+                                    <Image src={val.cover} alt="" fill sizes="130px" />
                                 </div>
+                                <p className={styles.bookTitle}>{val.title}</p>
+                                <p className={styles.bookAuthor}>{author}</p>
                             </Link>
-                        );
-                    })
-                ) : (
-                    <li>Carousel이 표시될 자리입니다.</li>
-                )}
+                        </li>
+                    );
+                })}
             </ul>
         </div>
     );
