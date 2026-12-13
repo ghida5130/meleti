@@ -10,11 +10,8 @@ import searchBtn from "@/public/ui/searchBtn.svg";
 import backArrow from "@/public/ui/back_arrow.svg";
 
 const recentSearchStorageKey = "meleti:recent-searches";
-const recommendedBooks = [
-    { title: "멸망 이전의 샹그릴라", author: "나기라 유", cover: "/test/frontTestImage.jpg" },
-    { title: "채식주의자", author: "한강", cover: "/test/frontTestImage2.jpg" },
-];
 
+// 검색어 입력과 최근 검색어 목록
 export default function SearchClient() {
     const inputRef = useRef<HTMLInputElement>(null);
     const [recentSearches, setRecentSearches] = useState<string[]>([]);
@@ -59,8 +56,8 @@ export default function SearchClient() {
     return (
         <>
             <div className={styles.searchArea}>
-                <Link href="/">
-                    <Image src={backArrow} alt="back button" width={20} />
+                <Link href="/" aria-label="홈으로">
+                    <Image src={backArrow} alt="" width={20} />
                 </Link>
                 <form
                     className={styles.searchFormArea}
@@ -81,7 +78,7 @@ export default function SearchClient() {
                         placeholder="검색어를 입력하세요"
                     />
                     <button type="submit" aria-label="검색">
-                        <Image src={searchBtn} alt="" width={20} />
+                        <Image src={searchBtn} alt="" width={18} />
                     </button>
                 </form>
             </div>
@@ -104,26 +101,6 @@ export default function SearchClient() {
                 ) : (
                     <p className={styles.emptySearch}>최근 검색어가 없습니다.</p>
                 )}
-            </div>
-
-            <div className={styles.recommendBooksArea}>
-                <h2 className={styles.sectionTitle}>추천하는 책</h2>
-                <ul className={styles.recommendedBooks}>
-                    {recommendedBooks.map((book) => (
-                        <li key={book.title}>
-                            <Link
-                                href={`/search/result?query=${encodeURIComponent(book.title)}`}
-                                onClick={() => saveRecentSearch(book.title)}
-                            >
-                                <div className={styles.recommendedCover}>
-                                    <Image src={book.cover} alt={`${book.title} 표지`} fill sizes="(max-width: 600px) 45vw, 240px" />
-                                </div>
-                                <p className={styles.bookTitle}>{book.title}</p>
-                                <p className={styles.bookAuthor}>{book.author}</p>
-                            </Link>
-                        </li>
-                    ))}
-                </ul>
             </div>
         </>
     );

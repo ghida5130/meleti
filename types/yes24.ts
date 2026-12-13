@@ -41,8 +41,12 @@ export interface Yes24SearchResultType {
     author: string;
     publisher: string;
     publishDate: string;
-    shopPrice: number;
-    salePrice: number;
     starScore: number;
     cover: string;
+}
+
+// 도서 검색 응답 - hasMore: 다음 페이지가 더 있는지
+export interface Yes24SearchResponse {
+    items: Yes24SearchResultType[];
+    hasMore: boolean;
 }

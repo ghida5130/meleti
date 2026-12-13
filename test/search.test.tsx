@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import Search from "@/app/search/page";
+import Search from "@/components/search/searchClient";
 
 describe("Search page", () => {
     beforeEach(() => {
@@ -84,12 +84,5 @@ describe("Search page", () => {
         render(<Search />);
         fireEvent.change(screen.getByLabelText("검색어"), { target: { value: "소설" } });
         expect(fireEvent.submit(screen.getByTestId("search-form"))).toBe(true);
-    });
-
-    it("추천 도서의 표지와 검색 링크 표시", () => {
-        render(<Search />);
-        expect(screen.getByRole("img", { name: "멸망 이전의 샹그릴라 표지" })).toHaveAttribute("src", "/test/frontTestImage.jpg");
-        expect(screen.getByRole("img", { name: "채식주의자 표지" })).toHaveAttribute("src", "/test/frontTestImage2.jpg");
-        expect(screen.getByRole("link", { name: /채식주의자/ })).toHaveAttribute("href", `/search/result?query=${encodeURIComponent("채식주의자")}`);
     });
 });

@@ -1,15 +1,14 @@
 import SearchResultPage from "@/components/pages/search/searchResultPage";
+import { findBookCategory } from "@/utils/book/bookCategories";
 
-export async function generateMetadata({ searchParams }: { searchParams: { query?: string } }) {
-    if (!searchParams.query) {
-        return { title: "Meleti - 검색결과" };
-    }
+type SearchParams = { query?: string; categoryId?: string };
 
-    return {
-        title: `Meleti - ${searchParams.query} 검색결과`,
-    };
+export async function generateMetadata({ searchParams }: { searchParams: SearchParams }) {
+    const title = searchParams.query ?? findBookCategory(searchParams.categoryId)?.name;
+
+    return { title: title ? `Meleti - ${title} 검색결과` : "Meleti - 검색결과" };
 }
 
-export default async function SearchResult({ searchParams }: { searchParams: { query?: string } }) {
-    return <SearchResultPage query={searchParams.query} />;
+export default function SearchResult({ searchParams }: { searchParams: SearchParams }) {
+    return <SearchResultPage query={searchParams.query?.trim()} categoryId={searchParams.categoryId} />;
 }

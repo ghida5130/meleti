@@ -1,40 +1,95 @@
+@use "../../../styles/mixins" as *;
+
 .wrap {
-    width: 90%;
-    margin: 30px auto;
+    padding: 0 var(--page-padding) var(--section-gap);
 }
 
-.main {
+.header {
     display: flex;
-    flex-direction: column;
-    margin: 30px 0;
-    gap: 40px;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0 16px;
+}
+
+.title {
+    @include ellipsis;
+    font-size: var(--font-page-title);
+    font-weight: 800;
+}
+
+.message {
+    padding: 60px 0;
+    color: var(--color-text-sub);
+    text-align: center;
+}
+
+.list {
+    margin-top: 8px;
 }
 
 .item {
     display: flex;
-    height: 160px;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--color-line);
 }
 
-.bookCoverImage {
+.cover {
     position: relative;
-    width: 140px;
-    height: 160px;
+    flex-shrink: 0;
+    width: 76px;
+    height: 110px;
+
+    img {
+        @include cover-shadow;
+        object-fit: contain;
+    }
 }
 
 .bookInfo {
-    margin-left: 10px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    height: 100%;
-    width: 100%;
-    padding: 10px 0;
-    overflow: hidden;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+}
 
-    p {
-        width: 100%;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
+.bookTitle {
+    @include line-clamp(2);
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.bookAuthor {
+    @include ellipsis;
+    color: var(--color-text-sub);
+    font-size: var(--font-sub);
+}
+
+.bookMeta {
+    @include ellipsis;
+    color: var(--color-text-faint);
+    font-size: var(--font-caption);
+}
+
+.bookScore {
+    color: var(--color-accent);
+    font-size: var(--font-caption);
+    font-weight: 700;
+}
+
+.moreButton {
+    @include outline-button;
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    padding: 13px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.source {
+    margin-top: 24px;
+    color: var(--color-text-faint);
+    font-size: var(--font-caption);
 }
