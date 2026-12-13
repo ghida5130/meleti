@@ -1,38 +1,29 @@
-import { Suspense } from "react";
 import styles from "./home.module.scss";
-
-// hooks & utils
-import { fetchYes24Items } from "@/lib/api/fetchYes24Items";
+import { bookCategories } from "@/utils/book/bookCategories";
 
 // components
 import SectionTitle from "../ui/sectionTitle";
-import CarouselSlot from "./carouselSlot";
-import CarouselSkeleton from "../skeletons/carouselSkeleton";
+import CategoryChips from "../book/categoryChips";
+import BookCarouselSection from "../book/carousel/bookCarouselSection";
+import TodayQuote from "./todayQuote";
 
-const sections = [
-    { type: "bestseller", title: "베스트 셀러" },
-    { type: "newproductAttention", title: "주목할만한 신간" },
-    { type: "bestsellerSteady", title: "스테디셀러" },
-];
+const [novel, essay] = bookCategories;
 
-async function CarouselSection({ type }: { type: string }) {
-    const data = await fetchYes24Items(type);
-
-    return <CarouselSlot data={data} />;
-}
-
+// 메인 화면 배너 아래의 구역들
 export default function Content() {
     return (
         <div className={styles.content}>
-            {sections.map(({ type, title }) => (
-                <section key={type}>
-                    <SectionTitle title={title} />
-                    <Suspense fallback={<CarouselSkeleton />}>
-                        <CarouselSection type={type} />
-                    </Suspense>
-                </section>
-            ))}
-            <p style={{ fontSize: "14px", padding: "20px 0" }}>도서 정보 제공: YES24</p>
+            <section>
+                <SectionTitle title="분야별로 찾기" />
+                <CategoryChips />
+            </section>
+            <BookCarouselSection title="베스트셀러" type="bestseller" />
+            <TodayQuote />
+            <BookCarouselSection title="주목할 만한 신간" type="newproductAttention" />
+            <BookCarouselSection title="소설 베스트셀러" type="bestseller" categoryId={novel.id} />
+            <BookCarouselSection title="에세이 베스트셀러" type="bestseller" categoryId={essay.id} />
+            <BookCarouselSection title="스테디셀러" type="bestsellerSteady" />
+            <p className={styles.source}>도서 정보 제공: YES24</p>
         </div>
     );
 }

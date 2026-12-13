@@ -1,0 +1,113 @@
+@use "../../styles/mixins" as *;
+
+.wrap {
+    position: relative;
+}
+
+// 한 장씩 멈추는 가로 스크롤
+.track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+.slide {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex: 0 0 calc(100% - var(--page-padding) * 2);
+    height: 200px;
+    margin: 0 var(--page-padding);
+    padding: 24px;
+    border-radius: 20px;
+    scroll-snap-align: center;
+    overflow: hidden;
+}
+
+// 배경 색조 - 무채색을 바탕으로 한 장만 강조색 사용
+.dark {
+    background: linear-gradient(135deg, #2b2b2b, #111111);
+    color: white;
+}
+
+.brown {
+    background: linear-gradient(135deg, #9a7a61, #6f5441);
+    color: white;
+}
+
+.grey {
+    background: linear-gradient(135deg, #6b6763, #45423f);
+    color: white;
+}
+
+.light {
+    background: linear-gradient(135deg, #ffffff, #e9e6e2);
+    color: var(--color-text);
+}
+
+.textArea {
+    min-width: 0;
+}
+
+.label {
+    font-size: var(--font-caption);
+    font-weight: 700;
+    opacity: 0.75;
+}
+
+.title {
+    @include line-clamp(2);
+    margin-top: 10px;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.4;
+    white-space: pre-line;
+    word-break: keep-all;
+}
+
+.description {
+    @include ellipsis;
+    margin-top: 10px;
+    font-size: var(--font-sub);
+    opacity: 0.8;
+}
+
+.image {
+    position: relative;
+    flex-shrink: 0;
+    width: 96px;
+    height: 140px;
+
+    img {
+        object-fit: contain;
+        filter: drop-shadow(0 6px 10px rgb(0 0 0 / 35%));
+    }
+}
+
+.dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 12px;
+}
+
+.dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--color-line);
+    transition:
+        width 0.2s ease,
+        background 0.2s ease;
+
+    &[aria-current="true"] {
+        width: 18px;
+        background: var(--color-text);
+    }
+}
