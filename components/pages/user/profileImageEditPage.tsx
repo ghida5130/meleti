@@ -5,6 +5,7 @@ import styles from "./profileImageEditPage.module.scss";
 import Image from "next/image";
 import { useSecureFilePostMutation } from "@/hooks/queries/useSecureFilePostMutation";
 import { useUserData } from "@/hooks/redux/useUserData";
+import PageTitle from "@/components/ui/pageTitle";
 
 const API_ENDPOINT = "/api/users/profile/image"; // 변경해서 사용
 
@@ -102,9 +103,7 @@ export default function ProfileImageEditPage() {
 
     return (
         <>
-            <div className={styles.header}>
-                <h1 style={{ fontSize: "25px", fontWeight: "800" }}>프로필 이미지 수정</h1>
-            </div>
+            <PageTitle title="프로필 사진 변경" />
             <form className={styles.formWrap} onSubmit={handleSubmit} noValidate>
                 {/* 상태 라이브 영역(스크린리더에게만 보임) */}
                 <p id={statusId} className="sr-only" aria-live="polite">

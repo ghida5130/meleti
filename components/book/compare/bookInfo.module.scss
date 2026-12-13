@@ -39,7 +39,7 @@
     min-width: 60px;
     font-weight: 600;
     font-size: 15px;
-    color: #555;
+    color: var(--color-text-sub);
 
     p {
         display: flex;
@@ -51,7 +51,7 @@
     }
 
     p:not(:first-of-type) {
-        border-bottom: 1px solid #ccc;
+        border-bottom: 1px solid var(--color-line);
     }
 }
 
@@ -70,12 +70,12 @@
 // 상대 책보다 큰 값
 .larger {
     font-weight: 700;
-    color: rgb(60, 133, 228);
+    color: var(--color-accent);
 }
 
 .note {
     margin: 10px 0 20px;
     font-size: 13px;
-    color: #777;
+    color: var(--color-text-sub);
     text-align: center;
 }

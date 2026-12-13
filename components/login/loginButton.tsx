@@ -42,7 +42,7 @@ export default function LoginButton({ provider }: LoginButtonProps) {
     };
 
     return (
-        <button onClick={handleLogin} className={styles.btn}>
+        <button onClick={handleLogin} className={styles.btn} data-provider={provider}>
             {getLabel()}
         </button>
     );

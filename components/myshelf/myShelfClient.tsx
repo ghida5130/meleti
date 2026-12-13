@@ -40,7 +40,7 @@ export default function MyShelfClient() {
 
     return (
         <>
-            <p style={{ fontSize: "25px", fontWeight: "800" }}>{userName} 님의 서재</p>
+            <h1 className={styles.title}>{userName} 님의 서재</h1>
             <div className={styles.userRecordArea}>
                 <RecordBox imageSrc={totalReadIcon} imageAlt="total read icon" title="읽은 책" data={`${finishedBooks.length}권`} />
                 <RecordBox
