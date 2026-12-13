@@ -4,6 +4,7 @@ import Link from "next/link";
 import styles from "./search.module.scss";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 
 // public
 import searchBtn from "@/public/ui/searchBtn.svg";
@@ -13,6 +14,7 @@ const recentSearchStorageKey = "meleti:recent-searches";
 
 // 검색어 입력과 최근 검색어 목록
 export default function SearchClient() {
+    const router = useRouter();
     const inputRef = useRef<HTMLInputElement>(null);
     const [recentSearches, setRecentSearches] = useState<string[]>([]);
 
@@ -43,14 +45,16 @@ export default function SearchClient() {
     };
 
     const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+        // 문서 전체를 다시 받는 기본 제출 대신 화면만 전환
+        e.preventDefault();
         const value = inputRef.current?.value.trim();
         if (!value) {
-            e.preventDefault();
             alert("검색어를 입력해주세요.");
             return;
         }
         if (inputRef.current) inputRef.current.value = value;
         saveRecentSearch(value);
+        router.push(`/search/result?query=${encodeURIComponent(value)}`);
     };
 
     return (
@@ -61,8 +65,6 @@ export default function SearchClient() {
                 </Link>
                 <form
                     className={styles.searchFormArea}
-                    action="/search/result"
-                    method="get"
                     data-testid="search-form"
                     onSubmit={handleSubmit}
                 >

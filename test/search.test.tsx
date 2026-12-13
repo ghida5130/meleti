@@ -2,9 +2,13 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import Search from "@/components/search/searchClient";
 
+const mockPush = jest.fn();
+jest.mock("next/navigation", () => ({ useRouter: () => ({ push: mockPush }) }));
+
 describe("Search page", () => {
     beforeEach(() => {
         localStorage.clear();
+        mockPush.mockClear();
     });
 
     afterEach(() => {
@@ -17,21 +21,18 @@ describe("Search page", () => {
 
         const input = screen.getByLabelText("검색어");
         const button = screen.getByRole("button");
-        screen.getByTestId("search-form").addEventListener("submit", (event) => event.preventDefault());
 
         // 검색어 입력
         await user.type(input, "어린왕자");
 
-        // form 제출 시도 (jsdom 환경에서는 실제 navigation은 안 됨)
+        // form 제출
         await user.click(button);
 
         // input에 값이 잘 들어갔는지 확인
         expect((input as HTMLInputElement).value).toBe("어린왕자");
 
-        // form 태그의 action 확인
-        const form = screen.getByTestId("search-form");
-        expect(form).toHaveAttribute("action", "/search/result");
-        expect(form).toHaveAttribute("method", "get");
+        // 검색 결과 화면으로 이동
+        expect(mockPush).toHaveBeenCalledWith(`/search/result?query=${encodeURIComponent("어린왕자")}`);
         expect(JSON.parse(localStorage.getItem("meleti:recent-searches") ?? "[]")).toEqual(["어린왕자"]);
     });
 
@@ -66,7 +67,8 @@ describe("Search page", () => {
         jest.spyOn(window, "alert").mockImplementation(() => {});
         render(<Search />);
         fireEvent.change(screen.getByLabelText("검색어"), { target: { value: "   " } });
-        expect(fireEvent.submit(screen.getByTestId("search-form"))).toBe(false);
+        fireEvent.submit(screen.getByTestId("search-form"));
+        expect(mockPush).not.toHaveBeenCalled();
         expect(localStorage.getItem("meleti:recent-searches")).toBeNull();
     });
 
@@ -83,6 +85,7 @@ describe("Search page", () => {
         jest.spyOn(Storage.prototype, "setItem").mockImplementation(() => { throw new Error("Storage unavailable"); });
         render(<Search />);
         fireEvent.change(screen.getByLabelText("검색어"), { target: { value: "소설" } });
-        expect(fireEvent.submit(screen.getByTestId("search-form"))).toBe(true);
+        fireEvent.submit(screen.getByTestId("search-form"));
+        expect(mockPush).toHaveBeenCalledWith(`/search/result?query=${encodeURIComponent("소설")}`);
     });
 });
