@@ -43,6 +43,17 @@
     }
 }
 
+// 저장하지 않은 변경이 있을 때 보여 주는 안내
+.unsavedNotice {
+    width: calc(100% - var(--page-padding) * 2);
+    margin: 0 auto 12px;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: var(--color-accent);
+    background: var(--color-accent-soft);
+    border-radius: 10px;
+}
+
 // 3D 책장 (위에 도서 정보 팝업을 겹쳐서 표시)
 .viewer {
     position: relative;

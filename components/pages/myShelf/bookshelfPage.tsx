@@ -132,9 +132,9 @@ export default function BookshelfPage() {
         if (focusedShelf === bookshelf.shelves.length - 1) setFocusedShelf(null);
     };
 
-    // 고른 단의 첫 번째 칸(맨 왼쪽)에 책 추가
+    // 고른 단의 마지막 칸(맨 오른쪽)에 책 추가
     const addBookToShelf = (shelfIndex: number, itemId: string) => {
-        updateShelfBooks(shelfIndex, [itemId, ...bookshelf.shelves[shelfIndex].books]);
+        updateShelfBooks(shelfIndex, [...bookshelf.shelves[shelfIndex].books, itemId]);
         setBookToAdd(null);
     };
 
@@ -210,6 +210,11 @@ export default function BookshelfPage() {
                     저장
                 </button>
             </div>
+            {editedBookshelves !== null && (
+                <p className={styles.unsavedNotice} role="status">
+                    저장하지 않은 변경 사항이 있습니다. 저장을 눌러야 책장에 반영됩니다.
+                </p>
+            )}
 
             <div className={styles.viewer} onClick={(event) => event.stopPropagation()}>
                 <Bookshelf3DViewer
