@@ -77,6 +77,8 @@ export default function BookshelfPage() {
     const [focusedShelf, setFocusedShelf] = useState<number | null>(null);
     // 3D 책장에서 눌러서 선택한 책
     const [selectedBookId, setSelectedBookId] = useState<string | null>(null);
+    // 꽂힌 책 목록에서 끌어서 옮기는 중인 책
+    const [draggingBookId, setDraggingBookId] = useState<string | null>(null);
 
     if (libraryError || bookshelfError) return <p>책장 데이터 불러오기 실패</p>;
     if (isLibraryLoading || isBookshelfLoading || !libraryBooks || !savedBookshelves) return <Loading />;
@@ -138,14 +140,35 @@ export default function BookshelfPage() {
         setBookToAdd(null);
     };
 
-    // 단 안에서 책의 순서를 한 칸 앞(-1) 또는 뒤(+1)로 이동
-    const moveBook = (shelfIndex: number, bookIndex: number, direction: -1 | 1) => {
+    // 단 안에서 책을 다른 순서(targetIndex)로 이동
+    const moveBook = (shelfIndex: number, bookIndex: number, targetIndex: number) => {
         const books = [...bookshelf.shelves[shelfIndex].books];
-        const targetIndex = bookIndex + direction;
         if (targetIndex < 0 || targetIndex >= books.length) return;
 
-        [books[bookIndex], books[targetIndex]] = [books[targetIndex], books[bookIndex]];
+        const [movedBook] = books.splice(bookIndex, 1);
+        books.splice(targetIndex, 0, movedBook);
         updateShelfBooks(shelfIndex, books);
+    };
+
+    // 손잡이를 누르면 끌기 시작 (손가락이 목록 밖으로 나가도 목록이 움직임을 계속 받도록 고정)
+    const startDrag = (event: React.PointerEvent<HTMLSpanElement>, itemId: string) => {
+        event.preventDefault();
+        event.currentTarget.closest("ol")?.setPointerCapture(event.pointerId);
+        setDraggingBookId(itemId);
+    };
+
+    // 끄는 중에 손가락 아래에 있는 책의 자리로 순서 변경
+    const handleDragMove = (event: React.PointerEvent<HTMLOListElement>, shelfIndex: number) => {
+        if (!draggingBookId) return;
+
+        const hoveredItem = document
+            .elementFromPoint(event.clientX, event.clientY)
+            ?.closest<HTMLLIElement>("li[data-book-index]");
+        if (!hoveredItem || hoveredItem.parentElement !== event.currentTarget) return;
+
+        const bookIndex = bookshelf.shelves[shelfIndex].books.indexOf(draggingBookId);
+        const targetIndex = Number(hoveredItem.dataset.bookIndex);
+        if (targetIndex !== bookIndex) moveBook(shelfIndex, bookIndex, targetIndex);
     };
 
     const removeBook = (shelfIndex: number, itemId: string) => {
@@ -302,13 +325,33 @@ export default function BookshelfPage() {
                                 </span>
                             </h3>
                             {shelf.books.length === 0 && <p className={styles.guide}>꽂힌 책이 없습니다.</p>}
-                            <ol className={styles.selectedList}>
+                            <ol
+                                className={styles.selectedList}
+                                onPointerMove={(event) => handleDragMove(event, shelfIndex)}
+                                onPointerUp={() => setDraggingBookId(null)}
+                                onPointerCancel={() => setDraggingBookId(null)}
+                            >
                                 {shelf.books.map((itemId, bookIndex) => {
                                     const book = libraryBooks.find((libraryBook) => libraryBook.id === itemId);
                                     if (!book) return null;
 
                                     return (
-                                        <li key={itemId} className={styles.selectedItem}>
+                                        <li
+                                            key={itemId}
+                                            data-book-index={bookIndex}
+                                            className={`${styles.selectedItem} ${
+                                                itemId === draggingBookId ? styles.selectedItemDragging : ""
+                                            }`}
+                                        >
+                                            <span
+                                                className={styles.dragHandle}
+                                                aria-hidden="true"
+                                                onPointerDown={(event) => startDrag(event, itemId)}
+                                            >
+                                                <i />
+                                                <i />
+                                                <i />
+                                            </span>
                                             <span className={styles.order}>{bookIndex + 1}</span>
                                             <div className={styles.selectedText}>
                                                 <p>{book.title}</p>
@@ -321,7 +364,7 @@ export default function BookshelfPage() {
                                                 type="button"
                                                 aria-label={`${book.title} 앞으로 이동`}
                                                 disabled={bookIndex === 0}
-                                                onClick={() => moveBook(shelfIndex, bookIndex, -1)}
+                                                onClick={() => moveBook(shelfIndex, bookIndex, bookIndex - 1)}
                                             >
                                                 ↑
                                             </button>
@@ -329,7 +372,7 @@ export default function BookshelfPage() {
                                                 type="button"
                                                 aria-label={`${book.title} 뒤로 이동`}
                                                 disabled={bookIndex === shelf.books.length - 1}
-                                                onClick={() => moveBook(shelfIndex, bookIndex, 1)}
+                                                onClick={() => moveBook(shelfIndex, bookIndex, bookIndex + 1)}
                                             >
                                                 ↓
                                             </button>

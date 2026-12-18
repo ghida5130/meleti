@@ -256,6 +256,32 @@
     }
 }
 
+// 끌어서 옮기는 중인 책
+.selectedItemDragging {
+    border-color: var(--color-accent);
+    background: var(--color-accent-soft);
+}
+
+// 끌어서 순서를 바꾸는 손잡이 (가로줄 세 개)
+.dragHandle {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    width: 28px;
+    height: 36px;
+    margin-left: -6px;
+    padding: 0 6px;
+    cursor: grab;
+    touch-action: none;
+    i {
+        height: 2px;
+        background: var(--color-text-sub);
+        border-radius: 2px;
+    }
+}
+
 .selectedText {
     flex: 1;
     min-width: 0;
