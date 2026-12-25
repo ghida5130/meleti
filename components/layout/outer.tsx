@@ -2,9 +2,11 @@ import Image from "next/image";
 import styles from "./outer.module.scss";
 import Link from "next/link";
 
-import innerImage from "@/public/ui/study.jpg";
 import logoImage from "@/public/ui/meletiLogo.png";
-import qrImage from "@/public/ui/qr_test.png";
+import qrImage from "@/public/ui/meletiQr.svg";
+
+// components
+import BookshelfGraphic from "./bookshelfGraphic";
 
 export default function Outer() {
     return (
@@ -15,10 +17,12 @@ export default function Outer() {
             </Link>
             <p>나만의 모바일 서재</p>
             <div className={styles.imageWrap}>
-                <Image src={innerImage} alt="inner image" width={448} />
+                <BookshelfGraphic />
             </div>
             <p style={{ fontSize: "25px" }}>모바일 접속 QR코드</p>
-            <Image src={qrImage} alt="mobile qr code" width={120} />
+            <div className={styles.qrWrap}>
+                <Image src={qrImage} alt="mobile qr code" width={120} height={120} />
+            </div>
         </div>
     );
 }

@@ -1,0 +1,181 @@
+// 높이, 두께, 글귀가 한 번씩 나타나는 주기와 처음 시작하는 시각 (책이 모두 꽂힌 뒤)
+$cycle: 12s;
+$start: 2.4s;
+
+.graphic {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.background {
+    fill: var(--color-accent-soft);
+}
+
+.shelf {
+    fill: #a58468;
+}
+
+.books {
+    filter: drop-shadow(3px 1px 2.5px rgb(72 48 30 / 20%));
+}
+
+.book {
+    animation: insert 0.6s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+}
+
+// 똑바로 서 있던 두 권이 넘어지며 서로 기댐 (회전 중심: 선반에 닿는 책의 모서리)
+.longBook {
+    transform: rotate(-28.5deg);
+    transform-origin: 255px 168px;
+    animation: leanLong 1s 0.9s backwards;
+}
+
+.shortBook {
+    transform: rotate(30deg);
+    transform-origin: 192px 168px;
+    animation: leanShort 1s 0.9s backwards;
+}
+
+.title {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-anchor: middle;
+    dominant-baseline: central;
+    writing-mode: vertical-rl;
+}
+
+.shade {
+    fill: rgb(40 26 16 / 13%);
+}
+
+.measure,
+.guide {
+    fill: none;
+    stroke: #2f2d2b;
+    stroke-width: 1.2;
+}
+
+.guide {
+    stroke-width: 1;
+    stroke-dasharray: 2 4;
+    stroke-opacity: 0.45;
+}
+
+.measureText {
+    fill: #2f2d2b;
+    font-size: 12px;
+    font-weight: 600;
+    text-anchor: middle;
+}
+
+.quoteText {
+    fill: #2f2d2b;
+    font-size: 11.5px;
+    font-weight: 600;
+    text-anchor: middle;
+}
+
+.note {
+    animation: showNote $cycle infinite backwards;
+}
+
+.heightBook,
+.thicknessBook,
+.quoteBook {
+    animation: liftBook $cycle infinite backwards ease-in-out;
+}
+
+.heightNote,
+.heightBook {
+    animation-delay: $start;
+}
+
+.thicknessNote,
+.thicknessBook {
+    animation-delay: $start + $cycle / 3;
+}
+
+.quoteNote,
+.quoteBook {
+    animation-delay: $start + $cycle / 3 * 2;
+}
+
+@keyframes insert {
+    from {
+        opacity: 0;
+        transform: translateY(-34px);
+    }
+}
+
+@keyframes leanLong {
+    0% {
+        opacity: 0;
+        transform: rotate(0deg);
+    }
+    25% {
+        opacity: 1;
+        transform: rotate(0deg);
+        animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+    }
+    72% {
+        transform: rotate(-28.5deg);
+    }
+    84% {
+        transform: rotate(-26deg);
+    }
+}
+
+@keyframes leanShort {
+    0% {
+        opacity: 0;
+        transform: rotate(0deg);
+    }
+    25% {
+        opacity: 1;
+        transform: rotate(0deg);
+        animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+    }
+    72% {
+        transform: rotate(30deg);
+    }
+    84% {
+        transform: rotate(28deg);
+    }
+}
+
+@keyframes showNote {
+    0% {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    4%,
+    29% {
+        opacity: 1;
+        transform: none;
+    }
+    33%,
+    100% {
+        opacity: 0;
+        transform: none;
+    }
+}
+
+@keyframes liftBook {
+    0%,
+    33%,
+    100% {
+        transform: none;
+    }
+    4%,
+    29% {
+        transform: translateY(-5px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .graphic * {
+        animation: none;
+    }
+}

@@ -9,7 +9,8 @@
     justify-content: space-around;
     gap: 20px;
     align-items: center;
-    padding: 170px 0;
+    // 창 높이가 낮으면 QR코드가 잘리지 않도록 위아래 여백을 줄임 (532px: 안쪽 요소와 간격의 높이)
+    padding: clamp(20px, calc((100vh - 532px) / 2), 170px) 0;
 }
 
 .imageWrap {
@@ -19,6 +20,12 @@
     height: 200px;
     overflow: hidden;
     border-radius: 25px;
+}
+
+.qrWrap {
+    padding: 12px;
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
 }
 
 @media (max-width: 1160px) {
