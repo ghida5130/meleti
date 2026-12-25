@@ -25,9 +25,10 @@ function getLoginErrorMessage(errorCode: string) {
 
 interface LoginButtonProps {
     provider: "google" | "github" | "demo";
+    disabled?: boolean;
 }
 
-export default function LoginButton({ provider }: LoginButtonProps) {
+export default function LoginButton({ provider, disabled }: LoginButtonProps) {
     const { setUserData } = useUserData();
     const { setToast } = useToast();
 
@@ -65,7 +66,7 @@ export default function LoginButton({ provider }: LoginButtonProps) {
     };
 
     return (
-        <button onClick={handleLogin} className={styles.btn} data-provider={provider}>
+        <button type="button" onClick={handleLogin} className={styles.btn} data-provider={provider} disabled={disabled}>
             {getLabel()}
         </button>
     );

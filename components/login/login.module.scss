@@ -24,6 +24,11 @@
     font-weight: 600;
     text-align: center;
 
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
     // 테스트 계정 버튼은 가장 눈에 띄게 표시
     &[data-provider="demo"] {
         border-color: var(--color-text);
