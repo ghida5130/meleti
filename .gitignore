@@ -46,6 +46,9 @@ next-env.d.ts
 test.js
 test.html
 
+# local handoff notes
+/인수인계_세션정리.md
+
 .env
 .env.*
 !.env.example
