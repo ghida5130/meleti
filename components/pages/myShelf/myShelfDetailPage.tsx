@@ -9,6 +9,7 @@ import Loading from "@/app/loading";
 import DivideLine from "@/components/ui/divideLine";
 import SectionTitle from "@/components/ui/sectionTitle";
 import QuoteCard from "@/components/quote/quoteCard";
+import LibraryBookActions from "@/components/myShelf/libraryBookActions";
 import prevPageIcon from "@/public/myShelf/backArrow.svg";
 import { READING_STATUS, UsersBookInfo } from "@/types/library";
 
@@ -37,6 +38,7 @@ export default function MyShelfDetailPage({ itemId }: { itemId: string }) {
             <div className={styles.bookInfoArea}>
                 <Image src={book.cover} alt={`${book.title} 표지`} width={150} height={220} />
                 <p className={styles.status}>{book.status}</p>
+                <LibraryBookActions book={book} />
             </div>
             <DivideLine />
             <section className={styles.section}>

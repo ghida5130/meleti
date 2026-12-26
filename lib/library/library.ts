@@ -1,4 +1,5 @@
 import { admin } from "@/lib/firebase/firebaseAdmin";
+import { BookshelfData } from "@/types/bookshelf";
 import { ReadingRecord, UsersBookInfo } from "@/types/library";
 import { Yes24ItemLookupType } from "@/types/yes24";
 import { estimateThickness } from "@/utils/book/spineThickness";
@@ -58,6 +59,35 @@ export async function addLibraryBook(
             size: { ...book.size, thickness: estimateThickness(book.size.height, spineRatio) },
             quotes: [],
         });
+        return true;
+    });
+}
+
+// 독서 기록 수정
+export async function updateLibraryBook(uid: string, itemId: string, record: ReadingRecord) {
+    await libraryRef(uid).doc(itemId).update({ ...record });
+}
+
+// 서재에서 책 삭제 - 책장에 꽂혀 있으면 함께 빼고, 이 책에 남긴 글귀는 유지
+// 서재에 없는 책이면 false 반환
+export async function deleteLibraryBook(uid: string, itemId: string): Promise<boolean> {
+    const bookRef = libraryRef(uid).doc(itemId);
+    const bookshelvesRef = admin.firestore().collection("users").doc(uid).collection("bookshelves");
+
+    return admin.firestore().runTransaction(async (transaction) => {
+        const book = await transaction.get(bookRef);
+        const bookshelves = await transaction.get(bookshelvesRef);
+        if (!book.exists) return false;
+
+        bookshelves.docs.forEach((doc) => {
+            const shelves: BookshelfData["shelves"] = doc.data().shelves;
+            if (!shelves.some(({ books }) => books.includes(itemId))) return;
+
+            transaction.update(doc.ref, {
+                shelves: shelves.map(({ books }) => ({ books: books.filter((id) => id !== itemId) })),
+            });
+        });
+        transaction.delete(bookRef);
         return true;
     });
 }

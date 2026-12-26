@@ -1,0 +1,10 @@
+@use "../../styles/mixins" as *;
+
+.buttons {
+    display: flex;
+    gap: 8px;
+
+    button {
+        @include outline-button;
+    }
+}
