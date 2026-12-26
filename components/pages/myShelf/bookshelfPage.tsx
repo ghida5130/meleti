@@ -16,6 +16,7 @@ import { useToast } from "@/hooks/redux/useToast";
 import { useUserData } from "@/hooks/redux/useUserData";
 import { DEMO_WRITE_MESSAGE } from "@/lib/demo/demoUser";
 import { MAX_BOOKS_PER_SHELF, MAX_SHELF_COUNT, MAX_SHELF_INNER_WIDTH } from "@/utils/book/bookshelfLimits";
+import { getSpineImageUrl } from "@/utils/book/spineThickness";
 
 // components
 import Loading from "@/app/loading";
@@ -31,7 +32,7 @@ function toBookshelfBook(book: UsersBookInfo): BookshelfBook | null {
     return {
         itemId: book.id,
         cover: book.cover,
-        sideCover: `https://image.yes24.com/goods/${book.id}/SIDE/XL`,
+        sideCover: getSpineImageUrl(book.id),
         backCover: `https://image.yes24.com/goods/${book.id}/BACK/L`,
         width,
         height,

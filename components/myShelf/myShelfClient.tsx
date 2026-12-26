@@ -21,7 +21,13 @@ import { RecordBoxProps } from "@/types/props/myShelf";
 import { READING_STATUS, UsersBookInfo } from "@/types/library";
 
 // 서재 목록을 걸러 보는 탭 ("전체" 또는 독서 상태)
-const statusTabs = ["전체", READING_STATUS.reading, READING_STATUS.finished, READING_STATUS.wish];
+const statusTabs = [
+    "전체",
+    READING_STATUS.reading,
+    READING_STATUS.finished,
+    READING_STATUS.wish,
+    READING_STATUS.stopped,
+];
 
 export default function MyShelfClient() {
     const { nickname } = useUserData();

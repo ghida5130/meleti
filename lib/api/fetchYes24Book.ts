@@ -59,7 +59,7 @@ export const fetchYes24Book = unstable_cache(
     { revalidate: CACHE_SECONDS }
 );
 
-// 주소로 받은 상품번호가 숫자인지 확인
-export function isYes24ItemId(itemId: string | null): itemId is string {
-    return itemId !== null && /^\d+$/.test(itemId);
+// 주소나 요청으로 받은 상품번호가 숫자로 된 문자열인지 확인
+export function isYes24ItemId(itemId: unknown): itemId is string {
+    return typeof itemId === "string" && /^\d+$/.test(itemId);
 }

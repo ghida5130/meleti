@@ -17,10 +17,10 @@ export interface UsersBookInfo {
         _nanoseconds: number;
     };
     cover: string;
-    finishedAt: string;
+    finishedAt: string | null;
     quotes: string[];
     readPage: number;
-    startedAt: string;
+    startedAt: string | null;
     status: ReadingStatus;
     title: string;
     totalPages: number;
@@ -38,15 +38,18 @@ export type CountByStatusType = {
     reading: number;
 };
 
-export type AddToLibraryInput = {
-    itemId: string;
-    isbn13: string | null;
-    status: string;
-    title: string;
-    totalPages?: number;
-    cover?: string;
-    size: { width: number | null; height: number | null; thickness: number | null };
-    startedAt: Date | null;
-    finishedAt: Date | null;
+// 사용자가 입력하는 독서 기록
+export interface ReadingRecord {
+    status: ReadingStatus;
+    // ISO 문자열 (입력하지 않았거나 모르면 null)
+    startedAt: string | null;
+    finishedAt: string | null;
     readPage: number;
-};
+}
+
+// 서재에 책 추가 요청 - 제목, 쪽수, 크기는 서버가 상품번호로 조회
+export interface AddToLibraryInput extends ReadingRecord {
+    itemId: string;
+    // 책등 이미지의 가로/세로 비율 (책등 이미지가 없으면 null)
+    spineRatio: number | null;
+}

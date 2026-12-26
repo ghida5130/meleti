@@ -9,8 +9,8 @@ import { Mesh, MathUtils, Texture, TextureLoader } from "three";
 import styles from "./bookImage.module.scss";
 import { TEXTURE_ANISOTROPY } from "./bookMesh";
 import { createBookGeometry } from "./bookGeometry";
+import AddToLibraryPopup from "@/components/book/popup/addToLibraryPopup";
 import { DEMO_WRITE_MESSAGE } from "@/lib/demo/demoUser";
-import { useBook } from "@/providers/bookContext";
 
 // public
 import rotateIcon from "@/public/bookPage/rotate.svg";
@@ -173,19 +173,21 @@ const Plane = () => (
 
 export default function Book3DViewer({
     itemId,
+    title,
     cover,
     sideCover,
     backCover,
     size,
 }: {
     itemId: string;
+    title: string;
     cover: string;
     sideCover: string;
     backCover: string;
     size: Yes24ItemLookupType["size"];
 }) {
     const [rotationY, setRotationY] = useState(3);
-    const { setIsPopupOpen } = useBook();
+    const [isPopupOpen, setIsPopupOpen] = useState(false);
     const router = useRouter();
     const { isLogin, isDemo } = useUserData();
     const { setToast } = useToast();
@@ -282,6 +284,9 @@ export default function Book3DViewer({
                     <Image src={compareButtonIcon} alt="add my library button" width={30} priority />
                 </button>
             </div>
+            {isPopupOpen && (
+                <AddToLibraryPopup itemId={itemId} bookTitle={title} onClose={() => setIsPopupOpen(false)} />
+            )}
         </>
     );
 }

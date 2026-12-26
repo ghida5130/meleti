@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { fetchYes24Book, isYes24ItemId } from "@/lib/api/fetchYes24Book";
 import { parseAuthorNames } from "@/utils/book/parseAuthorNames";
 import { toXLImageUrl } from "@/utils/book/toXLImageUrl";
-import { BookProvider } from "../../../providers/bookContext";
 
 // image
 import authorIcon from "@/public/bookPage/author.svg";
@@ -17,7 +16,6 @@ import DivideLine from "@/components/ui/divideLine";
 import BookQuotes from "@/components/book/bookQuotes";
 import RelatedBooks from "@/components/book/relatedBooks";
 import SectionTitle from "@/components/ui/sectionTitle";
-import AddToLibraryPopup from "@/components/book/popup/addToLibraryPopup";
 import Book3DViewer from "@/components/book/viewer/book3DViewer";
 
 export default async function BookDetailPage({ bookNum }: { bookNum: string }) {
@@ -51,25 +49,14 @@ export default async function BookDetailPage({ bookNum }: { bookNum: string }) {
     return (
         <>
             <div className={styles.wrap}>
-                <BookProvider>
-                    <Book3DViewer
-                        itemId={bookNum}
-                        cover={toXLImageUrl(book.cover)}
-                        sideCover={toXLImageUrl(book.sideCover)}
-                        backCover={toXLImageUrl(book.backCover)}
-                        size={book.size}
-                    />
-                    <AddToLibraryPopup
-                        itemId={bookNum}
-                        isbn13={book.isbn13}
-                        title={book.title}
-                        totalPages={book.pages ?? 0}
-                        cover={book.cover}
-                        sideCover={toXLImageUrl(book.sideCover)}
-                        width={book.size.width}
-                        height={book.size.height}
-                    />
-                </BookProvider>
+                <Book3DViewer
+                    itemId={bookNum}
+                    title={book.title}
+                    cover={toXLImageUrl(book.cover)}
+                    sideCover={toXLImageUrl(book.sideCover)}
+                    backCover={toXLImageUrl(book.backCover)}
+                    size={book.size}
+                />
                 <section className={styles.basicInfoArea}>
                     <h1 className={styles.title}>{book.title}</h1>
                     {book.subTitle && <p className={styles.subTitle}>{book.subTitle}</p>}

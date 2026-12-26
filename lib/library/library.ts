@@ -1,0 +1,63 @@
+import { admin } from "@/lib/firebase/firebaseAdmin";
+import { ReadingRecord, UsersBookInfo } from "@/types/library";
+import { Yes24ItemLookupType } from "@/types/yes24";
+import { estimateThickness } from "@/utils/book/spineThickness";
+
+// Firestore users/{uid}/library 컬렉션 - 문서 ID가 YES24 상품번호(itemId)
+const libraryRef = (uid: string) => admin.firestore().collection("users").doc(uid).collection("library");
+
+function toLibraryBook(doc: FirebaseFirestore.DocumentSnapshot): UsersBookInfo {
+    const data = doc.data() ?? {};
+    return {
+        id: doc.id,
+        isbn13: data.isbn13 ?? null,
+        addedAt: data.addedAt ?? "",
+        cover: data.cover ?? "",
+        finishedAt: data.finishedAt ?? null,
+        quotes: data.quotes ?? [],
+        readPage: data.readPage ?? 0,
+        startedAt: data.startedAt ?? null,
+        status: data.status ?? "",
+        title: data.title ?? "",
+        totalPages: data.totalPages ?? 0,
+        size: data.size ?? { width: null, height: null, thickness: null },
+    };
+}
+
+export async function getLibraryBooks(uid: string): Promise<UsersBookInfo[]> {
+    const snapshot = await libraryRef(uid).get();
+    return snapshot.docs.map(toLibraryBook);
+}
+
+// 서재에 없는 책이면 null
+export async function getLibraryBook(uid: string, itemId: string): Promise<UsersBookInfo | null> {
+    const doc = await libraryRef(uid).doc(itemId).get();
+    return doc.exists ? toLibraryBook(doc) : null;
+}
+
+// 서재에 책 추가 - 이미 있는 책이면 추가하지 않고 false 반환
+export async function addLibraryBook(
+    uid: string,
+    book: Yes24ItemLookupType,
+    spineRatio: number | null,
+    record: ReadingRecord
+): Promise<boolean> {
+    const bookRef = libraryRef(uid).doc(String(book.itemId));
+
+    return admin.firestore().runTransaction(async (transaction) => {
+        const existing = await transaction.get(bookRef);
+        if (existing.exists) return false;
+
+        transaction.set(bookRef, {
+            ...record,
+            addedAt: admin.firestore.FieldValue.serverTimestamp(),
+            isbn13: book.isbn13,
+            title: book.title,
+            totalPages: book.pages ?? 0,
+            cover: book.cover,
+            size: { ...book.size, thickness: estimateThickness(book.size.height, spineRatio) },
+            quotes: [],
+        });
+        return true;
+    });
+}

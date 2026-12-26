@@ -1,17 +1,5 @@
 import { Yes24ItemLookupType } from "@/types/yes24";
-import { Dispatch, SetStateAction } from "react";
-
-export interface AddToLibraryPopupProps {
-    itemId: string;
-    isbn13: string | null;
-    title: string;
-    totalPages: number;
-    cover: string;
-    sideCover: string;
-    // 책 가로, 세로 (단위: mm)
-    width: number | null;
-    height: number | null;
-}
+import { ReadingRecord } from "@/types/library";
 
 export type BookCompareProps = {
     book1: Yes24ItemLookupType;
@@ -56,23 +44,26 @@ export interface RelatedBooksProps {
     goodsSortNm: string;
 }
 
-export type FinishedBookInfoProps = {
-    startedAt: Date | null;
-    setStartedAt: Dispatch<SetStateAction<Date | null>>;
-    finishedAt: Date | null;
-    setFinishedAt: Dispatch<SetStateAction<Date | null>>;
-};
+export interface AddToLibraryPopupProps {
+    itemId: string;
+    bookTitle: string;
+    onClose: () => void;
+}
 
-export type ReadBookInfoProps = {
-    startedAt: Date | null;
-    setStartedAt: Dispatch<SetStateAction<Date | null>>;
-    readPage: string;
-    setReadPage: Dispatch<SetStateAction<string>>;
-};
+export interface ReadingRecordPopupProps {
+    heading: string;
+    bookTitle: string;
+    // 수정할 기록 (새로 추가할 때는 없음)
+    initialRecord?: ReadingRecord;
+    submitLabel: string;
+    isPending: boolean;
+    onSubmit: (record: ReadingRecord) => void;
+    onClose: () => void;
+}
 
-export interface BookContextType {
-    isPopupOpen: boolean;
-    setIsPopupOpen: (isOpen: boolean) => void;
-    selectedStatus: string;
-    setSelectedStatus: (status: string) => void;
+export interface DateFieldProps {
+    id: string;
+    label: string;
+    date: Date | null;
+    onChange: (date: Date | null) => void;
 }

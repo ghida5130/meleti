@@ -1,3 +1,8 @@
+// YES24 상품번호로 만든 책등 이미지 URL
+export function getSpineImageUrl(itemId: string): string {
+    return `https://image.yes24.com/goods/${itemId}/SIDE/XL`;
+}
+
 /**
  * 책등 이미지를 불러와 가로/세로 비율을 반환
  *
