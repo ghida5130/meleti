@@ -37,11 +37,11 @@ export default function MyShelfDetailPage({ itemId }: { itemId: string }) {
                 <h1>{book.title}</h1>
             </div>
             <div className={styles.bookInfoArea}>
+                <Image src={book.cover} alt={`${book.title} 표지`} width={150} height={220} />
+                <p className={styles.status}>{book.status}</p>
                 <Link href={`/book/${itemId}`} className={styles.bookLink}>
                     상세 페이지로 이동
                 </Link>
-                <Image src={book.cover} alt={`${book.title} 표지`} width={150} height={220} />
-                <p className={styles.status}>{book.status}</p>
                 <LibraryBookActions book={book} />
             </div>
             <DivideLine />
