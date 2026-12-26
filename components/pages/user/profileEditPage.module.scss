@@ -53,3 +53,14 @@
 .email {
     color: var(--color-text-sub);
 }
+
+// 잘못 누르지 않도록 저장 버튼과 떨어뜨려 작게 표시
+.deleteAccountButton {
+    display: block;
+    margin: 40px auto 0;
+    padding: 10px;
+    color: var(--color-text-faint);
+    font-size: var(--font-sub);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}

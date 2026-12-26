@@ -13,6 +13,7 @@ import { NICKNAME_MAX_LENGTH, NICKNAME_MIN_LENGTH } from "@/utils/user/nickname"
 
 // components
 import PageTitle from "@/components/ui/pageTitle";
+import DeleteAccountButton from "@/components/myPage/deleteAccountButton";
 
 // public
 import defaultProfileImage from "@/public/myPage/defaultProfileImage.webp";
@@ -67,6 +68,7 @@ export default function ProfileEditPage() {
                     {isPending ? "저장 중..." : "저장"}
                 </button>
             </form>
+            <DeleteAccountButton className={styles.deleteAccountButton} />
         </div>
     );
 }
