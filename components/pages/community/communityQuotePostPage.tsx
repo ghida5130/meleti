@@ -2,36 +2,31 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
-import styles from "./communityQuotePostPage.module.scss";
+import { useQueryClient } from "@tanstack/react-query";
 
 // types
-import { QUOTE_MAX_LENGTH, QuoteInput, QuoteBook } from "@/types/quote";
+import { QuoteBook, QuoteEdit, QuoteInput } from "@/types/quote";
+import { Yes24ItemLookupType } from "@/types/yes24";
 
 // hooks & utils
 import { useToast } from "@/hooks/redux/useToast";
+import { useUserData } from "@/hooks/redux/useUserData";
 import { usePublicGetQuery } from "@/hooks/queries/usePublicGetQuery";
 import { useSecureMutation } from "@/hooks/queries/useSecureMutation";
 
 // components
-import PageTitle from "@/components/ui/pageTitle";
+import QuoteForm from "@/components/quote/quoteForm";
+import QuoteBookSummary from "@/components/quote/quoteBookSummary";
 import QuoteBookPicker from "@/components/quote/quoteBookPicker";
-import { Yes24ItemLookupType } from "@/types/yes24";
-
-const visibilityOptions = [
-    { isPublic: true, label: "공개", description: "커뮤니티에 게시됩니다" },
-    { isPublic: false, label: "비공개", description: "나만 볼 수 있습니다" },
-];
 
 // 글귀 작성 화면 - baseItemId: 도서 상세에서 넘어온 경우 미리 선택할 책
 export default function CommunityQuotePostPage({ baseItemId }: { baseItemId?: string }) {
     const router = useRouter();
+    const queryClient = useQueryClient();
+    const { uid } = useUserData();
     const { setToast } = useToast();
     const [pickedBook, setPickedBook] = useState<QuoteBook | null>(null);
     const [isPickingBook, setIsPickingBook] = useState(false);
-    const [page, setPage] = useState("");
-    const [text, setText] = useState("");
-    const [isPublic, setIsPublic] = useState(true);
 
     const { data: baseBook } = usePublicGetQuery<Yes24ItemLookupType>(`/api/books/yes24/lookup?itemId=${baseItemId}`, {
         enabled: !!baseItemId,
@@ -49,111 +44,46 @@ export default function CommunityQuotePostPage({ baseItemId }: { baseItemId?: st
     }
 
     const { mutate: postQuote, isPending } = useSecureMutation<{ success: boolean }, QuoteInput>("POST", "/api/users/quotes", {
-        onSuccess: () => {
+        onSuccess: (_, quote) => {
+            queryClient.invalidateQueries({ queryKey: [uid] });
             setToast({ message: "글귀를 남겼습니다.", type: "success" });
-            router.push(isPublic ? "/community" : "/user/quotes");
+            router.push(quote.isPublic ? "/community" : "/user/quotes");
             router.refresh();
         },
         onError: (error) => setToast({ message: error.message, type: "error" }),
     });
 
-    const handleSubmit = (e: React.FormEvent) => {
-        e.preventDefault();
+    const handleSubmit = (quote: QuoteEdit) => {
         if (!book) {
             setToast({ message: "글귀를 남길 책을 선택해 주세요.", type: "error" });
             return;
         }
-        postQuote({ ...book, page: page ? Number(page) : null, text, isPublic });
+        postQuote({ ...book, ...quote });
     };
 
     return (
-        <form className={styles.wrap} onSubmit={handleSubmit}>
-            <PageTitle title="글귀 남기기" />
-
-            <section className={styles.field}>
-                <h2 className={styles.label}>책</h2>
-                {book && !isPickingBook ? (
-                    <div className={styles.selectedBook}>
-                        <Image src={book.cover} alt="" width={48} height={70} />
-                        <div className={styles.selectedBookInfo}>
-                            <p className={styles.bookTitle}>{book.bookTitle}</p>
-                            <p className={styles.bookAuthor}>{book.bookAuthor}</p>
-                        </div>
-                        <button type="button" className={styles.changeButton} onClick={() => setIsPickingBook(true)}>
-                            변경
-                        </button>
-                    </div>
-                ) : (
-                    <QuoteBookPicker
-                        onSelect={(selected) => {
-                            setPickedBook({
-                                itemId: String(selected.itemId),
-                                bookTitle: selected.title,
-                                bookAuthor: selected.author,
-                                cover: selected.cover,
-                            });
-                            setIsPickingBook(false);
-                        }}
-                    />
-                )}
-            </section>
-
-            <section className={styles.field}>
-                <label className={styles.label} htmlFor="quote-text">
-                    글귀
-                </label>
-                <textarea
-                    id="quote-text"
-                    className={styles.textarea}
-                    value={text}
-                    onChange={(e) => setText(e.target.value)}
-                    maxLength={QUOTE_MAX_LENGTH}
-                    placeholder="마음에 남은 문장을 적어 주세요."
-                    required
+        <QuoteForm
+            heading="글귀 남기기"
+            initialQuote={{ page: null, text: "", isPublic: false }}
+            submitLabel="작성 완료"
+            isPending={isPending}
+            onSubmit={handleSubmit}
+        >
+            {book && !isPickingBook ? (
+                <QuoteBookSummary book={book} onChange={() => setIsPickingBook(true)} />
+            ) : (
+                <QuoteBookPicker
+                    onSelect={(selected) => {
+                        setPickedBook({
+                            itemId: String(selected.itemId),
+                            bookTitle: selected.title,
+                            bookAuthor: selected.author,
+                            cover: selected.cover,
+                        });
+                        setIsPickingBook(false);
+                    }}
                 />
-                <p className={styles.counter}>
-                    {text.length} / {QUOTE_MAX_LENGTH}
-                </p>
-            </section>
-
-            <section className={styles.field}>
-                <label className={styles.label} htmlFor="quote-page">
-                    쪽수 <span>(선택)</span>
-                </label>
-                <input
-                    id="quote-page"
-                    className={styles.pageInput}
-                    type="number"
-                    min={1}
-                    value={page}
-                    onChange={(e) => setPage(e.target.value)}
-                    placeholder="135"
-                />
-            </section>
-
-            <section className={styles.field}>
-                <h2 className={styles.label}>공개 설정</h2>
-                <div className={styles.visibility}>
-                    {visibilityOptions.map((option) => (
-                        <button
-                            key={option.label}
-                            type="button"
-                            className={styles.visibilityOption}
-                            aria-pressed={isPublic === option.isPublic}
-                            onClick={() => setIsPublic(option.isPublic)}
-                        >
-                            <strong>{option.label}</strong>
-                            <span>{option.description}</span>
-                        </button>
-                    ))}
-                </div>
-            </section>
-
-            <div className={styles.submitArea}>
-                <button type="submit" className={styles.submitButton} disabled={isPending}>
-                    {isPending ? "남기는 중..." : "작성 완료"}
-                </button>
-            </div>
-        </form>
+            )}
+        </QuoteForm>
     );
 }

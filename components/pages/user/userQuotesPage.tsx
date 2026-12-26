@@ -7,6 +7,7 @@ import { useSecureGetQuery } from "@/hooks/queries/useSecureGetQuery";
 import Loading from "@/components/ui/loading";
 import PageTitle from "@/components/ui/pageTitle";
 import QuoteCard from "@/components/quote/quoteCard";
+import QuoteActions from "@/components/quote/quoteActions";
 
 // 내가 쓴 글귀를 공개 여부와 관계없이 모아 보는 화면
 export default function UserQuotesPage() {
@@ -26,7 +27,7 @@ export default function UserQuotesPage() {
                 <ul className={styles.quoteList}>
                     {quotes.map((quote) => (
                         <li key={quote.id}>
-                            <QuoteCard quote={quote} />
+                            <QuoteCard quote={quote} actions={<QuoteActions quote={quote} />} />
                         </li>
                     ))}
                 </ul>

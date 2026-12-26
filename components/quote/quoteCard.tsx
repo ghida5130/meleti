@@ -5,7 +5,7 @@ import defaultProfileImage from "@/public/myPage/defaultProfileImage.webp";
 import { QuoteCardProps } from "@/types/props/quote";
 
 // 글귀 한 건을 보여주는 카드 (커뮤니티, 도서 상세, 내가 쓴 글귀에서 함께 사용)
-export default function QuoteCard({ quote, showBook = true }: QuoteCardProps) {
+export default function QuoteCard({ quote, showBook = true, actions }: QuoteCardProps) {
     const writtenDate = new Date(quote.createdAt).toLocaleDateString("ko-KR");
 
     return (
@@ -35,6 +35,7 @@ export default function QuoteCard({ quote, showBook = true }: QuoteCardProps) {
                 </span>
                 {!quote.isPublic && <span className={styles.privateBadge}>비공개</span>}
             </div>
+            {actions && <div className={styles.actions}>{actions}</div>}
         </article>
     );
 }

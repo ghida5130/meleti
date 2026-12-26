@@ -1,6 +1,6 @@
 import { revalidateTag, unstable_cache } from "next/cache";
 import { admin } from "@/lib/firebase/firebaseAdmin";
-import { Quote, QuoteInput } from "@/types/quote";
+import { Quote, QuoteEdit, QuoteInput } from "@/types/quote";
 import { SessionUser } from "@/types/user";
 
 // Firestore quotes 컬렉션
@@ -12,30 +12,31 @@ const MAX_BATCH_SIZE = 500;
 
 const quotesRef = () => admin.firestore().collection("quotes");
 
+function toQuote(id: string, data: FirebaseFirestore.DocumentData): Quote {
+    return {
+        id,
+        itemId: data.itemId,
+        bookTitle: data.bookTitle,
+        bookAuthor: data.bookAuthor,
+        cover: data.cover,
+        page: data.page,
+        text: data.text,
+        isPublic: data.isPublic,
+        authorName: data.authorName,
+        authorImage: data.authorImage,
+        createdAt: data.createdAt.toDate().toISOString(),
+    };
+}
+
 function toQuotes(snapshot: FirebaseFirestore.QuerySnapshot): Quote[] {
-    const quotes = snapshot.docs.map((doc) => {
-        const data = doc.data();
-        return {
-            id: doc.id,
-            itemId: data.itemId,
-            bookTitle: data.bookTitle,
-            bookAuthor: data.bookAuthor,
-            cover: data.cover,
-            page: data.page,
-            text: data.text,
-            isPublic: data.isPublic,
-            authorName: data.authorName,
-            authorImage: data.authorImage,
-            createdAt: data.createdAt.toDate().toISOString(),
-        };
-    });
+    const quotes = snapshot.docs.map((doc) => toQuote(doc.id, doc.data()));
 
     // 최신 글귀가 먼저 오도록 정렬
     return quotes.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 
 // 공개된 글귀 목록 조회 (itemId를 주면 그 책의 글귀만)
-// 조회 결과를 보관해 두고, 새 글귀가 작성되면 createQuote에서 보관분을 비움
+// 조회 결과를 보관해 두고, 공개 글귀가 추가·수정·삭제되면 보관분을 비움
 export const getPublicQuotes = unstable_cache(
     async (itemId?: string): Promise<Quote[]> => {
         const publicQuotes = quotesRef().where("isPublic", "==", true);
@@ -53,6 +54,12 @@ export async function getUserQuotes(uid: string, itemId?: string): Promise<Quote
     const query = itemId ? userQuotes.where("itemId", "==", itemId) : userQuotes;
 
     return toQuotes(await query.get());
+}
+
+// 내가 남긴 글귀 한 건 조회 (없거나 다른 사람의 글귀면 null)
+export async function getUserQuote(uid: string, quoteId: string): Promise<Quote | null> {
+    const quote = (await quotesRef().doc(quoteId).get()).data();
+    return quote?.uid === uid ? toQuote(quoteId, quote) : null;
 }
 
 export async function createQuote(
@@ -75,6 +82,27 @@ export async function createQuote(
 
     // 커뮤니티, 도서 상세, 메인의 글귀가 다음 방문부터 새로 조회되도록 함
     if (input.isPublic) revalidateTag(PUBLIC_QUOTES_TAG);
+}
+
+// 내가 남긴 글귀 수정 (없거나 다른 사람의 글귀면 false)
+export async function updateQuote(uid: string, quoteId: string, edit: QuoteEdit): Promise<boolean> {
+    const quote = await getUserQuote(uid, quoteId);
+    if (!quote) return false;
+
+    await quotesRef().doc(quoteId).update({ page: edit.page, text: edit.text, isPublic: edit.isPublic });
+    // 공개에서 비공개로 바꿔도 커뮤니티에서 바로 빠져야 하므로 수정 전후를 모두 확인
+    if (quote.isPublic || edit.isPublic) revalidateTag(PUBLIC_QUOTES_TAG);
+    return true;
+}
+
+// 내가 남긴 글귀 삭제 (없거나 다른 사람의 글귀면 false)
+export async function deleteQuote(uid: string, quoteId: string): Promise<boolean> {
+    const quote = await getUserQuote(uid, quoteId);
+    if (!quote) return false;
+
+    await quotesRef().doc(quoteId).delete();
+    if (quote.isPublic) revalidateTag(PUBLIC_QUOTES_TAG);
+    return true;
 }
 
 // 닉네임이나 프로필 사진이 바뀌면 이미 쓴 글귀에 복사해 둔 작성자 정보도 함께 변경

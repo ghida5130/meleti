@@ -28,6 +28,9 @@ export interface QuoteInput {
     isPublic: boolean;
 }
 
+// 글귀 수정 요청 (책은 바꿀 수 없음)
+export type QuoteEdit = Pick<QuoteInput, "page" | "text" | "isPublic">;
+
 export const QUOTE_MAX_LENGTH = 300;
 
 export type QuoteBook = Pick<QuoteInput, "itemId" | "bookTitle" | "bookAuthor" | "cover">;

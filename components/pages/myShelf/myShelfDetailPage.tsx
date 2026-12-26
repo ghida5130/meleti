@@ -9,6 +9,7 @@ import Loading from "@/components/ui/loading";
 import DivideLine from "@/components/ui/divideLine";
 import SectionTitle from "@/components/ui/sectionTitle";
 import QuoteCard from "@/components/quote/quoteCard";
+import QuoteActions from "@/components/quote/quoteActions";
 import LibraryBookActions from "@/components/myShelf/libraryBookActions";
 import prevPageIcon from "@/public/myShelf/backArrow.svg";
 import { READING_STATUS, UsersBookInfo } from "@/types/library";
@@ -66,7 +67,7 @@ export default function MyShelfDetailPage({ itemId }: { itemId: string }) {
                     <ul className={styles.quoteList}>
                         {quotes.map((quote) => (
                             <li key={quote.id}>
-                                <QuoteCard quote={quote} showBook={false} />
+                                <QuoteCard quote={quote} showBook={false} actions={<QuoteActions quote={quote} />} />
                             </li>
                         ))}
                     </ul>
