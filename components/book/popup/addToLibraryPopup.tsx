@@ -8,6 +8,7 @@ import { useBook } from "@/providers/bookContext";
 import { useSecurePostMutation } from "@/hooks/queries/useSecurePostMutation";
 import { useToast } from "@/hooks/redux/useToast";
 import { useUserData } from "@/hooks/redux/useUserData";
+import { DEMO_WRITE_MESSAGE } from "@/lib/demo/demoUser";
 import { useQueryClient } from "@tanstack/react-query";
 import { estimateThickness, loadSpineRatio } from "@/utils/book/spineThickness";
 
@@ -52,7 +53,7 @@ export default function AddToLibraryPopup({
         }
 
         if (isDemo) {
-            setToast({ message: "데모 계정은 기록을 변경할 수 없습니다", type: "error" });
+            setToast({ message: DEMO_WRITE_MESSAGE, type: "error" });
             return;
         }
 

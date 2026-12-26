@@ -9,6 +9,7 @@ import { Mesh, MathUtils, Texture, TextureLoader } from "three";
 import styles from "./bookImage.module.scss";
 import { TEXTURE_ANISOTROPY } from "./bookMesh";
 import { createBookGeometry } from "./bookGeometry";
+import { DEMO_WRITE_MESSAGE } from "@/lib/demo/demoUser";
 import { useBook } from "@/providers/bookContext";
 
 // public
@@ -266,7 +267,7 @@ export default function Book3DViewer({
                     className={`${styles.btn} ${styles.plusBtn}`}
                     onClick={() => {
                         if (!isLogin) setToast({ message: "로그인이 필요합니다", type: "error" });
-                        else if (isDemo) setToast({ message: "데모 계정은 기록을 변경할 수 없습니다", type: "error" });
+                        else if (isDemo) setToast({ message: DEMO_WRITE_MESSAGE, type: "error" });
                         else setIsPopupOpen(true);
                     }}
                 >

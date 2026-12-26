@@ -5,7 +5,7 @@ import { useUserData } from "@/hooks/redux/useUserData";
 import { signout } from "@/lib/firebase/auth";
 
 export default function LogoutButton() {
-    const { clearUserData } = useUserData();
+    const { isDemo, clearUserData } = useUserData();
 
     const handleLogout = async () => {
         try {
@@ -19,7 +19,7 @@ export default function LogoutButton() {
 
     return (
         <li>
-            <button onClick={handleLogout}>로그아웃</button>
+            <button onClick={handleLogout}>{isDemo ? "둘러보기 끝내기" : "로그아웃"}</button>
         </li>
     );
 }

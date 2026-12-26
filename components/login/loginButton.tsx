@@ -57,7 +57,7 @@ export default function LoginButton({ provider, disabled }: LoginButtonProps) {
             case "github":
                 return "GitHub로 로그인";
             case "demo":
-                return "테스트 계정으로 로그인";
+                return "로그인 없이 둘러보기";
         }
     };
 

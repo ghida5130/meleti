@@ -14,6 +14,7 @@ import { useSecureGetQuery } from "@/hooks/queries/useSecureGetQuery";
 import { useSecurePostMutation } from "@/hooks/queries/useSecurePostMutation";
 import { useToast } from "@/hooks/redux/useToast";
 import { useUserData } from "@/hooks/redux/useUserData";
+import { DEMO_WRITE_MESSAGE } from "@/lib/demo/demoUser";
 import { MAX_BOOKS_PER_SHELF, MAX_SHELF_COUNT, MAX_SHELF_INNER_WIDTH } from "@/utils/book/bookshelfLimits";
 
 // components
@@ -180,7 +181,7 @@ export default function BookshelfPage() {
 
     const handleSave = async () => {
         if (isDemo) {
-            setToast({ message: "데모 계정은 기록을 변경할 수 없습니다", type: "error" });
+            setToast({ message: DEMO_WRITE_MESSAGE, type: "error" });
             return;
         }
 

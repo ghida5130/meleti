@@ -1,6 +1,7 @@
 import { createHash, randomBytes } from "crypto";
 import { NextResponse } from "next/server";
 import { admin } from "@/lib/firebase/firebaseAdmin";
+import { DEMO_USER, DEMO_WRITE_MESSAGE } from "@/lib/demo/demoUser";
 import { SessionUser } from "@/types/user";
 
 export const SESSION_COOKIE = "meletiSession";
@@ -60,8 +61,8 @@ export async function verifySession(req: Request, write = false): Promise<Sessio
     const token = readCookie(req);
     if (!token) return NextResponse.json({ error: "로그인이 필요합니다" }, { status: 401 });
     if (token === DEMO_SESSION) {
-        if (write) return NextResponse.json({ error: "데모 계정은 기록을 변경할 수 없습니다" }, { status: 403 });
-        return { uid: "demo_user", name: "Demo User", email: "demo@example.com", userImage: null, isDemo: true };
+        if (write) return NextResponse.json({ error: DEMO_WRITE_MESSAGE }, { status: 403 });
+        return DEMO_USER;
     }
     if (!/^[A-Za-z0-9_-]{43}$/.test(token)) {
         const response = NextResponse.json({ error: "세션이 올바르지 않습니다" }, { status: 401 });

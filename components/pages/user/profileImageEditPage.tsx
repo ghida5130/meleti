@@ -5,6 +5,7 @@ import styles from "./profileImageEditPage.module.scss";
 import Image from "next/image";
 import { useSecureFilePostMutation } from "@/hooks/queries/useSecureFilePostMutation";
 import { useUserData } from "@/hooks/redux/useUserData";
+import { DEMO_WRITE_MESSAGE } from "@/lib/demo/demoUser";
 import PageTitle from "@/components/ui/pageTitle";
 
 const API_ENDPOINT = "/api/users/profile/image"; // 변경해서 사용
@@ -66,7 +67,7 @@ export default function ProfileImageEditPage() {
         e.preventDefault();
         if (!image) return;
         if (isDemo) {
-            setError("데모 계정은 프로필 이미지를 변경할 수 없습니다.");
+            setError(DEMO_WRITE_MESSAGE);
             return;
         }
         setIsUploading(true);

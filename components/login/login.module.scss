@@ -29,10 +29,21 @@
         cursor: not-allowed;
     }
 
-    // 테스트 계정 버튼은 가장 눈에 띄게 표시
+    // 둘러보기는 로그인보다 덜 강조되는 글자 버튼으로 표시
     &[data-provider="demo"] {
-        border-color: var(--color-text);
-        background: var(--color-text);
-        color: white;
+        height: 40px;
+        margin-top: 10px;
+        border: none;
+        background: none;
+        color: var(--color-text-sub);
+        text-decoration: underline;
+        text-underline-offset: 4px;
     }
+}
+
+.demoGuide {
+    margin-top: -10px;
+    color: var(--color-text-faint);
+    font-size: var(--font-caption);
+    text-align: center;
 }

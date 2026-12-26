@@ -21,6 +21,7 @@ import StoreProvider from "@/providers/storeProvider";
 
 // components
 import Navbar from "../components/layout/navbar";
+import DemoBar from "@/components/layout/demoBar";
 import Footer from "../components/layout/footer";
 import Outer from "@/components/layout/outer";
 import BottomBar from "../components/layout/bottomBar";
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <Outer />
             <div className={styles.main}>
               <Navbar />
+              <DemoBar />
               <QueryProvider>{children}</QueryProvider>
               <Footer />
               <BottomBar />
