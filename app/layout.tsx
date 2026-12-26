@@ -9,14 +9,14 @@ import "@/components/mainPage/home.module.scss";
 import "@/components/book/carousel/carousel.module.scss";
 import "@/components/book/carousel/carouselSkeleton.module.scss";
 import "@/components/search/search.module.scss";
-import "@/components/myshelf/myshelf.module.scss";
+import "@/components/myShelf/myShelf.module.scss";
 import "@/components/pages/community/communityPage.module.scss";
-import "@/components/myPage/mypage.module.scss";
+import "@/components/myPage/myPage.module.scss";
 import "@/components/myPage/chartSkeleton.module.scss";
 import "@/components/login/login.module.scss";
 
 // providers
-import { QueryProvider } from "@/providers/QueryProvider";
+import { QueryProvider } from "@/providers/queryProvider";
 import StoreProvider from "@/providers/storeProvider";
 
 // components

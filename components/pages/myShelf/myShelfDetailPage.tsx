@@ -10,7 +10,7 @@ import Loading from "@/app/loading";
 import DivideLine from "@/components/ui/divideLine";
 import SectionTitle from "@/components/ui/sectionTitle";
 import QuoteCard from "@/components/quote/quoteCard";
-import prevPageIcon from "@/public/myshelf/backArrow.svg";
+import prevPageIcon from "@/public/myShelf/backArrow.svg";
 
 export default function MyShelfDetailPage({ itemId }: { itemId: string }) {
     const { data: book, isLoading, error } = useSecureGetQuery<UsersBookInfo>(`/api/users/library/${itemId}`);

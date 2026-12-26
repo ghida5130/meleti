@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { fetchYes24Book, isYes24ItemId } from "@/lib/api/fetchYes24Book";
-import BookDetailPage from "@/components/pages/book/bookDetailpage";
+import BookDetailPage from "@/components/pages/book/bookDetailPage";
 import { parseAuthorNames } from "@/utils/book/parseAuthorNames";
 
 // 동적 메타데이터

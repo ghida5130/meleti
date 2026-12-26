@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import styles from "./quoteCard.module.scss";
 import { Quote } from "@/types/quote";
-import defaultProfileImage from "@/public/mypage/defaultProfileImage.webp";
+import defaultProfileImage from "@/public/myPage/defaultProfileImage.webp";
 
 interface QuoteCardProps {
     quote: Quote;

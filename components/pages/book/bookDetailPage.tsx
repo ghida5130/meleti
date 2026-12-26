@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { fetchYes24Book, isYes24ItemId } from "@/lib/api/fetchYes24Book";
 import { parseAuthorNames } from "@/utils/book/parseAuthorNames";
 import { toXLImageUrl } from "@/utils/book/toXLImageUrl";
-import { BookProvider } from "../../../providers/BookContext";
+import { BookProvider } from "../../../providers/bookContext";
 
 // image
 import authorIcon from "@/public/bookPage/author.svg";
@@ -17,7 +17,7 @@ import DivideLine from "@/components/ui/divideLine";
 import BookQuotes from "@/components/book/bookQuotes";
 import RelatedBooks from "@/components/book/relatedBooks";
 import SectionTitle from "@/components/ui/sectionTitle";
-import AddToLibraryPopup from "@/components/book/popup/AddToLibraryPopup";
+import AddToLibraryPopup from "@/components/book/popup/addToLibraryPopup";
 import Book3DViewer from "@/components/book/viewer/book3DViewer";
 
 export default async function BookDetailPage({ bookNum }: { bookNum: string }) {

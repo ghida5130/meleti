@@ -1,7 +1,7 @@
 "use client";
 
 import { XAxis, YAxis, ResponsiveContainer, Bar, BarChart, CartesianGrid, Cell } from "recharts";
-import styles from "./mypage.module.scss";
+import styles from "./myPage.module.scss";
 
 // hooks & utils
 import { useSecureGetQuery } from "@/hooks/queries/useSecureGetQuery";

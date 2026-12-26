@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import styles from "./mypage.module.scss";
+import styles from "./myPage.module.scss";
 
 // type
 import { CountByStatusType } from "@/app/api/users/library/count/route";
@@ -11,7 +11,7 @@ import { useUserData } from "@/hooks/redux/useUserData";
 import { useSecureGetQuery } from "@/hooks/queries/useSecureGetQuery";
 
 // public
-import defaultProfileImage from "@/public/mypage/defaultProfileImage.webp";
+import defaultProfileImage from "@/public/myPage/defaultProfileImage.webp";
 
 const readingStatuses = [
     { key: "wish", label: "읽고 싶은 책" },

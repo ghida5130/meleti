@@ -14,7 +14,7 @@ import { useSecurePostMutation } from "@/hooks/queries/useSecurePostMutation";
 import PageTitle from "@/components/ui/pageTitle";
 
 // public
-import defaultProfileImage from "@/public/mypage/defaultProfileImage.webp";
+import defaultProfileImage from "@/public/myPage/defaultProfileImage.webp";
 
 // 개인정보 관리 화면 - 프로필 사진 변경으로 이동하거나 이름을 변경
 export default function ProfileEditPage() {

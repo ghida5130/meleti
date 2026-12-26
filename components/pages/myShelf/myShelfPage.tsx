@@ -1,7 +1,7 @@
-import styles from "@/components/myshelf/myshelf.module.scss";
+import styles from "@/components/myShelf/myShelf.module.scss";
 
 // components
-import MyShelfClient from "@/components/myshelf/myShelfClient";
+import MyShelfClient from "@/components/myShelf/myShelfClient";
 
 export default function MyShelfPage() {
     return (

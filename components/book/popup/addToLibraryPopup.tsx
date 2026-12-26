@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import styles from "../book.module.scss";
-import { useBook } from "@/providers/BookContext";
+import { useBook } from "@/providers/bookContext";
 
 // hooks & utils
 import { useSecurePostMutation } from "@/hooks/queries/useSecurePostMutation";

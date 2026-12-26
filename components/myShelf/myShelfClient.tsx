@@ -3,12 +3,12 @@
 import { useState } from "react";
 import Image, { StaticImageData } from "next/image";
 import Link from "next/link";
-import styles from "./myshelf.module.scss";
+import styles from "./myShelf.module.scss";
 
 // public
-import totalReadIcon from "@/public/myshelf/totalRead.svg";
-import thisYearReadIcon from "@/public/myshelf/thisYearRead.svg";
-import planReadIcon from "@/public/myshelf/planRead.svg";
+import totalReadIcon from "@/public/myShelf/totalRead.svg";
+import thisYearReadIcon from "@/public/myShelf/thisYearRead.svg";
+import planReadIcon from "@/public/myShelf/planRead.svg";
 import { UsersBookInfo } from "@/app/api/users/library/route";
 
 // hooks & utils

@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 
 // public
 import searchBtn from "@/public/ui/searchBtn.svg";
-import backArrow from "@/public/ui/back_arrow.svg";
+import backArrow from "@/public/ui/backArrow.svg";
 
 const recentSearchStorageKey = "meleti:recent-searches";
 

@@ -9,9 +9,9 @@ import { CSSProperties, MouseEvent, useRef, useTransition } from "react";
 // public
 import homeImage from "@/public/bottomBar/home.svg";
 import searchImage from "@/public/ui/searchBtn.svg";
-import myShelfImage from "@/public/bottomBar/myshelf.svg";
+import myShelfImage from "@/public/bottomBar/myShelf.svg";
 import communityImage from "@/public/bottomBar/community.svg";
-import myPageImage from "@/public/bottomBar/mypage.svg";
+import myPageImage from "@/public/bottomBar/myPage.svg";
 
 // components
 import Toast from "../ui/toast";

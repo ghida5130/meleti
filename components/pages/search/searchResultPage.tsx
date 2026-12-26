@@ -4,7 +4,7 @@ import styles from "./searchResultPage.module.scss";
 import { findBookCategory } from "@/utils/book/bookCategories";
 
 // public
-import backArrow from "@/public/ui/back_arrow.svg";
+import backArrow from "@/public/ui/backArrow.svg";
 
 // components
 import CategoryChips from "@/components/book/categoryChips";

@@ -9,7 +9,7 @@ import { Mesh, MathUtils, Texture, TextureLoader } from "three";
 import styles from "./bookImage.module.scss";
 import { TEXTURE_ANISOTROPY } from "./bookMesh";
 import { createBookGeometry } from "./bookGeometry";
-import { useBook } from "@/providers/BookContext";
+import { useBook } from "@/providers/bookContext";
 
 // public
 import rotateIcon from "@/public/bookPage/rotate.svg";
