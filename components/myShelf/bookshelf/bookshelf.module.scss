@@ -59,6 +59,20 @@
     position: relative;
 }
 
+// 보고 있는 책장의 권수와 책을 나란히 세운 길이
+.bookshelfSummary {
+    position: absolute;
+    left: 50%;
+    bottom: 12px;
+    transform: translateX(-50%);
+    padding: 5px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 100px;
+    pointer-events: none;
+}
+
 // 3D 책장에서 누른 책의 정보 팝업
 .bookPopup {
     position: absolute;
@@ -114,6 +128,19 @@
             font-weight: 600;
             color: black;
         }
+    }
+    // 이 책에 가장 최근에 남긴 글귀
+    blockquote {
+        display: -webkit-box;
+        margin: 6px 0 0;
+        padding-left: 8px;
+        border-left: 2px solid var(--color-accent);
+        font-family: var(--font-quote), serif;
+        font-size: 13px;
+        line-height: 1.5;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
     }
     a {
         display: inline-block;

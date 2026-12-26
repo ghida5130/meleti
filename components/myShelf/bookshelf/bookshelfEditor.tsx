@@ -39,6 +39,8 @@ export default function BookshelfEditor({ libraryBooks, savedBookshelves }: Book
         shelf.books.flatMap((itemId) => editor.shelfBookById.get(itemId) ?? [])
     );
     const placedCount = bookshelf.shelves.reduce((sum, shelf) => sum + shelf.books.length, 0);
+    // 보고 있는 책장에 꽂힌 책의 두께를 모두 더한 길이 (단위: cm)
+    const placedLength = editor.getShelfThickness(bookshelf.shelves.flatMap((shelf) => shelf.books)) / 10;
     const selectedBook = libraryBooks.find((book) => book.id === selectedBookId);
 
     const removeLastShelf = () => {
@@ -96,7 +98,13 @@ export default function BookshelfEditor({ libraryBooks, savedBookshelves }: Book
                     onSelectBook={setSelectedBookId}
                     playInsert={!playedBookshelves.includes(bookshelfIndex)}
                 />
-                {selectedBook && <BookshelfBookPopup book={selectedBook} onClose={() => setSelectedBookId(null)} />}
+                {selectedBook ? (
+                    <BookshelfBookPopup book={selectedBook} onClose={() => setSelectedBookId(null)} />
+                ) : (
+                    <p className={styles.bookshelfSummary}>
+                        {placedCount}권 · {placedLength.toFixed(1)}cm
+                    </p>
+                )}
             </div>
 
             <section className={styles.section}>
