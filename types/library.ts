@@ -55,3 +55,9 @@ export interface AddToLibraryInput extends ReadingRecord {
     // 책등 이미지의 가로/세로 비율 (책등 이미지가 없으면 null)
     spineRatio: number | null;
 }
+
+// 다 읽은 책의 월별 권수 (month 예: "2026.01", 다 읽은 책이 없는 달은 포함하지 않음)
+export interface MonthlyStats {
+    currentYear: number;
+    data: { month: string; count: number }[];
+}

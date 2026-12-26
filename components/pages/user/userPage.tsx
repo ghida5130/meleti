@@ -6,7 +6,6 @@ import MyPageUserInfoArea from "@/components/myPage/myPageUserInfoArea";
 import UserMonthlyStatsChart from "@/components/myPage/userMonthlyStatsChart";
 import LogoutButton from "@/components/myPage/logoutButton";
 import DivideLine from "@/components/ui/divideLine";
-import SectionTitle from "@/components/ui/sectionTitle";
 
 export default function UserPage() {
     return (
@@ -14,7 +13,6 @@ export default function UserPage() {
             <MyPageUserInfoArea />
             <DivideLine />
             <section className={styles.chartArea}>
-                <SectionTitle title={`${new Date().getFullYear()}년 독서 통계`} />
                 <UserMonthlyStatsChart />
             </section>
             <DivideLine />
