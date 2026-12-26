@@ -14,7 +14,7 @@ function sessionId(token: string) {
     return createHash("sha256").update(token).digest("hex");
 }
 
-function readCookie(req: Request): string | null {
+function readCookie(req: Pick<Request, "headers">): string | null {
     const cookie = req.headers.get("cookie") ?? "";
     const value = cookie.split(";").map((part) => part.trim()).find((part) => part.startsWith(`${SESSION_COOKIE}=`));
     return value ? value.slice(SESSION_COOKIE.length + 1) : null;
@@ -73,7 +73,8 @@ export async function deleteSession(req: Request) {
     }
 }
 
-export async function verifySession(req: Request, write = false): Promise<SessionUser | Response> {
+// req: API 요청, 또는 서버 컴포넌트에서 읽은 headers()
+export async function verifySession(req: Pick<Request, "headers">, write = false): Promise<SessionUser | Response> {
     const token = readCookie(req);
     if (!token) return NextResponse.json({ error: "로그인이 필요합니다" }, { status: 401 });
     if (token === DEMO_SESSION) {

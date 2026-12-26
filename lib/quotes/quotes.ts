@@ -6,13 +6,13 @@ import { SessionUser } from "@/types/user";
 // Firestore quotes 컬렉션
 // - 문서 하나가 글귀 하나이고, 작성자 이름과 책 정보를 함께 담아 목록을 한 번의 조회로 표시
 // - isPublic이 true인 글귀만 커뮤니티와 도서 상세에 노출
-const PUBLIC_QUOTES_TAG = "public-quotes";
+export const PUBLIC_QUOTES_TAG = "public-quotes";
 // Firestore가 한 번에 쓸 수 있는 문서 수
 const MAX_BATCH_SIZE = 500;
 
 const quotesRef = () => admin.firestore().collection("quotes");
 
-function toQuote(id: string, data: FirebaseFirestore.DocumentData): Quote {
+export function toQuote(id: string, data: FirebaseFirestore.DocumentData): Quote {
     return {
         id,
         itemId: data.itemId,
