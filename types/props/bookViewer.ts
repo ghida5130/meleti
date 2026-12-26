@@ -21,6 +21,7 @@ export type CompareShelfBookProps = {
 };
 
 export type RotatingBookPropsType = {
+    title: string;
     rotationY: number;
     cover: string;
     sideCover: string;

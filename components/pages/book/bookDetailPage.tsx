@@ -57,6 +57,7 @@ export default async function BookDetailPage({ bookNum }: { bookNum: string }) {
                     sideCover={toXLImageUrl(book.sideCover)}
                     backCover={toXLImageUrl(book.backCover)}
                     size={book.size}
+                    pages={book.pages}
                 />
                 <section className={styles.basicInfoArea}>
                     <h1 className={styles.title}>{book.title}</h1>

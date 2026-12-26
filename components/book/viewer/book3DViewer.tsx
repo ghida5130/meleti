@@ -9,6 +9,7 @@ import { Mesh, MathUtils, Texture, TextureLoader } from "three";
 import styles from "./bookImage.module.scss";
 import { TEXTURE_ANISOTROPY } from "./bookMesh";
 import { createBookGeometry } from "./bookGeometry";
+import { createPlainSpineTexture } from "./plainSpineTexture";
 import AddToLibraryPopup from "@/components/book/popup/addToLibraryPopup";
 import { DEMO_WRITE_MESSAGE } from "@/lib/demo/demoUser";
 
@@ -26,10 +27,12 @@ import compareButtonIcon from "@/public/bookImage/compare.webp";
 import { useUserData } from "@/hooks/redux/useUserData";
 import { useToast } from "@/hooks/redux/useToast";
 import { normalizeBookSize } from "@/utils/book/normalizeBookSize";
+import { estimateThicknessByPages } from "@/utils/book/spineThickness";
 import { RotatingBookPropsType } from "@/types/props/bookViewer";
 import { Yes24ItemLookupType } from "@/types/yes24";
 
 const RotatingBook = ({
+    title,
     rotationY,
     cover,
     sideCover,
@@ -85,14 +88,14 @@ const RotatingBook = ({
 
         // 옆면 텍스처와 옆면 이미지의 가로/세로 비율(spineRatio)을 반환
         // YES24는 옆면 이미지가 없으면 표지 비율의 대체 이미지를 내려주므로
-        // 세로로 긴 이미지가 아니면 기본 옆면 이미지를 사용하고 비율은 null 반환
+        // 세로로 긴 이미지가 아니면 제목을 적은 단색 책등을 사용하고 비율은 null 반환
         const loadSideTexture = async (url: string): Promise<{ texture: Texture; spineRatio: number | null }> => {
             const texture = await loadTexture(url, sideEmptyImage.src);
             const image: HTMLImageElement | undefined = texture.image;
             if (image && image.width * 2 < image.height) {
                 return { texture, spineRatio: image.width / image.height };
             }
-            return { texture: await loader.loadAsync(sideEmptyImage.src), spineRatio: null };
+            return { texture: createPlainSpineTexture(title, convertedDepth / convertedHeight), spineRatio: null };
         };
 
         const loadAllTextures = async () => {
@@ -117,7 +120,7 @@ const RotatingBook = ({
         const texturesPromise = loadAllTextures();
 
         return texturesPromise;
-    }, [cover, backCover, sideCover]);
+    }, [cover, backCover, sideCover, title, convertedDepth, convertedHeight]);
 
     useEffect(() => {
         textures.then((loadedTextures) => {
@@ -126,7 +129,7 @@ const RotatingBook = ({
     }, [textures]);
 
     // YES24 두께 값은 실제보다 크게 들어오는 경우가 많아 옆면 이미지 비율로 두께 계산
-    // 옆면 이미지가 없으면 YES24 두께 값(없으면 기본값) 사용
+    // 옆면 이미지가 없으면 쪽수로 추정한 두께(convertedDepth) 사용
     const spineRatio = loadedTextures ? loadedTextures.spineRatio : null;
     const bookDepth = spineRatio !== null ? convertedHeight * spineRatio : convertedDepth;
 
@@ -178,6 +181,7 @@ export default function Book3DViewer({
     sideCover,
     backCover,
     size,
+    pages,
 }: {
     itemId: string;
     title: string;
@@ -185,6 +189,7 @@ export default function Book3DViewer({
     sideCover: string;
     backCover: string;
     size: Yes24ItemLookupType["size"];
+    pages: number | null;
 }) {
     const [rotationY, setRotationY] = useState(3);
     const [isPopupOpen, setIsPopupOpen] = useState(false);
@@ -215,11 +220,11 @@ export default function Book3DViewer({
         }
     };
 
-    // 표시영역에 맞춰 책 사이즈 계산
+    // 표시영역에 맞춰 책 사이즈 계산 (쪽수를 모르면 YES24 두께 값 사용)
     const [convertedWidth, convertedHeight, convertedDepth] = normalizeBookSize({
         width: size.width,
         height: size.height,
-        depth: size.thickness,
+        depth: estimateThicknessByPages(pages) ?? size.thickness,
     });
 
     return (
@@ -236,6 +241,7 @@ export default function Book3DViewer({
                         shadow-radius={50}
                     />
                     <RotatingBook
+                        title={title}
                         rotationY={rotationY}
                         cover={cover}
                         sideCover={sideCover}
