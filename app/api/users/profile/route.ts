@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
-import { admin } from "@/lib/firebase/firebaseAdmin";
 import { verifySession } from "@/lib/auth/session";
 import { checkOrigin } from "@/lib/auth/checkOrigin";
+import { changeNickname } from "@/lib/users/nickname";
+import { updateQuoteAuthor } from "@/lib/quotes/quotes";
+import { NICKNAME_RULE_MESSAGE, isValidNickname, normalizeNickname } from "@/utils/user/nickname";
 
-const NAME_MAX_LENGTH = 20;
-
-// 사용자 이름 변경
-// req: 새 이름 (name)
-// res: 변경된 이름
+// 닉네임 변경 (이미 쓴 글귀의 작성자 이름도 함께 변경)
+// req: 새 닉네임 (nickname)
+// res: 변경된 닉네임
 export async function POST(req: NextRequest) {
     const originError = checkOrigin(req);
     if (originError) return originError;
@@ -15,16 +15,19 @@ export async function POST(req: NextRequest) {
         const session = await verifySession(req, true);
         if (session instanceof Response) return session;
 
-        const { name } = await req.json();
-        const trimmedName = typeof name === "string" ? name.trim() : "";
-        if (!trimmedName || trimmedName.length > NAME_MAX_LENGTH) {
-            return NextResponse.json({ error: `이름은 1~${NAME_MAX_LENGTH}자로 입력해 주세요` }, { status: 400 });
+        const body = await req.json();
+        const nickname = typeof body.nickname === "string" ? normalizeNickname(body.nickname) : "";
+        if (!isValidNickname(nickname)) {
+            return NextResponse.json({ error: NICKNAME_RULE_MESSAGE }, { status: 400 });
         }
 
-        await admin.firestore().collection("users").doc(session.uid).update({ name: trimmedName });
-        return NextResponse.json({ name: trimmedName });
+        const isChanged = await changeNickname(session.uid, nickname);
+        if (!isChanged) return NextResponse.json({ error: "이미 사용 중인 닉네임입니다" }, { status: 409 });
+
+        await updateQuoteAuthor(session.uid, { authorName: nickname });
+        return NextResponse.json({ nickname });
     } catch (error) {
-        console.error("사용자 이름 변경 실패:", error);
+        console.error("닉네임 변경 실패:", error);
         return NextResponse.json({ error: "Internal server error" }, { status: 500 });
     }
 }

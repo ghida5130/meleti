@@ -5,7 +5,7 @@ import { SessionUser } from "@/types/user";
 // - 사용자 화면 정보만 Redux에 보관
 export const useUserData = () => {
     const dispatch = useAppDispatch();
-    const userName = useAppSelector((state) => state.user.name);
+    const nickname = useAppSelector((state) => state.user.nickname);
     const userEmail = useAppSelector((state) => state.user.email);
     const userImage = useAppSelector((state) => state.user.userImage);
     const uid = useAppSelector((state) => state.user.uid);
@@ -18,7 +18,7 @@ export const useUserData = () => {
         dispatch(clearUser());
     };
     return {
-        userName,
+        nickname,
         userEmail,
         userImage,
         uid,

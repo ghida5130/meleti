@@ -3,7 +3,7 @@ import { UserState } from "@/types/user";
 
 const initialState: UserState = {
     uid: null,
-    name: null,
+    nickname: null,
     email: null,
     userImage: null,
     isDemo: false,
@@ -15,7 +15,7 @@ const userSlice = createSlice({
     reducers: {
         setUser(state, action) {
             state.uid = action.payload.uid;
-            state.name = action.payload.name;
+            state.nickname = action.payload.nickname;
             state.email = action.payload.email;
             state.userImage = action.payload.userImage;
             state.isDemo = action.payload.isDemo;
@@ -25,7 +25,7 @@ const userSlice = createSlice({
         },
         clearUser(state) {
             state.uid = null;
-            state.name = null;
+            state.nickname = null;
             state.email = null;
             state.userImage = null;
             state.isDemo = false;

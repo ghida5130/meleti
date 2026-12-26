@@ -1,11 +1,14 @@
 import { revalidateTag, unstable_cache } from "next/cache";
 import { admin } from "@/lib/firebase/firebaseAdmin";
 import { Quote, QuoteInput } from "@/types/quote";
+import { SessionUser } from "@/types/user";
 
 // Firestore quotes 컬렉션
 // - 문서 하나가 글귀 하나이고, 작성자 이름과 책 정보를 함께 담아 목록을 한 번의 조회로 표시
 // - isPublic이 true인 글귀만 커뮤니티와 도서 상세에 노출
 const PUBLIC_QUOTES_TAG = "public-quotes";
+// Firestore가 한 번에 쓸 수 있는 문서 수
+const MAX_BATCH_SIZE = 500;
 
 const quotesRef = () => admin.firestore().collection("quotes");
 
@@ -53,12 +56,12 @@ export async function getUserQuotes(uid: string, itemId?: string): Promise<Quote
 }
 
 export async function createQuote(
-    author: { uid: string; name: string | null; userImage: string | null },
+    author: SessionUser,
     input: QuoteInput
 ) {
     await quotesRef().add({
         uid: author.uid,
-        authorName: author.name ?? "이름 없음",
+        authorName: author.nickname,
         authorImage: author.userImage,
         itemId: input.itemId,
         bookTitle: input.bookTitle,
@@ -72,4 +75,17 @@ export async function createQuote(
 
     // 커뮤니티, 도서 상세, 메인의 글귀가 다음 방문부터 새로 조회되도록 함
     if (input.isPublic) revalidateTag(PUBLIC_QUOTES_TAG);
+}
+
+// 닉네임이나 프로필 사진이 바뀌면 이미 쓴 글귀에 복사해 둔 작성자 정보도 함께 변경
+export async function updateQuoteAuthor(uid: string, author: { authorName?: string; authorImage?: string | null }) {
+    const { docs } = await quotesRef().where("uid", "==", uid).get();
+
+    for (let start = 0; start < docs.length; start += MAX_BATCH_SIZE) {
+        const batch = admin.firestore().batch();
+        docs.slice(start, start + MAX_BATCH_SIZE).forEach((doc) => batch.update(doc.ref, author));
+        await batch.commit();
+    }
+
+    if (docs.some((doc) => doc.data().isPublic)) revalidateTag(PUBLIC_QUOTES_TAG);
 }

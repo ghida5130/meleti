@@ -2,6 +2,8 @@ import { createHash, randomBytes } from "crypto";
 import { NextResponse } from "next/server";
 import { admin } from "@/lib/firebase/firebaseAdmin";
 import { DEMO_USER, DEMO_WRITE_MESSAGE } from "@/lib/demo/demoUser";
+import { assignRandomNickname } from "@/lib/users/nickname";
+import { updateQuoteAuthor } from "@/lib/quotes/quotes";
 import { SessionUser } from "@/types/user";
 
 export const SESSION_COOKIE = "meletiSession";
@@ -38,6 +40,20 @@ export function clearSessionCookie(response: NextResponse) {
         maxAge: 0,
     });
     response.cookies.set("refreshToken", "", { path: "/", maxAge: 0 });
+}
+
+// users 문서를 화면에 보여 줄 사용자 정보로 변환
+// - 닉네임 기능이 생기기 전에 가입한 사용자는 이때 닉네임을 받고, 이미 쓴 글귀의 실명과 소셜 사진도 바뀜
+// - 프로필 사진은 직접 올린 것(userImagePath가 있는 것)만 사용하고 소셜 계정의 사진은 사용하지 않음
+export async function toSessionUser(uid: string, user: FirebaseFirestore.DocumentData): Promise<SessionUser> {
+    const userImage = user.userImagePath ? user.userImage : null;
+    let nickname = user.nickname;
+    if (!nickname) {
+        nickname = await assignRandomNickname(uid);
+        await updateQuoteAuthor(uid, { authorName: nickname, authorImage: userImage });
+    }
+
+    return { uid, nickname, email: user.email ?? null, userImage, isDemo: false };
 }
 
 export async function createSession(uid: string): Promise<string> {
@@ -85,14 +101,7 @@ export async function verifySession(req: Request, write = false): Promise<Sessio
             clearSessionCookie(response);
             return response;
         }
-        const user = userDoc.data() ?? {};
-        return {
-            uid: session.uid,
-            name: typeof user.name === "string" ? user.name : null,
-            email: typeof user.email === "string" ? user.email : null,
-            userImage: typeof user.userImage === "string" ? user.userImage : null,
-            isDemo: false,
-        };
+        return await toSessionUser(session.uid, userDoc.data() ?? {});
     } catch (error) {
         console.error("세션 조회 실패:", error);
         return NextResponse.json({ error: "세션 조회에 실패했습니다" }, { status: 500 });

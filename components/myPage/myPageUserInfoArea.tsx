@@ -21,7 +21,7 @@ const readingStatuses = [
 
 // 마이페이지 맨 위 - 프로필과 독서 상태별 권수
 export default function MyPageUserInfoArea() {
-    const { userName, userEmail, userImage, isDemo } = useUserData();
+    const { nickname, userEmail, userImage, isDemo } = useUserData();
     const { data, isLoading } = useSecureGetQuery<CountByStatusType>("/api/users/library/count");
 
     return (
@@ -32,7 +32,7 @@ export default function MyPageUserInfoArea() {
                 </div>
                 <div>
                     <p className={styles.greeting}>
-                        반갑습니다, <strong>{userName}</strong>님.
+                        반갑습니다, <strong>{nickname}</strong>님.
                     </p>
                     <p className={styles.email}>{isDemo ? "샘플 서재를 보고 있어요" : userEmail}</p>
                 </div>

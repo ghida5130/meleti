@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { admin } from "@/lib/firebase/firebaseAdmin";
 import { checkOrigin } from "@/lib/auth/checkOrigin";
-import { createSession, deleteSession, setSessionCookie } from "@/lib/auth/session";
+import { createSession, deleteSession, setSessionCookie, toSessionUser } from "@/lib/auth/session";
 
 export async function POST(req: Request) {
     const originError = checkOrigin(req);
@@ -20,31 +20,16 @@ export async function POST(req: Request) {
 
         const userRef = admin.firestore().collection("users").doc(decoded.uid);
         const userDoc = await userRef.get();
+        // 소셜 계정의 이름과 사진은 저장하지 않음 (닉네임은 toSessionUser에서 지정)
+        const newUser = { uid: decoded.uid, email: decoded.email ?? null, role: "user" };
         if (!userDoc.exists) {
-            await userRef.set({
-                uid: decoded.uid,
-                email: decoded.email ?? null,
-                name: decoded.name ?? null,
-                userImage: decoded.picture ?? null,
-                createdAt: admin.firestore.FieldValue.serverTimestamp(),
-                role: "user",
-            });
+            await userRef.set({ ...newUser, createdAt: admin.firestore.FieldValue.serverTimestamp() });
         }
 
-        const user = userDoc.exists ? userDoc.data() ?? {} : {
-            email: decoded.email ?? null,
-            name: decoded.name ?? null,
-            userImage: decoded.picture ?? null,
-        };
+        const user = await toSessionUser(decoded.uid, userDoc.data() ?? newUser);
         await deleteSession(req);
         const token = await createSession(decoded.uid);
-        const response = NextResponse.json({
-            uid: decoded.uid,
-            email: user.email ?? null,
-            name: user.name ?? null,
-            userImage: user.userImage ?? null,
-            isNewUser: !userDoc.exists,
-        });
+        const response = NextResponse.json({ ...user, isNewUser: !userDoc.exists });
         setSessionCookie(response, token);
         return response;
     } catch (error) {

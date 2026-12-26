@@ -9,6 +9,7 @@ import styles from "./profileEditPage.module.scss";
 import { useUserData } from "@/hooks/redux/useUserData";
 import { useToast } from "@/hooks/redux/useToast";
 import { useSecurePostMutation } from "@/hooks/queries/useSecurePostMutation";
+import { NICKNAME_MAX_LENGTH, NICKNAME_MIN_LENGTH } from "@/utils/user/nickname";
 
 // components
 import PageTitle from "@/components/ui/pageTitle";
@@ -16,20 +17,20 @@ import PageTitle from "@/components/ui/pageTitle";
 // public
 import defaultProfileImage from "@/public/myPage/defaultProfileImage.webp";
 
-// 개인정보 관리 화면 - 프로필 사진 변경으로 이동하거나 이름을 변경
+// 개인정보 관리 화면 - 프로필 사진 변경으로 이동하거나 닉네임을 변경
 export default function ProfileEditPage() {
-    const { uid, userName, userEmail, userImage, isDemo, setUserData } = useUserData();
+    const { uid, nickname: currentNickname, userEmail, userImage, isDemo, setUserData } = useUserData();
     const { setToast } = useToast();
-    // 입력하기 전에는 현재 이름을 표시
-    const [editedName, setEditedName] = useState<string | null>(null);
-    const name = editedName ?? userName ?? "";
+    // 입력하기 전에는 현재 닉네임을 표시
+    const [editedNickname, setEditedNickname] = useState<string | null>(null);
+    const nickname = editedNickname ?? currentNickname ?? "";
 
-    const { mutate: changeName, isPending } = useSecurePostMutation<{ name: string }, { name: string }>(
+    const { mutate: changeNickname, isPending } = useSecurePostMutation<{ nickname: string }, { nickname: string }>(
         "/api/users/profile",
         {
             onSuccess: (data) => {
-                if (uid) setUserData({ uid, name: data.name, email: userEmail, userImage, isDemo });
-                setToast({ message: "이름을 변경했습니다.", type: "success" });
+                if (uid) setUserData({ uid, nickname: data.nickname, email: userEmail, userImage, isDemo });
+                setToast({ message: "닉네임을 변경했습니다.", type: "success" });
             },
             onError: (error) => setToast({ message: error.message, type: "error" }),
         }
@@ -46,20 +47,22 @@ export default function ProfileEditPage() {
                 className={styles.form}
                 onSubmit={(e) => {
                     e.preventDefault();
-                    changeName({ name });
+                    changeNickname({ nickname });
                 }}
             >
-                <label htmlFor="profile-name">이름</label>
+                <label htmlFor="profile-nickname">닉네임</label>
                 <input
-                    id="profile-name"
-                    value={name}
-                    onChange={(e) => setEditedName(e.target.value)}
-                    maxLength={20}
+                    id="profile-nickname"
+                    value={nickname}
+                    onChange={(e) => setEditedNickname(e.target.value)}
+                    minLength={NICKNAME_MIN_LENGTH}
+                    maxLength={NICKNAME_MAX_LENGTH}
                     required
                 />
+                <p className={styles.guide}>글귀를 공개하면 작성자로 표시되는 이름이에요.</p>
                 <p className={styles.label}>이메일</p>
                 <p className={styles.email}>{userEmail ?? "-"}</p>
-                <button type="submit" disabled={isPending || name.trim() === userName}>
+                <button type="submit" disabled={isPending || nickname.trim() === currentNickname}>
                     {isPending ? "저장 중..." : "저장"}
                 </button>
             </form>

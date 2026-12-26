@@ -36,7 +36,7 @@ export default function LoginButton({ provider, disabled }: LoginButtonProps) {
             const data = await signInFn();
             setUserData({
                 uid: data.uid,
-                name: data.name,
+                nickname: data.nickname,
                 email: data.email,
                 userImage: data.userImage,
                 isDemo: data.isDemo ?? false,

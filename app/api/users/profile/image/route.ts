@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { admin } from "@/lib/firebase/firebaseAdmin";
 import { verifySession } from "@/lib/auth/session";
 import { checkOrigin } from "@/lib/auth/checkOrigin";
+import { updateQuoteAuthor } from "@/lib/quotes/quotes";
 import { randomUUID } from "crypto";
 
 export const runtime = "nodejs"; // 파일 업로드는 node 런타임 권장
@@ -84,6 +85,7 @@ export async function POST(req: NextRequest) {
             },
             { merge: true }
         );
+        await updateQuoteAuthor(uid, { authorImage: downloadURL });
 
         return NextResponse.json({ success: true, url: downloadURL });
     } catch (error) {

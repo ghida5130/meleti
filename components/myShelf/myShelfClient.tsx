@@ -24,7 +24,7 @@ import { UsersBookInfo } from "@/types/library";
 const statusTabs = ["전체", "읽는 중인 책", "읽은 책", "읽고 싶은 책"];
 
 export default function MyShelfClient() {
-    const { userName } = useUserData();
+    const { nickname } = useUserData();
     const { data, isLoading, error } = useSecureGetQuery<UsersBookInfo[]>("/api/users/library");
     const books = data ?? [];
 
@@ -41,7 +41,7 @@ export default function MyShelfClient() {
 
     return (
         <>
-            <h1 className={styles.title}>{userName} 님의 서재</h1>
+            <h1 className={styles.title}>{nickname} 님의 서재</h1>
             <div className={styles.userRecordArea}>
                 <RecordBox imageSrc={totalReadIcon} imageAlt="total read icon" title="읽은 책" data={`${finishedBooks.length}권`} />
                 <RecordBox

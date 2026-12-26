@@ -3,7 +3,7 @@ import { SessionUser } from "@/types/user";
 // 로그인 없이 둘러보는 방문자 (샘플 서재를 읽기만 할 수 있음)
 export const DEMO_USER: SessionUser = {
     uid: "demo_user",
-    name: "방문자",
+    nickname: "방문자",
     email: null,
     userImage: null,
     isDemo: true,
