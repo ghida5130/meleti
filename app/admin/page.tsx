@@ -2,6 +2,7 @@ import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { verifyAdmin } from "@/lib/auth/admin";
 import { getOpenReports } from "@/lib/reports/reports";
+import { getOpenFeedback } from "@/lib/feedback/feedback";
 import AdminPage from "@/components/pages/admin/adminPage";
 
 export const metadata = {
@@ -14,5 +15,6 @@ export default async function Admin() {
     const session = await verifyAdmin({ headers: headers() });
     if (session instanceof Response) notFound();
 
-    return <AdminPage reportedQuotes={await getOpenReports()} />;
+    const [reportedQuotes, feedbackList] = await Promise.all([getOpenReports(), getOpenFeedback()]);
+    return <AdminPage reportedQuotes={reportedQuotes} feedbackList={feedbackList} />;
 }

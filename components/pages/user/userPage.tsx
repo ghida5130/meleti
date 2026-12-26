@@ -26,6 +26,12 @@ export default function UserPage() {
                         <Link href="/user/quotes">내가 쓴 글귀</Link>
                     </li>
                 </ul>
+                <h2 className={styles.menuTitle}>도움말</h2>
+                <ul>
+                    <li>
+                        <Link href="/user/feedback">의견 보내기</Link>
+                    </li>
+                </ul>
                 <h2 className={styles.menuTitle}>계정</h2>
                 <ul>
                     <li>

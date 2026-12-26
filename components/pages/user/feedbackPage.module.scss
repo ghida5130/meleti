@@ -1,0 +1,76 @@
+@use "../../../styles/mixins" as *;
+
+.wrap {
+    padding-bottom: var(--section-gap);
+}
+
+.field {
+    padding: 0 var(--page-padding) 24px;
+}
+
+.label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 700;
+
+    span {
+        color: var(--color-text-faint);
+        font-weight: 400;
+    }
+}
+
+.types {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+
+    button {
+        padding: 12px 0;
+        border: 1px solid var(--color-line);
+        border-radius: 12px;
+        background: var(--color-surface);
+        font-size: 14px;
+        text-align: center;
+
+        &[aria-pressed="true"] {
+            border-color: var(--color-accent);
+            background: var(--color-accent-soft);
+            font-weight: 600;
+        }
+    }
+}
+
+.textarea {
+    @include text-field;
+    height: 170px;
+    resize: none;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.counter {
+    margin-top: 6px;
+    color: var(--color-text-faint);
+    font-size: var(--font-caption);
+    text-align: right;
+}
+
+.input {
+    @include text-field;
+    font-size: 16px;
+}
+
+.guide {
+    margin-top: 8px;
+    color: var(--color-text-sub);
+    font-size: var(--font-caption);
+}
+
+.submitArea {
+    padding: 4px var(--page-padding) 0;
+}
+
+.submitButton {
+    @include primary-button;
+}
