@@ -1,14 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
-import { admin } from "@/lib/firebase/firebaseAdmin";
 import { verifySession } from "@/lib/auth/session";
 import { checkOrigin } from "@/lib/auth/checkOrigin";
+import { getBookshelves, saveBookshelves } from "@/lib/bookshelves/bookshelves";
 import { getDemoBookshelves } from "@/lib/demo/bookshelves";
 import {
     BOOKSHELF_COUNT,
     BOOKSHELF_MATERIAL_COUNT,
     MAX_BOOKS_PER_SHELF,
     MAX_SHELF_COUNT,
-    MAX_SHELF_INNER_WIDTH,
 } from "@/utils/book/bookshelfLimits";
 import { BookshelfData } from "@/types/bookshelf";
 
@@ -40,18 +39,7 @@ export async function GET(req: NextRequest) {
             return NextResponse.json(getDemoBookshelves(), { headers: { "Cache-Control": "no-store" } });
         }
 
-        const bookshelvesRef = admin.firestore().collection("users").doc(result.uid).collection("bookshelves");
-        const snapshot = await bookshelvesRef.get();
-
-        const bookshelves: BookshelfData[] = [];
-        for (let number = 1; number <= BOOKSHELF_COUNT; number++) {
-            const data = snapshot.docs.find((doc) => doc.id === String(number))?.data();
-            bookshelves.push({
-                material: data?.material ?? 0,
-                shelves: data?.shelves ?? [{ books: [] }],
-            });
-        }
-
+        const bookshelves = await getBookshelves(result.uid);
         return NextResponse.json(bookshelves, { headers: { "Cache-Control": "no-store" } });
     } catch (error) {
         console.error("사용자 책장 정보 불러오기 실패", error);
@@ -80,36 +68,8 @@ export async function POST(req: NextRequest) {
             return NextResponse.json({ error: "같은 책을 여러 곳에 꽂을 수 없습니다" }, { status: 400 });
         }
 
-        // 서재에 있고 크기를 아는 책만, 단의 폭을 넘지 않게 꽂을 수 있음
-        const db = admin.firestore();
-        const userRef = db.collection("users").doc(uid);
-        const librarySnapshot = await userRef.collection("library").get();
-        const thicknessById = new Map<string, number>();
-        librarySnapshot.docs.forEach((doc) => {
-            const size = doc.data().size;
-            if (size && size.width && size.height && size.thickness) thicknessById.set(doc.id, size.thickness);
-        });
-
-        for (const bookshelf of bookshelves) {
-            for (const shelf of bookshelf.shelves) {
-                if (!shelf.books.every((itemId) => thicknessById.has(itemId))) {
-                    return NextResponse.json({ error: "책장에 꽂을 수 없는 책이 있습니다" }, { status: 400 });
-                }
-                const totalThickness = shelf.books.reduce((sum, itemId) => sum + (thicknessById.get(itemId) ?? 0), 0);
-                if (totalThickness > MAX_SHELF_INNER_WIDTH) {
-                    return NextResponse.json({ error: "한 단에 꽂을 수 있는 폭을 넘었습니다" }, { status: 400 });
-                }
-            }
-        }
-
-        const batch = db.batch();
-        bookshelves.forEach((bookshelf, index) => {
-            batch.set(userRef.collection("bookshelves").doc(String(index + 1)), {
-                material: bookshelf.material,
-                shelves: bookshelf.shelves.map((shelf) => ({ books: shelf.books })),
-            });
-        });
-        await batch.commit();
+        const saveError = await saveBookshelves(uid, bookshelves);
+        if (saveError) return NextResponse.json({ error: saveError }, { status: 400 });
 
         return NextResponse.json({ success: true });
     } catch (error) {
