@@ -18,21 +18,21 @@ import { useSecureGetQuery } from "@/hooks/queries/useSecureGetQuery";
 import Loading from "@/app/loading";
 import BookCard from "./bookCard";
 import { RecordBoxProps } from "@/types/props/myShelf";
-import { UsersBookInfo } from "@/types/library";
+import { READING_STATUS, UsersBookInfo } from "@/types/library";
 
 // 서재 목록을 걸러 보는 탭 ("전체" 또는 독서 상태)
-const statusTabs = ["전체", "읽는 중인 책", "읽은 책", "읽고 싶은 책"];
+const statusTabs = ["전체", READING_STATUS.reading, READING_STATUS.finished, READING_STATUS.wish];
 
 export default function MyShelfClient() {
     const { nickname } = useUserData();
     const { data, isLoading, error } = useSecureGetQuery<UsersBookInfo[]>("/api/users/library");
     const books = data ?? [];
 
-    const finishedBooks = books.filter((book) => book.status === "읽은 책");
+    const finishedBooks = books.filter((book) => book.status === READING_STATUS.finished);
     const thisYear = new Date().getFullYear();
     const finishedThisYear = finishedBooks.filter((book) => book.finishedAt && new Date(book.finishedAt).getFullYear() === thisYear);
-    const wishedBooks = books.filter((book) => book.status === "읽고 싶은 책");
-    const readingBooks = books.filter((book) => book.status === "읽는 중인 책");
+    const wishedBooks = books.filter((book) => book.status === READING_STATUS.wish);
+    const readingBooks = books.filter((book) => book.status === READING_STATUS.reading);
 
     const [selectedTab, setSelectedTab] = useState(statusTabs[0]);
     const booksToShow = selectedTab === "전체" ? books : books.filter((book) => book.status === selectedTab);

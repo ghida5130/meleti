@@ -5,7 +5,7 @@ import styles from "../book.module.scss";
 import { useBook } from "@/providers/bookContext";
 
 // hooks & utils
-import { useSecurePostMutation } from "@/hooks/queries/useSecurePostMutation";
+import { useSecureMutation } from "@/hooks/queries/useSecureMutation";
 import { useToast } from "@/hooks/redux/useToast";
 import { useUserData } from "@/hooks/redux/useUserData";
 import { DEMO_WRITE_MESSAGE } from "@/lib/demo/demoUser";
@@ -41,7 +41,8 @@ export default function AddToLibraryPopup({
     const { isPopupOpen, setIsPopupOpen, selectedStatus, setSelectedStatus } = useBook();
 
     // 사용자 서재에 도서 추가
-    const { mutateAsync: addToLibrary, isPending } = useSecurePostMutation<{ success: boolean }, AddToLibraryInput>(
+    const { mutateAsync: addToLibrary, isPending } = useSecureMutation<{ success: boolean }, AddToLibraryInput>(
+        "POST",
         "/api/users/library"
     );
 

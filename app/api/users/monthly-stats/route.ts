@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { admin } from "@/lib/firebase/firebaseAdmin";
 import { verifySession } from "@/lib/auth/session";
 import { getDemoBooks } from "@/lib/demo/books";
+import { READING_STATUS } from "@/types/library";
 
 export const dynamic = "force-dynamic";
 
@@ -25,7 +26,7 @@ export async function GET(req: NextRequest) {
         });
         const counts = new Map<string, number>();
         for (const book of books) {
-            if (book.status !== "읽은 책" || typeof book.finishedAt !== "string") continue;
+            if (book.status !== READING_STATUS.finished || typeof book.finishedAt !== "string") continue;
             const date = new Date(book.finishedAt);
             if (Number.isNaN(date.getTime())) continue;
             const parts = formatter.formatToParts(date);

@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { admin } from "@/lib/firebase/firebaseAdmin";
 import { verifySession } from "@/lib/auth/session";
 import { getDemoBooks } from "@/lib/demo/books";
-import { CountByStatusType } from "@/types/library";
+import { READING_STATUS, CountByStatusType } from "@/types/library";
 
 export const dynamic = "force-dynamic";
 
@@ -16,9 +16,9 @@ export async function GET(req: NextRequest) {
         if (result.isDemo) {
             const books = getDemoBooks();
             return NextResponse.json({
-                finished: books.filter((book) => book.status === "읽은 책").length,
-                wish: books.filter((book) => book.status === "읽고 싶은 책").length,
-                reading: books.filter((book) => book.status === "읽는 중인 책").length,
+                finished: books.filter((book) => book.status === READING_STATUS.finished).length,
+                wish: books.filter((book) => book.status === READING_STATUS.wish).length,
+                reading: books.filter((book) => book.status === READING_STATUS.reading).length,
             }, { headers: { "Cache-Control": "no-store" } });
         }
         const { uid } = result;
@@ -36,9 +36,9 @@ export async function GET(req: NextRequest) {
 
         snapshot.forEach((doc) => {
             const status = doc.data().status;
-            if (status === "읽은 책") countByStatus.finished += 1;
-            else if (status === "읽고 싶은 책") countByStatus.wish += 1;
-            else if (status === "읽는 중인 책") countByStatus.reading += 1;
+            if (status === READING_STATUS.finished) countByStatus.finished += 1;
+            else if (status === READING_STATUS.wish) countByStatus.wish += 1;
+            else if (status === READING_STATUS.reading) countByStatus.reading += 1;
         });
 
         return NextResponse.json<CountByStatusType>(countByStatus, { headers: { "Cache-Control": "no-store" } });

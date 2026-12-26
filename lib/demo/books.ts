@@ -1,5 +1,5 @@
 import { bookshelfTestBooks } from "./bookshelfTestBooks";
-import { UsersBookInfo } from "@/types/library";
+import { READING_STATUS, UsersBookInfo } from "@/types/library";
 
 export function getDemoBooks(): UsersBookInfo[] {
     const today = new Date();
@@ -37,7 +37,7 @@ export function getDemoBooks(): UsersBookInfo[] {
                 quotes: [],
                 readPage: book.totalPages,
                 startedAt: startedAt.toISOString(),
-                status: "읽은 책",
+                status: READING_STATUS.finished,
                 title: book.title,
                 totalPages: book.totalPages,
                 size: book.size,
@@ -52,7 +52,7 @@ export function getDemoBooks(): UsersBookInfo[] {
             quotes: [],
             readPage: 120,
             startedAt: new Date(year, month, 1).toISOString(),
-            status: "읽는 중인 책",
+            status: READING_STATUS.reading,
             title: "가호",
             totalPages: 376,
             size: { width: 128, height: 188, thickness: 23.97 },
@@ -66,7 +66,7 @@ export function getDemoBooks(): UsersBookInfo[] {
             quotes: [],
             readPage: 0,
             startedAt: "",
-            status: "읽고 싶은 책",
+            status: READING_STATUS.wish,
             title: "서늘한 대화",
             totalPages: 432,
             size: { width: 140, height: 210, thickness: 19.95 },
@@ -81,7 +81,7 @@ export function getDemoBooks(): UsersBookInfo[] {
             quotes: [],
             readPage: 0,
             startedAt: "",
-            status: "읽고 싶은 책",
+            status: READING_STATUS.wish,
             title: book.title,
             totalPages: book.totalPages,
             size: book.size,

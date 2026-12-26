@@ -11,7 +11,7 @@ import { QUOTE_MAX_LENGTH, QuoteInput, QuoteBook } from "@/types/quote";
 // hooks & utils
 import { useToast } from "@/hooks/redux/useToast";
 import { usePublicGetQuery } from "@/hooks/queries/usePublicGetQuery";
-import { useSecurePostMutation } from "@/hooks/queries/useSecurePostMutation";
+import { useSecureMutation } from "@/hooks/queries/useSecureMutation";
 
 // components
 import PageTitle from "@/components/ui/pageTitle";
@@ -48,7 +48,7 @@ export default function CommunityQuotePostPage({ baseItemId }: { baseItemId?: st
         };
     }
 
-    const { mutate: postQuote, isPending } = useSecurePostMutation<{ success: boolean }, QuoteInput>("/api/users/quotes", {
+    const { mutate: postQuote, isPending } = useSecureMutation<{ success: boolean }, QuoteInput>("POST", "/api/users/quotes", {
         onSuccess: () => {
             setToast({ message: "글귀를 남겼습니다.", type: "success" });
             router.push(isPublic ? "/community" : "/user/quotes");

@@ -11,7 +11,7 @@ import { BookshelfData, BookshelfBook } from "@/types/bookshelf";
 
 // hooks & utils
 import { useSecureGetQuery } from "@/hooks/queries/useSecureGetQuery";
-import { useSecurePostMutation } from "@/hooks/queries/useSecurePostMutation";
+import { useSecureMutation } from "@/hooks/queries/useSecureMutation";
 import { useToast } from "@/hooks/redux/useToast";
 import { useUserData } from "@/hooks/redux/useUserData";
 import { DEMO_WRITE_MESSAGE } from "@/lib/demo/demoUser";
@@ -59,10 +59,10 @@ export default function BookshelfPage() {
         error: bookshelfError,
         refetch: refetchBookshelves,
     } = useSecureGetQuery<BookshelfData[]>("/api/users/bookshelves");
-    const { mutateAsync: saveBookshelves, isPending: isSaving } = useSecurePostMutation<
+    const { mutateAsync: saveBookshelves, isPending: isSaving } = useSecureMutation<
         { success: boolean },
         { bookshelves: BookshelfData[] }
-    >("/api/users/bookshelves");
+    >("POST", "/api/users/bookshelves");
 
     // 저장하지 않은 편집 내용 (편집 전에는 null)
     const [editedBookshelves, setEditedBookshelves] = useState<BookshelfData[] | null>(null);

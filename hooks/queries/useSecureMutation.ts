@@ -3,7 +3,9 @@ import { useUserData } from "../redux/useUserData";
 import { authFetch } from "@/lib/api/authFetch";
 import { HttpError } from "@/types/http";
 
-export function useSecurePostMutation<TData, TVariables>(
+// 로그인한 사용자의 데이터를 추가(POST), 수정(PATCH), 삭제(DELETE)하는 요청
+export function useSecureMutation<TData, TVariables>(
+    method: "POST" | "PATCH" | "DELETE",
     url: string,
     options?: UseMutationOptions<TData, HttpError, TVariables>
 ) {
@@ -13,7 +15,7 @@ export function useSecurePostMutation<TData, TVariables>(
         mutationFn: async (variables) => {
             try {
                 return await authFetch<TData>(url, {
-                    method: "POST",
+                    method,
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify(variables),
                 });

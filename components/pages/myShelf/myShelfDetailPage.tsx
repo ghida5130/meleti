@@ -10,7 +10,7 @@ import DivideLine from "@/components/ui/divideLine";
 import SectionTitle from "@/components/ui/sectionTitle";
 import QuoteCard from "@/components/quote/quoteCard";
 import prevPageIcon from "@/public/myShelf/backArrow.svg";
-import { UsersBookInfo } from "@/types/library";
+import { READING_STATUS, UsersBookInfo } from "@/types/library";
 
 export default function MyShelfDetailPage({ itemId }: { itemId: string }) {
     const { data: book, isLoading, error } = useSecureGetQuery<UsersBookInfo>(`/api/users/library/${itemId}`);
@@ -20,7 +20,7 @@ export default function MyShelfDetailPage({ itemId }: { itemId: string }) {
     if (isLoading) return <Loading />;
     if (error || !book) return <p className={styles.message}>{error?.message ?? "독서 기록을 찾을 수 없습니다."}</p>;
 
-    const readPage = book.status === "읽은 책" ? book.totalPages : book.readPage;
+    const readPage = book.status === READING_STATUS.finished ? book.totalPages : book.readPage;
     const progress = book.totalPages > 0 ? Math.min(100, Math.round(readPage / book.totalPages * 100)) : 0;
     const addedDate = book.addedAt?._seconds
         ? new Date(book.addedAt._seconds * 1000).toLocaleDateString("ko-KR")

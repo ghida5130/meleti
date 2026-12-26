@@ -8,7 +8,7 @@ import styles from "./profileEditPage.module.scss";
 // hooks & utils
 import { useUserData } from "@/hooks/redux/useUserData";
 import { useToast } from "@/hooks/redux/useToast";
-import { useSecurePostMutation } from "@/hooks/queries/useSecurePostMutation";
+import { useSecureMutation } from "@/hooks/queries/useSecureMutation";
 import { NICKNAME_MAX_LENGTH, NICKNAME_MIN_LENGTH } from "@/utils/user/nickname";
 
 // components
@@ -25,7 +25,8 @@ export default function ProfileEditPage() {
     const [editedNickname, setEditedNickname] = useState<string | null>(null);
     const nickname = editedNickname ?? currentNickname ?? "";
 
-    const { mutate: changeNickname, isPending } = useSecurePostMutation<{ nickname: string }, { nickname: string }>(
+    const { mutate: changeNickname, isPending } = useSecureMutation<{ nickname: string }, { nickname: string }>(
+        "POST",
         "/api/users/profile",
         {
             onSuccess: (data) => {
