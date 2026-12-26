@@ -4,6 +4,6 @@ export const metadata = {
     title: "Meleti - 로그인",
 };
 
-export default function Login() {
-    return <LoginPage />;
+export default function Login({ searchParams }: { searchParams: { error?: string } }) {
+    return <LoginPage isKakaoFailed={searchParams.error === "kakao"} />;
 }

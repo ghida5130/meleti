@@ -29,6 +29,17 @@
         cursor: not-allowed;
     }
 
+    // 카카오 로그인 버튼 디자인 가이드의 색
+    &[data-provider="kakao"] {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border: none;
+        background: #fee500;
+        color: rgb(0 0 0 / 85%);
+    }
+
     // 둘러보기는 로그인보다 덜 강조되는 글자 버튼으로 표시
     &[data-provider="demo"] {
         height: 40px;
