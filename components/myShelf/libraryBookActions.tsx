@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import styles from "./libraryBookActions.module.scss";
@@ -19,7 +18,7 @@ import { DEMO_WRITE_MESSAGE } from "@/lib/demo/demoUser";
 import ReadingRecordPopup from "@/components/book/popup/readingRecordPopup";
 import ConfirmPopup from "@/components/ui/confirmPopup";
 
-// 서재 상세의 도서 상세, 기록 수정, 삭제 버튼
+// 서재 상세의 기록 수정, 삭제 버튼
 export default function LibraryBookActions({ book }: { book: UsersBookInfo }) {
     const [openedPopup, setOpenedPopup] = useState<"edit" | "delete" | null>(null);
     const { uid, isDemo } = useUserData();
@@ -58,7 +57,6 @@ export default function LibraryBookActions({ book }: { book: UsersBookInfo }) {
     return (
         <>
             <div className={styles.buttons}>
-                <Link href={`/book/${book.id}`}>도서 상세</Link>
                 <button type="button" onClick={() => openPopup("edit")}>
                     기록 수정
                 </button>
