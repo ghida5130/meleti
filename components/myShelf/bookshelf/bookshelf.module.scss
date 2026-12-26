@@ -341,38 +341,22 @@
     background: rgba(0, 0, 0, 0.6);
 }
 
-// 몇 단에 꽂을지 고르는 팝업
-.popupArea {
-    position: fixed;
-    top: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    max-width: 480px;
-    height: 100vh;
-    background: rgba(0, 0, 0, 0.5);
-    z-index: 1000;
+// 몇 단에 꽂을지 고르는 창
+.pickerBookTitle {
+    margin-top: 6px;
+    font-size: 14px;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
-.popup {
-    width: 85%;
-    max-width: 360px;
-    padding: 24px;
-    background: white;
-    border-radius: 16px;
+.pickerGuide {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--color-text-sub);
     text-align: center;
-    h3 {
-        font-size: 18px;
-        font-weight: 700;
-    }
-    > p:first-of-type {
-        margin-top: 6px;
-        font-size: 14px;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-    }
+    word-break: keep-all;
 }
 
 .shelfButtons {
@@ -396,14 +380,4 @@
             font-weight: 500;
         }
     }
-}
-
-.cancelButton {
-    margin-top: 14px;
-    width: 100%;
-    padding: 10px 0;
-    font-weight: 600;
-    text-align: center;
-    background: var(--color-surface-muted);
-    border-radius: 10px;
 }

@@ -1,4 +1,5 @@
-import { BookshelfMaterial, BookshelfBook } from "@/types/bookshelf";
+import { BookshelfMaterial, BookshelfBook, BookshelfData } from "@/types/bookshelf";
+import { UsersBookInfo } from "@/types/library";
 import { CanvasTexture } from "three";
 import { ThreeEvent } from "@react-three/fiber";
 import { ReactNode } from "react";
@@ -42,3 +43,36 @@ export type Bookshelf3DViewerProps = {
     // 책이 차례로 책장에 꽂히는 움직임을 재생할지 여부 (false: 준비되는 대로 바로 표시)
     playInsert: boolean;
 };
+
+export interface BookshelfEditorProps {
+    libraryBooks: UsersBookInfo[];
+    savedBookshelves: BookshelfData[];
+}
+
+export interface BookshelfBookPopupProps {
+    book: UsersBookInfo;
+    onClose: () => void;
+}
+
+export interface BookshelfOrderListProps {
+    shelves: BookshelfData["shelves"];
+    libraryBooks: UsersBookInfo[];
+    // 한 단에 꽂힌 책의 두께 합 (단위: mm)
+    getShelfThickness: (books: string[]) => number;
+    onMoveBook: (shelfIndex: number, bookIndex: number, targetIndex: number) => void;
+    onRemoveBook: (shelfIndex: number, itemId: string) => void;
+}
+
+export interface UnplacedBooksProps {
+    books: UsersBookInfo[];
+    bookshelfIndex: number;
+    // 크기를 알아서 꽂을 수 있는 책인지 확인
+    isPlaceable: (itemId: string) => boolean;
+    onSelect: (book: UsersBookInfo) => void;
+}
+
+export interface ShelfPickerProps {
+    shelves: BookshelfData["shelves"];
+    canAdd: (books: string[]) => boolean;
+    onSelect: (shelfIndex: number) => void;
+}
