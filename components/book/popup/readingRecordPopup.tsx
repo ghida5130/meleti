@@ -13,6 +13,9 @@ import { ko } from "date-fns/locale";
 import { READING_STATUS, ReadingStatus } from "@/types/library";
 import { DateFieldProps, ReadingRecordPopupProps } from "@/types/props/book";
 
+// components
+import Popup from "@/components/ui/popup";
+
 const toDate = (value: string | null | undefined) => (value ? new Date(value) : null);
 // 시각이 달라 같은 날의 앞뒤가 바뀌지 않도록 그날의 0시로 저장
 const toDayString = (date: Date | null) => (date ? startOfDay(date).toISOString() : null);
@@ -79,10 +82,8 @@ export default function ReadingRecordPopup({
     };
 
     return (
-        <div className={styles.popupArea}>
-            <form className={styles.popup} role="dialog" aria-label={heading} onSubmit={handleSubmit}>
-                <button type="button" className={styles.closeButton} aria-label="닫기" onClick={onClose} />
-                <h3>{heading}</h3>
+        <Popup label={heading} onClose={onClose}>
+            <form onSubmit={handleSubmit}>
                 <p className={styles.bookTitle}>{bookTitle}</p>
                 <div className={styles.statusButtons} role="group" aria-label="독서 상태">
                     {Object.values(READING_STATUS).map((value) => (
@@ -122,6 +123,6 @@ export default function ReadingRecordPopup({
                     {isPending ? "저장 중..." : submitLabel}
                 </button>
             </form>
-        </div>
+        </Popup>
     );
 }
