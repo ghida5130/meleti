@@ -36,3 +36,17 @@ export function estimateThickness(height: number | null, spineRatio: number | nu
     if (height === null || !spineRatio) return null;
     return height * spineRatio;
 }
+
+// 한 쪽의 두께 (단위: mm) - 책등 이미지로 두께를 잰 71권의 중앙값
+// - 종이와 표지가 책마다 달라 실제와 몇 mm 차이 날 수 있음
+const THICKNESS_PER_PAGE = 0.053;
+
+/**
+ * 책등 이미지가 없는 책의 두께를 쪽수로 추정하여 반환
+ *
+ * @param pages 전체 쪽수
+ * @returns 추정 두께 (단위: mm), 쪽수를 모르면 null
+ */
+export function estimateThicknessByPages(pages: number | null): number | null {
+    return pages ? pages * THICKNESS_PER_PAGE : null;
+}

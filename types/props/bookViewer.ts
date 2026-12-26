@@ -7,8 +7,10 @@ export type CompareBook3DViewerProps = {
 };
 
 export type CompareShelfBookProps = {
+    title: string;
     cover: string;
-    sideCover: string;
+    // 책등 이미지가 없으면 null (제목을 적은 단색 책등으로 표시)
+    sideCover: string | null;
     backCover: string;
     width: number;
     height: number;
@@ -29,8 +31,10 @@ export type RotatingBookPropsType = {
 };
 
 export type BookMeshProps = {
+    title: string;
     cover: string;
-    sideCover: string;
+    // 책등 이미지가 없으면 null (제목을 적은 단색 책등으로 표시)
+    sideCover: string | null;
     backCover: string;
     width: number;
     height: number;

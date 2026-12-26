@@ -2,13 +2,15 @@ import { admin } from "@/lib/firebase/firebaseAdmin";
 import { BookshelfData } from "@/types/bookshelf";
 import { ReadingRecord, UsersBookInfo } from "@/types/library";
 import { Yes24ItemLookupType } from "@/types/yes24";
-import { estimateThickness } from "@/utils/book/spineThickness";
+import { estimateThickness, estimateThicknessByPages } from "@/utils/book/spineThickness";
 
 // Firestore users/{uid}/library 컬렉션 - 문서 ID가 YES24 상품번호(itemId)
 const libraryRef = (uid: string) => admin.firestore().collection("users").doc(uid).collection("library");
 
-function toLibraryBook(doc: FirebaseFirestore.DocumentSnapshot): UsersBookInfo {
+export function toLibraryBook(doc: FirebaseFirestore.DocumentSnapshot): UsersBookInfo {
     const data = doc.data() ?? {};
+    const size = data.size ?? { width: null, height: null, thickness: null };
+    const totalPages = data.totalPages ?? 0;
     return {
         id: doc.id,
         isbn13: data.isbn13 ?? null,
@@ -20,8 +22,9 @@ function toLibraryBook(doc: FirebaseFirestore.DocumentSnapshot): UsersBookInfo {
         startedAt: data.startedAt ?? null,
         status: data.status ?? "",
         title: data.title ?? "",
-        totalPages: data.totalPages ?? 0,
-        size: data.size ?? { width: null, height: null, thickness: null },
+        totalPages,
+        size: { ...size, thickness: size.thickness ?? estimateThicknessByPages(totalPages) },
+        isThicknessEstimated: size.thickness === null && totalPages > 0,
     };
 }
 

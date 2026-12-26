@@ -295,6 +295,7 @@ const Bookshelf = ({
                             onClick={(event) => selectOnClick(event, book.itemId)}
                         >
                             <BookMesh
+                                title={book.title}
                                 cover={book.cover}
                                 sideCover={book.sideCover}
                                 backCover={book.backCover}

@@ -33,7 +33,18 @@ const WALL_GAP = 0.15;
 
 // 선반 위에 놓인 책 (배치가 바뀌면 목표 위치와 각도로 부드럽게 이동)
 // - 책등이 정면(+x)을 향하도록 세워서 배치
-const ShelfBook = ({ cover, sideCover, backCover, width, height, depth, x, placement, children }: CompareShelfBookProps) => {
+const ShelfBook = ({
+    title,
+    cover,
+    sideCover,
+    backCover,
+    width,
+    height,
+    depth,
+    x,
+    placement,
+    children,
+}: CompareShelfBookProps) => {
     const positionRef = useRef<Group>(null);
     const layRef = useRef<Group>(null);
     const { invalidate } = useThree();
@@ -71,6 +82,7 @@ const ShelfBook = ({ cover, sideCover, backCover, width, height, depth, x, place
         <group ref={positionRef} position={[x, initialPlacement.y, initialPlacement.z]}>
             <group ref={layRef} rotation={[initialPlacement.layAngle, 0, 0]}>
                 <BookMesh
+                    title={title}
                     cover={cover}
                     sideCover={sideCover}
                     backCover={backCover}
@@ -90,7 +102,9 @@ const SizeLabel = ({ book, x, z }: { book: CompareBook; x: number; z: number }) 
     <Html center position={[x, -1.35, z]} zIndexRange={[1, 0]} className={styles.sizeLabel}>
         <p>세로 {book.height}mm</p>
         <p>가로 {book.width}mm</p>
-        <p>두께 약 {Math.round(book.thickness)}mm</p>
+        <p>
+            두께 약 {Math.round(book.thickness)}mm{book.sideCover === null && " (추정)"}
+        </p>
     </Html>
 );
 
@@ -207,6 +221,7 @@ const CompareScene = ({ book1, book2, arrangement }: CompareBook3DViewerProps & 
     return (
         <group scale={scale} position={[0, -scale * (maxHeight / 2 - 0.3), 0]}>
             <ShelfBook
+                title={book1.title}
                 cover={book1.cover}
                 sideCover={book1.sideCover}
                 backCover={book1.backCover}
@@ -219,6 +234,7 @@ const CompareScene = ({ book1, book2, arrangement }: CompareBook3DViewerProps & 
                 {showHeightDiff && h1 < h2 && heightDiffGuide}
             </ShelfBook>
             <ShelfBook
+                title={book2.title}
                 cover={book2.cover}
                 sideCover={book2.sideCover}
                 backCover={book2.backCover}

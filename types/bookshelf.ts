@@ -8,8 +8,10 @@ export interface BookshelfData {
 // 책장에 꽂을 도서 (크기 단위: mm)
 export type BookshelfBook = {
     itemId: string;
+    title: string;
     cover: string;
-    sideCover: string;
+    // 책등 이미지가 없으면 null
+    sideCover: string | null;
     backCover: string;
     width: number;
     height: number;

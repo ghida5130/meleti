@@ -1,4 +1,5 @@
 import { admin } from "@/lib/firebase/firebaseAdmin";
+import { toLibraryBook } from "@/lib/library/library";
 import { BookshelfData } from "@/types/bookshelf";
 import { BOOKSHELF_COUNT, MAX_SHELF_INNER_WIDTH } from "@/utils/book/bookshelfLimits";
 
@@ -28,8 +29,8 @@ export async function saveBookshelves(uid: string, bookshelves: BookshelfData[])
         const library = await transaction.get(userRef(uid).collection("library"));
         const thicknessById = new Map<string, number>();
         library.docs.forEach((doc) => {
-            const size = doc.data().size;
-            if (size && size.width && size.height && size.thickness) thicknessById.set(doc.id, size.thickness);
+            const { width, height, thickness } = toLibraryBook(doc).size;
+            if (width && height && thickness) thicknessById.set(doc.id, thickness);
         });
 
         for (const { books } of bookshelves.flatMap((bookshelf) => bookshelf.shelves)) {

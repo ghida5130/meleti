@@ -11,8 +11,9 @@ export function toBookshelfBook(book: UsersBookInfo): BookshelfBook | null {
 
     return {
         itemId: book.id,
+        title: book.title,
         cover: book.cover,
-        sideCover: getSpineImageUrl(book.id),
+        sideCover: book.isThicknessEstimated ? null : getSpineImageUrl(book.id),
         backCover: `https://image.yes24.com/goods/${book.id}/BACK/L`,
         width,
         height,
@@ -20,7 +21,8 @@ export function toBookshelfBook(book: UsersBookInfo): BookshelfBook | null {
     };
 }
 
-// 두께를 화면에 표시할 값으로 변환 (소수점까지 저장된 값이므로 1mm 단위로 반올림, 알 수 없으면 "-")
-export function formatThickness(thickness: number | null): string {
-    return thickness === null ? "-" : String(Math.round(thickness));
+// 두께를 화면에 표시할 문구로 변환 (소수점까지 계산한 값이므로 1mm 단위로 반올림)
+export function formatThickness({ size, isThicknessEstimated }: UsersBookInfo): string {
+    if (size.thickness === null) return "두께 -";
+    return `두께 약 ${Math.round(size.thickness)}mm${isThicknessEstimated ? " (추정)" : ""}`;
 }

@@ -30,6 +30,8 @@ export interface UsersBookInfo {
         height: number | null;
         thickness: number | null;
     };
+    // 책등 이미지가 없어 두께를 쪽수로 추정했는지 여부 (저장하지 않고 조회할 때 계산)
+    isThicknessEstimated: boolean;
 }
 
 export type CountByStatusType = {

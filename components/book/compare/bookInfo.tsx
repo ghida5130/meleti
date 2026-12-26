@@ -82,7 +82,8 @@ export default function BookInfo({ book1, book2, thickness1, thickness2 }: BookI
                 </tbody>
             </table>
             <p className={styles.note}>
-                더 큰 값은 색으로 표시하고 차이를 함께 적었습니다. 두께는 책등 이미지 비율로 추정한 값입니다.
+                더 큰 값은 색으로 표시하고 차이를 함께 적었습니다. 두께는 책등 이미지 비율로 추정한 값이며,
+                책등 이미지가 없는 책은 쪽수로 추정했습니다.
             </p>
             <Link href={`/book/compare/select?base=${book1.itemId}`} className={styles.otherBookButton}>
                 다른 책과 비교하기

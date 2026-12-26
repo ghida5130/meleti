@@ -11,8 +11,10 @@ export type SpineRatio = number | null | undefined;
 
 // 비교할 도서 (크기 단위: mm)
 export type CompareBook = {
+    title: string;
     cover: string;
-    sideCover: string;
+    // 책등 이미지가 없으면 null (두께는 쪽수로 추정한 값)
+    sideCover: string | null;
     backCover: string;
     width: number;
     height: number;

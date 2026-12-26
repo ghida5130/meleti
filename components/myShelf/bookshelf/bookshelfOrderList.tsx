@@ -81,8 +81,7 @@ export default function BookshelfOrderList({
                                     <div className={styles.selectedText}>
                                         <p>{book.title}</p>
                                         <p>
-                                            세로 {book.size.height}mm · 두께 약{" "}
-                                            {formatThickness(book.size.thickness)}mm
+                                            세로 {book.size.height}mm · {formatThickness(book)}
                                         </p>
                                     </div>
                                     <button

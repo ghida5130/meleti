@@ -7,7 +7,7 @@ import { SpineRatio } from "@/types/bookViewer";
 import { BookCompareProps } from "@/types/props/book";
 
 // hooks & utils
-import { estimateThickness, loadSpineRatio } from "@/utils/book/spineThickness";
+import { estimateThickness, estimateThicknessByPages, loadSpineRatio } from "@/utils/book/spineThickness";
 import { toXLImageUrl } from "@/utils/book/toXLImageUrl";
 
 // components
@@ -38,8 +38,9 @@ export default function BookCompare({ book1, book2 }: BookCompareProps) {
     const spineRatio1 = useSpineRatio(toXLImageUrl(book1.sideCover));
     const spineRatio2 = useSpineRatio(toXLImageUrl(book2.sideCover));
 
-    const thickness1 = estimateThickness(book1.size.height, spineRatio1);
-    const thickness2 = estimateThickness(book2.size.height, spineRatio2);
+    // 책등 이미지가 없는 책은 쪽수로 추정
+    const thickness1 = estimateThickness(book1.size.height, spineRatio1) ?? estimateThicknessByPages(book1.pages);
+    const thickness2 = estimateThickness(book2.size.height, spineRatio2) ?? estimateThicknessByPages(book2.pages);
 
     const renderViewer = () => {
         if (spineRatio1 === undefined || spineRatio2 === undefined) {
@@ -64,16 +65,18 @@ export default function BookCompare({ book1, book2 }: BookCompareProps) {
         return (
             <CompareBook3DViewer
                 book1={{
+                    title: book1.title,
                     cover: toXLImageUrl(book1.cover),
-                    sideCover: toXLImageUrl(book1.sideCover),
+                    sideCover: spineRatio1 === null ? null : toXLImageUrl(book1.sideCover),
                     backCover: toXLImageUrl(book1.backCover),
                     width: width1,
                     height: height1,
                     thickness: thickness1,
                 }}
                 book2={{
+                    title: book2.title,
                     cover: toXLImageUrl(book2.cover),
-                    sideCover: toXLImageUrl(book2.sideCover),
+                    sideCover: spineRatio2 === null ? null : toXLImageUrl(book2.sideCover),
                     backCover: toXLImageUrl(book2.backCover),
                     width: width2,
                     height: height2,

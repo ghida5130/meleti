@@ -4,6 +4,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Group, Mesh, Texture, TextureLoader } from "three";
 import { createBookGeometry } from "./bookGeometry";
+import { createPlainSpineTexture } from "./plainSpineTexture";
 
 // public
 import bookPageTextureImage from "@/public/bookImage/bookPageTexture.webp";
@@ -131,6 +132,7 @@ function useFaceTexture(url: string | null, fallback: string): Texture | null {
 // 표지, 책등, 뒷면 이미지를 입힌 책 (Canvas 안에서 사용)
 // - 회전하지 않은 상태에서 표지가 +x, 책등이 +z 방향을 향함
 export default function BookMesh({
+    title,
     cover,
     sideCover,
     backCover,
@@ -149,7 +151,22 @@ export default function BookMesh({
 
     const coverTexture = useFaceTexture(coverUrl, backEmptyImage.src);
     const backCoverTexture = useFaceTexture(backCoverUrl, backEmptyImage.src);
-    const sideTexture = useFaceTexture(sideCover, sideEmptyImage.src);
+    const sideImageTexture = useFaceTexture(sideCover, sideEmptyImage.src);
+
+    // 책등 이미지가 없는 책은 제목을 적은 단색 책등 사용
+    const plainSpineTexture = useMemo(() => {
+        if (sideCover !== null) return null;
+
+        const texture = createPlainSpineTexture(title, depth / height);
+        texture.anisotropy = TEXTURE_ANISOTROPY;
+        return texture;
+    }, [sideCover, title, depth, height]);
+
+    useEffect(() => {
+        return () => plainSpineTexture?.dispose();
+    }, [plainSpineTexture]);
+
+    const sideTexture = plainSpineTexture ?? sideImageTexture;
     const [shared, setShared] = useState<{ paper: Texture; emptyCover: Texture } | null>(null);
     // 이미지를 입힌 책을 표시하기 시작했는지, 책장에 꽂히는 움직임이 끝났는지 여부
     const [isRevealed, setIsRevealed] = useState(false);

@@ -41,6 +41,7 @@ export function getDemoBooks(): UsersBookInfo[] {
                 title: book.title,
                 totalPages: book.totalPages,
                 size: book.size,
+                isThicknessEstimated: false,
             };
         }),
         {
@@ -56,6 +57,7 @@ export function getDemoBooks(): UsersBookInfo[] {
             title: "가호",
             totalPages: 376,
             size: { width: 128, height: 188, thickness: 23.97 },
+            isThicknessEstimated: false,
         },
         {
             id: "197648352",
@@ -70,6 +72,7 @@ export function getDemoBooks(): UsersBookInfo[] {
             title: "서늘한 대화",
             totalPages: 432,
             size: { width: 140, height: 210, thickness: 19.95 },
+            isThicknessEstimated: false,
         },
         // 책장 성능 확인용 도서
         ...bookshelfTestBooks.map((book) => ({
@@ -85,6 +88,7 @@ export function getDemoBooks(): UsersBookInfo[] {
             title: book.title,
             totalPages: book.totalPages,
             size: book.size,
+            isThicknessEstimated: false,
         })),
     ];
 }

@@ -20,8 +20,7 @@ export default function BookshelfBookPopup({ book, onClose }: BookshelfBookPopup
             <div className={styles.bookPopupText}>
                 <p>{book.title}</p>
                 <p>
-                    가로 {book.size.width} × 세로 {book.size.height} × 두께 약{" "}
-                    {formatThickness(book.size.thickness)}mm
+                    {book.size.width} × {book.size.height}mm · {formatThickness(book)}
                 </p>
                 <p>
                     {book.totalPages}쪽 · {book.status}
