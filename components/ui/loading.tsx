@@ -1,5 +1,5 @@
 // components
-import LoadingImage from "@/components/ui/loadingImage";
+import LoadingImage from "./loadingImage";
 
 export default function Loading() {
     return (

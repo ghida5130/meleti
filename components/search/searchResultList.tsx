@@ -18,7 +18,7 @@ import { useUserData } from "@/hooks/redux/useUserData";
 import { DEMO_WRITE_MESSAGE } from "@/lib/demo/demoUser";
 
 // components
-import Loading from "@/app/loading";
+import Loading from "@/components/ui/loading";
 import AddToLibraryPopup from "@/components/book/popup/addToLibraryPopup";
 
 // 검색할 때마다 서재를 다시 조회하지 않도록 보관하는 시간 (책을 추가하면 바로 새로 조회)
@@ -104,13 +104,11 @@ export default function SearchResultList({ query, categoryId }: SearchResultList
                 </button>
             )}
             {bookToAdd && (
-                <div className={styles.popupWrap}>
-                    <AddToLibraryPopup
-                        itemId={String(bookToAdd.itemId)}
-                        bookTitle={bookToAdd.title}
-                        onClose={() => setBookToAdd(null)}
-                    />
-                </div>
+                <AddToLibraryPopup
+                    itemId={String(bookToAdd.itemId)}
+                    bookTitle={bookToAdd.title}
+                    onClose={() => setBookToAdd(null)}
+                />
             )}
         </>
     );

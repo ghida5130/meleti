@@ -4,7 +4,7 @@ import Link from "next/link";
 import styles from "./userQuotesPage.module.scss";
 import { Quote } from "@/types/quote";
 import { useSecureGetQuery } from "@/hooks/queries/useSecureGetQuery";
-import Loading from "@/app/loading";
+import Loading from "@/components/ui/loading";
 import PageTitle from "@/components/ui/pageTitle";
 import QuoteCard from "@/components/quote/quoteCard";
 

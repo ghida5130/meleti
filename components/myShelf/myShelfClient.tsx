@@ -15,7 +15,7 @@ import { useUserData } from "@/hooks/redux/useUserData";
 import { useSecureGetQuery } from "@/hooks/queries/useSecureGetQuery";
 
 // components
-import Loading from "@/app/loading";
+import Loading from "@/components/ui/loading";
 import BookCard from "./bookCard";
 import { RecordBoxProps } from "@/types/props/myShelf";
 import { READING_STATUS, UsersBookInfo } from "@/types/library";

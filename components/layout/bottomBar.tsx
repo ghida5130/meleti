@@ -15,7 +15,7 @@ import myPageImage from "@/public/bottomBar/myPage.svg";
 
 // components
 import Toast from "../ui/toast";
-import Loading from "@/app/loading";
+import Loading from "@/components/ui/loading";
 import BottomBarGlass from "./bottomBarGlass";
 import BottomBarLens from "./bottomBarLens";
 

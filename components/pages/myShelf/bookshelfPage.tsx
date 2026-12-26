@@ -19,7 +19,7 @@ import { MAX_BOOKS_PER_SHELF, MAX_SHELF_COUNT, MAX_SHELF_INNER_WIDTH } from "@/u
 import { getSpineImageUrl } from "@/utils/book/spineThickness";
 
 // components
-import Loading from "@/app/loading";
+import Loading from "@/components/ui/loading";
 import Bookshelf3DViewer from "@/components/book/viewer/bookshelf3DViewer";
 
 // 서재 도서를 3D 책장에 꽂을 도서 정보로 변환

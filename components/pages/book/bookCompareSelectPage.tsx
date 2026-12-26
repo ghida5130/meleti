@@ -14,7 +14,7 @@ import { usePublicGetQuery } from "@/hooks/queries/usePublicGetQuery";
 import { useBookSearch } from "@/hooks/queries/useBookSearch";
 
 // components
-import Loading from "@/app/loading";
+import Loading from "@/components/ui/loading";
 import PageTitle from "@/components/ui/pageTitle";
 
 // public

@@ -4,7 +4,7 @@ import Image from "next/image";
 import styles from "./quoteBookPicker.module.scss";
 import { Yes24SearchResultType } from "@/types/yes24";
 import { useBookSearch } from "@/hooks/queries/useBookSearch";
-import Loading from "@/app/loading";
+import Loading from "@/components/ui/loading";
 import searchBtn from "@/public/ui/searchBtn.svg";
 
 // 글귀를 남길 책을 검색해서 고르는 영역
