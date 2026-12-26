@@ -1,6 +1,17 @@
 import { bookshelfTestBooks } from "./bookshelfTestBooks";
 import { READING_STATUS, UsersBookInfo } from "@/types/library";
 
+// 지난 연도의 독서 통계를 볼 수 있도록 다 읽은 책으로 표시할 도서 (키: 도서 ID)
+const PAST_READING_DATES: Record<string, { startedAt: string; finishedAt: string }> = {
+    "372300": { startedAt: "2024-03-02", finishedAt: "2024-03-20" },
+    "108887930": { startedAt: "2024-03-21", finishedAt: "2024-03-28" },
+    "119423730": { startedAt: "2024-09-05", finishedAt: "2024-09-14" },
+    "91283610": { startedAt: "2025-01-04", finishedAt: "2025-01-11" },
+    "108672470": { startedAt: "2025-05-01", finishedAt: "2025-05-12" },
+    "118285980": { startedAt: "2025-05-13", finishedAt: "2025-05-25" },
+    "7526701": { startedAt: "2025-11-08", finishedAt: "2025-11-19" },
+};
+
 export function getDemoBooks(): UsersBookInfo[] {
     const today = new Date();
     const year = today.getFullYear();
@@ -75,20 +86,27 @@ export function getDemoBooks(): UsersBookInfo[] {
             isThicknessEstimated: false,
         },
         // 책장 성능 확인용 도서
-        ...bookshelfTestBooks.map((book) => ({
-            id: book.id,
-            isbn13: book.isbn13,
-            addedAt: { _seconds: addedAt, _nanoseconds: 0 },
-            cover: getCover(book.id),
-            finishedAt: "",
-            quotes: [],
-            readPage: 0,
-            startedAt: "",
-            status: READING_STATUS.wish,
-            title: book.title,
-            totalPages: book.totalPages,
-            size: book.size,
-            isThicknessEstimated: false,
-        })),
+        ...bookshelfTestBooks.map((book) => {
+            const pastReading = PAST_READING_DATES[book.id];
+
+            return {
+                id: book.id,
+                isbn13: book.isbn13,
+                addedAt: {
+                    _seconds: pastReading ? Math.floor(new Date(pastReading.startedAt).getTime() / 1000) : addedAt,
+                    _nanoseconds: 0,
+                },
+                cover: getCover(book.id),
+                finishedAt: pastReading ? pastReading.finishedAt : "",
+                quotes: [],
+                readPage: pastReading ? book.totalPages : 0,
+                startedAt: pastReading ? pastReading.startedAt : "",
+                status: pastReading ? READING_STATUS.finished : READING_STATUS.wish,
+                title: book.title,
+                totalPages: book.totalPages,
+                size: book.size,
+                isThicknessEstimated: false,
+            };
+        }),
     ];
 }
