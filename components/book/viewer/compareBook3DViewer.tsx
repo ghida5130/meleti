@@ -11,8 +11,9 @@ import { calculateCompareBookSize } from "@/utils/book/calculateCompareBookSize"
 
 // components
 import BookMesh, { disposeBookTextures } from "./bookMesh";
+import CreditCardMesh, { CREDIT_CARD_SIZE } from "./creditCardMesh";
 import { Arrangement, CompareBook, BookPlacement } from "@/types/bookViewer";
-import { CompareShelfBookProps, CompareBook3DViewerProps } from "@/types/props/bookViewer";
+import { CompareSceneProps, CompareBook3DViewerProps, ShelfItemProps } from "@/types/props/bookViewer";
 
 // 책 배치 방식 (띄우기: 살짝 떨어뜨려 세움, 붙이기: 딱 붙여 세움, 눕히기: 눕혀서 쌓음)
 const arrangements: Arrangement[] = [
@@ -31,20 +32,13 @@ const SHELF_THICKNESS = 0.16;
 // 벽과 책 사이 간격
 const WALL_GAP = 0.15;
 
-// 선반 위에 놓인 책 (배치가 바뀌면 목표 위치와 각도로 부드럽게 이동)
-// - 책등이 정면(+x)을 향하도록 세워서 배치
-const ShelfBook = ({
-    title,
-    cover,
-    sideCover,
-    backCover,
-    width,
-    height,
-    depth,
-    x,
-    placement,
-    children,
-}: CompareShelfBookProps) => {
+// 책 옆에 세운 신용카드와 책 사이 간격, 책등 앞선에서 안쪽으로 들인 거리
+const CARD_GAP = 0.5;
+const CARD_INSET = 0.3;
+
+// 선반 위에 놓인 책이나 신용카드 (배치가 바뀌면 목표 위치와 각도로 부드럽게 이동)
+// - children은 눕힌 각도에 따라 함께 눕고, guide는 눕지 않음
+const ShelfItem = ({ x, placement, guide, children }: ShelfItemProps) => {
     const positionRef = useRef<Group>(null);
     const layRef = useRef<Group>(null);
     const { invalidate } = useThree();
@@ -81,18 +75,9 @@ const ShelfBook = ({
     return (
         <group ref={positionRef} position={[x, initialPlacement.y, initialPlacement.z]}>
             <group ref={layRef} rotation={[initialPlacement.layAngle, 0, 0]}>
-                <BookMesh
-                    title={title}
-                    cover={cover}
-                    sideCover={sideCover}
-                    backCover={backCover}
-                    width={width}
-                    height={height}
-                    depth={depth}
-                    rotation={[0, Math.PI / 2, 0]}
-                />
+                {children}
             </group>
-            {children}
+            {guide}
         </group>
     );
 };
@@ -155,7 +140,7 @@ const WallShelf = ({ depth }: { depth: number }) => {
 };
 
 // 벽 선반 위에 두 책을 배치한 장면
-const CompareScene = ({ book1, book2, arrangement }: CompareBook3DViewerProps & { arrangement: Arrangement }) => {
+const CompareScene = ({ book1, book2, arrangement, isCardVisible }: CompareSceneProps) => {
     const viewport = useThree((state) => state.viewport);
 
     // 두 책의 사이즈를 비교하여 화면에 표시하기 적절한 사이즈로 조정
@@ -190,6 +175,17 @@ const CompareScene = ({ book1, book2, arrangement }: CompareBook3DViewerProps & 
         placement2 = { y: h2 / 2, z: -totalWidth / 2 + d2 / 2, layAngle: 0 };
     }
 
+    // 신용카드는 두 책의 왼쪽에 세우고, 책을 눕히면 쌓은 책 위에 세움 (책과 같은 배율 적용)
+    const cardScale = h1 / book1.height;
+    const cardHeight = CREDIT_CARD_SIZE.long * cardScale;
+    const cardPlacement: BookPlacement = isStacked
+        ? { y: d1 + d2 + cardHeight / 2, z: 0, layAngle: 0 }
+        : {
+              y: cardHeight / 2,
+              z: placement1.z + d1 / 2 + CARD_GAP + (CREDIT_CARD_SIZE.short * cardScale) / 2,
+              layAngle: 0,
+          };
+
     // 선반과 위아래 여백(버튼, 라벨)이 화면에 들어오도록 크기 조정
     const scale = Math.min(viewport.width / (SHELF_WIDTH + 1), viewport.height / (maxHeight + 4));
 
@@ -220,32 +216,46 @@ const CompareScene = ({ book1, book2, arrangement }: CompareBook3DViewerProps & 
 
     return (
         <group scale={scale} position={[0, -scale * (maxHeight / 2 - 0.3), 0]}>
-            <ShelfBook
-                title={book1.title}
-                cover={book1.cover}
-                sideCover={book1.sideCover}
-                backCover={book1.backCover}
-                width={w1}
-                height={h1}
-                depth={d1}
+            <ShelfItem
                 x={wallX + WALL_GAP + w1 / 2}
                 placement={placement1}
+                guide={showHeightDiff && h1 < h2 && heightDiffGuide}
             >
-                {showHeightDiff && h1 < h2 && heightDiffGuide}
-            </ShelfBook>
-            <ShelfBook
-                title={book2.title}
-                cover={book2.cover}
-                sideCover={book2.sideCover}
-                backCover={book2.backCover}
-                width={w2}
-                height={h2}
-                depth={d2}
+                {/* 책등이 정면(+x)을 향하도록 회전 */}
+                <BookMesh
+                    title={book1.title}
+                    cover={book1.cover}
+                    sideCover={book1.sideCover}
+                    backCover={book1.backCover}
+                    width={w1}
+                    height={h1}
+                    depth={d1}
+                    rotation={[0, Math.PI / 2, 0]}
+                />
+            </ShelfItem>
+            <ShelfItem
                 x={wallX + WALL_GAP + w2 / 2}
                 placement={placement2}
+                guide={showHeightDiff && h2 < h1 && heightDiffGuide}
             >
-                {showHeightDiff && h2 < h1 && heightDiffGuide}
-            </ShelfBook>
+                {/* 책등이 정면(+x)을 향하도록 회전 */}
+                <BookMesh
+                    title={book2.title}
+                    cover={book2.cover}
+                    sideCover={book2.sideCover}
+                    backCover={book2.backCover}
+                    width={w2}
+                    height={h2}
+                    depth={d2}
+                    rotation={[0, Math.PI / 2, 0]}
+                />
+            </ShelfItem>
+
+            {isCardVisible && (
+                <ShelfItem x={wallX + WALL_GAP + Math.min(w1, w2) - CARD_INSET} placement={cardPlacement}>
+                    <CreditCardMesh scale={cardScale} />
+                </ShelfItem>
+            )}
 
             {/* 높은 책의 윗선 */}
             {showHeightDiff && (
@@ -275,6 +285,7 @@ export default function CompareBook3DViewer({ book1, book2 }: CompareBook3DViewe
     useEffect(() => disposeBookTextures, []);
 
     const [arrangement, setArrangement] = useState(arrangements[0]);
+    const [isCardVisible, setIsCardVisible] = useState(false);
 
     return (
         <div className={styles.wrap}>
@@ -289,7 +300,12 @@ export default function CompareBook3DViewer({ book1, book2 }: CompareBook3DViewe
                     shadow-mapSize-height={256}
                     shadow-radius={50}
                 />
-                <CompareScene book1={book1} book2={book2} arrangement={arrangement} />
+                <CompareScene
+                    book1={book1}
+                    book2={book2}
+                    arrangement={arrangement}
+                    isCardVisible={isCardVisible}
+                />
                 {/* 터치(드래그)로 회전, 벽 뒤로 넘어가지 않도록 각도 제한 */}
                 <OrbitControls
                     enablePan={false}
@@ -300,18 +316,28 @@ export default function CompareBook3DViewer({ book1, book2 }: CompareBook3DViewe
                     maxAzimuthAngle={Math.PI / 2 + 1.25}
                 />
             </Canvas>
-            <div className={styles.viewTabs} role="group" aria-label="책 배치 방식">
-                {arrangements.map((item) => (
-                    <button
-                        key={item.type}
-                        type="button"
-                        aria-pressed={item.type === arrangement.type}
-                        className={`${styles.viewTab} ${item.type === arrangement.type ? styles.viewTabActive : ""}`}
-                        onClick={() => setArrangement(item)}
-                    >
-                        {item.label}
-                    </button>
-                ))}
+            <div className={styles.compareControls}>
+                <div className={styles.viewTabs} role="group" aria-label="책 배치 방식">
+                    {arrangements.map((item) => (
+                        <button
+                            key={item.type}
+                            type="button"
+                            aria-pressed={item.type === arrangement.type}
+                            className={`${styles.viewTab} ${item.type === arrangement.type ? styles.viewTabActive : ""}`}
+                            onClick={() => setArrangement(item)}
+                        >
+                            {item.label}
+                        </button>
+                    ))}
+                </div>
+                <button
+                    type="button"
+                    aria-pressed={isCardVisible}
+                    className={`${styles.cardToggle} ${isCardVisible ? styles.viewTabActive : ""}`}
+                    onClick={() => setIsCardVisible(!isCardVisible)}
+                >
+                    신용카드
+                </button>
             </div>
         </div>
     );

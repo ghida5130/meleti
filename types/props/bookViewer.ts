@@ -1,4 +1,4 @@
-import { CompareBook, BookPlacement } from "@/types/bookViewer";
+import { Arrangement, CompareBook, BookPlacement } from "@/types/bookViewer";
 import { ReactNode } from "react";
 
 export type CompareBook3DViewerProps = {
@@ -6,18 +6,16 @@ export type CompareBook3DViewerProps = {
     book2: CompareBook;
 };
 
-export type CompareShelfBookProps = {
-    title: string;
-    cover: string;
-    // 책등 이미지가 없으면 null (제목을 적은 단색 책등으로 표시)
-    sideCover: string | null;
-    backCover: string;
-    width: number;
-    height: number;
-    depth: number;
+export type CompareSceneProps = CompareBook3DViewerProps & {
+    arrangement: Arrangement;
+    isCardVisible: boolean;
+};
+
+export type ShelfItemProps = {
     x: number;
     placement: BookPlacement;
-    children?: ReactNode;
+    guide?: ReactNode;
+    children: ReactNode;
 };
 
 export type RotatingBookPropsType = {

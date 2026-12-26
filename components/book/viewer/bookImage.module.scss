@@ -85,6 +85,38 @@
     color: black;
 }
 
+// 도서 비교 화면 위쪽의 버튼 (책 배치 방식, 신용카드 표시)
+.compareControls {
+    position: absolute;
+    top: 12px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+
+    .viewTabs {
+        position: static;
+        transform: none;
+    }
+}
+
+.cardToggle {
+    padding: 5px 12px;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 100px;
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text-sub);
+    white-space: nowrap;
+
+    &.viewTabActive {
+        background: var(--color-accent);
+        color: white;
+    }
+}
+
 // 책장에서 확대할 단을 고르는 버튼 (위에서부터 1단)
 .shelfTabs {
     position: absolute;
