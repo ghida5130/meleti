@@ -58,6 +58,22 @@
     right: 15px;
 }
 
+// 책등 이미지가 없어 임시 책등을 사용했다는 안내
+.spineNotice {
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 6px 14px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 100px;
+    color: var(--color-text-sub);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
 // 3D 뷰어 위의 선택 버튼 (책 배치 방식, 책장 재질)
 .viewTabs {
     position: absolute;

@@ -27,6 +27,8 @@ export type RotatingBookPropsType = {
     convertedWidth: number;
     convertedHeight: number;
     convertedDepth: number;
+    // 책등 이미지를 확인한 뒤 호출 (이미지가 없어 임시 책등을 사용하면 false)
+    onSpineChecked: (hasSpineImage: boolean) => void;
 };
 
 export type BookMeshProps = {

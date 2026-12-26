@@ -41,6 +41,8 @@ export default function BookshelfBookPopup({ book, onClose }: BookshelfBookPopup
                 <p>
                     {book.size.width} × {book.size.height}mm · {formatThickness(book)}
                 </p>
+                {/* 3D 책장은 책등 이미지가 없어 두께를 추정한 책에 임시 책등을 사용 */}
+                {book.isThicknessEstimated && <p>책등 이미지 없음 (임시 책등)</p>}
                 <p>{getStatusText(book)}</p>
                 {periodText && <p>{periodText}</p>}
                 <Link href={`/myshelf/detail/${book.id}`}>상세 보기</Link>

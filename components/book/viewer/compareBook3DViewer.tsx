@@ -90,6 +90,7 @@ const SizeLabel = ({ book, x, z }: { book: CompareBook; x: number; z: number }) 
         <p>
             두께 약 {Math.round(book.thickness)}mm{book.sideCover === null && " (추정)"}
         </p>
+        {book.sideCover === null && <p>책등은 임시 이미지</p>}
     </Html>
 );
 

@@ -40,6 +40,7 @@ const RotatingBook = ({
     convertedWidth,
     convertedHeight,
     convertedDepth,
+    onSpineChecked,
 }: RotatingBookPropsType) => {
     const bookRef = useRef<Mesh>(null);
     const { invalidate } = useThree();
@@ -125,8 +126,9 @@ const RotatingBook = ({
     useEffect(() => {
         textures.then((loadedTextures) => {
             setLoadedTextures(loadedTextures);
+            onSpineChecked(loadedTextures.spineRatio !== null);
         });
-    }, [textures]);
+    }, [textures, onSpineChecked]);
 
     // YES24 두께 값은 실제보다 크게 들어오는 경우가 많아 옆면 이미지 비율로 두께 계산
     // 옆면 이미지가 없으면 쪽수로 추정한 두께(convertedDepth) 사용
@@ -193,6 +195,8 @@ export default function Book3DViewer({
 }) {
     const [rotationY, setRotationY] = useState(3);
     const [isPopupOpen, setIsPopupOpen] = useState(false);
+    // 이미지를 확인하기 전에는 안내가 잠깐 나타나지 않도록 책등이 있는 것으로 봄
+    const [hasSpineImage, setHasSpineImage] = useState(true);
     const router = useRouter();
     const { isLogin, isDemo } = useUserData();
     const { setToast } = useToast();
@@ -249,9 +253,13 @@ export default function Book3DViewer({
                         convertedWidth={convertedWidth}
                         convertedHeight={convertedHeight}
                         convertedDepth={convertedDepth}
+                        onSpineChecked={setHasSpineImage}
                     />
                     <Plane />
                 </Canvas>
+                {!hasSpineImage && (
+                    <p className={styles.spineNotice}>책등 이미지가 없어 임시 책등으로 표시했어요</p>
+                )}
                 <button onClick={handleRotate} className={`${styles.btn} ${styles.rotateBtn}`}>
                     <Image src={rotateIcon} alt="rotate button" width={30} priority />
                 </button>
