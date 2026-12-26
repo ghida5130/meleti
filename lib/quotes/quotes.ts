@@ -15,6 +15,7 @@ const quotesRef = () => admin.firestore().collection("quotes");
 export function toQuote(id: string, data: FirebaseFirestore.DocumentData): Quote {
     return {
         id,
+        uid: data.uid,
         itemId: data.itemId,
         bookTitle: data.bookTitle,
         bookAuthor: data.bookAuthor,
@@ -44,7 +45,8 @@ export const getPublicQuotes = unstable_cache(
 
         return toQuotes(await query.get());
     },
-    ["public-quotes"],
+    // 보관하는 값의 형태가 바뀌면 예전에 보관한 값을 쓰지 않도록 이름도 바꿔야 함
+    ["public-quotes-with-uid"],
     { tags: [PUBLIC_QUOTES_TAG] }
 );
 

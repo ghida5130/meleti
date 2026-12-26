@@ -9,7 +9,7 @@ import newPostIcon from "@/public/community/newPost.svg";
 // components
 import PageTitle from "@/components/ui/pageTitle";
 import QuoteCard from "@/components/quote/quoteCard";
-import ReportQuoteButton from "@/components/quote/reportQuoteButton";
+import PublicQuoteActions from "@/components/quote/publicQuoteActions";
 
 // 다른 사람들이 공개한 글귀를 최신순으로 모아 보는 화면
 export default async function CommunityPage() {
@@ -28,7 +28,7 @@ export default async function CommunityPage() {
                 <ul className={styles.quoteList}>
                     {quotes.map((quote) => (
                         <li key={quote.id}>
-                            <QuoteCard quote={quote} actions={<ReportQuoteButton quoteId={quote.id} />} />
+                            <QuoteCard quote={quote} actions={<PublicQuoteActions quote={quote} />} />
                         </li>
                     ))}
                 </ul>

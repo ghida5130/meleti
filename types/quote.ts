@@ -1,6 +1,8 @@
 // 글귀 - 사용자가 책에서 옮겨 적거나 남긴 문장
 export interface Quote {
     id: string;
+    // 작성자 (내 글귀인지 구분할 때 사용)
+    uid: string;
     // YES24 상품번호 (itemId)
     itemId: string;
     bookTitle: string;

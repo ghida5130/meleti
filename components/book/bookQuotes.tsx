@@ -3,7 +3,7 @@ import styles from "./book.module.scss";
 import { getPublicQuotes } from "@/lib/quotes/quotes";
 import SectionTitle from "@/components/ui/sectionTitle";
 import QuoteCard from "@/components/quote/quoteCard";
-import ReportQuoteButton from "@/components/quote/reportQuoteButton";
+import PublicQuoteActions from "@/components/quote/publicQuoteActions";
 
 const MAX_QUOTES = 5;
 
@@ -18,7 +18,7 @@ export default async function BookQuotes({ itemId }: { itemId: string }) {
                 <ul className={styles.quoteList}>
                     {quotes.slice(0, MAX_QUOTES).map((quote) => (
                         <li key={quote.id}>
-                            <QuoteCard quote={quote} showBook={false} actions={<ReportQuoteButton quoteId={quote.id} />} />
+                            <QuoteCard quote={quote} showBook={false} actions={<PublicQuoteActions quote={quote} />} />
                         </li>
                     ))}
                 </ul>
