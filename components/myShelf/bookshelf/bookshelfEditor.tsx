@@ -157,7 +157,7 @@ export default function BookshelfEditor({ libraryBooks, savedBookshelves }: Book
                     <p className={styles.pickerBookTitle}>{bookToAdd.title}</p>
                     <ShelfPicker
                         shelves={bookshelf.shelves}
-                        canAdd={(books) => editor.canAddToShelf(books, bookToAdd.id)}
+                        canAdd={(books) => editor.canAddBook(books, bookToAdd.id)}
                         onSelect={(shelfIndex) => {
                             editor.addBookToShelf(shelfIndex, bookToAdd.id);
                             setBookToAdd(null);

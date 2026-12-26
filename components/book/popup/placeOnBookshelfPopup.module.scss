@@ -1,0 +1,43 @@
+@use "../../../styles/mixins" as *;
+
+.bookTitle {
+    @include ellipsis;
+    margin-top: 6px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.bookshelfTabs {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 16px;
+
+    button {
+        @include outline-button;
+
+        &[aria-pressed="true"] {
+            border-color: var(--color-text);
+            background: var(--color-text);
+            color: white;
+        }
+    }
+}
+
+.message {
+    padding: 24px 0;
+    color: var(--color-text-sub);
+    text-align: center;
+}
+
+.guide {
+    margin-top: 4px;
+    color: var(--color-text-sub);
+    font-size: 13px;
+    text-align: center;
+    word-break: keep-all;
+}
+
+.bookshelfLink {
+    @include primary-button;
+}

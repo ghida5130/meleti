@@ -50,6 +50,22 @@ export interface AddToLibraryPopupProps {
     onClose: () => void;
 }
 
+export interface PlaceOnBookshelfButtonProps {
+    itemId: string;
+    bookTitle: string;
+    size: Yes24ItemLookupType["size"];
+    pages: number | null;
+}
+
+export interface PlaceOnBookshelfPopupProps {
+    itemId: string;
+    bookTitle: string;
+    spineRatio: number | null;
+    // 책의 두께 (단위: mm)
+    thickness: number;
+    onClose: () => void;
+}
+
 export interface ReadingRecordPopupProps {
     heading: string;
     bookTitle: string;

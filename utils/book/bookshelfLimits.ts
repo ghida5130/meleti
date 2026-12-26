@@ -14,5 +14,12 @@ export const MAX_BOOKS_PER_SHELF = 20;
 export const MIN_SHELF_INNER_WIDTH = 250;
 export const MAX_SHELF_INNER_WIDTH = 450;
 
+// 한 단에 책을 더 꽂을 수 있는지 확인 (권수, 두께 합 제한)
+// - shelfThicknesses: 이미 꽂힌 책들의 두께, thickness: 꽂을 책의 두께
+export function canAddToShelf(shelfThicknesses: number[], thickness: number): boolean {
+    const totalThickness = shelfThicknesses.reduce((sum, value) => sum + value, thickness);
+    return shelfThicknesses.length < MAX_BOOKS_PER_SHELF && totalThickness <= MAX_SHELF_INNER_WIDTH;
+}
+
 // 책장 재질 개수 (0: 나무, 1: 흰색, 2: 투명)
 export const BOOKSHELF_MATERIAL_COUNT = 3;

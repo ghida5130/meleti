@@ -23,6 +23,11 @@ export function loadSpineRatio(sideCover: string): Promise<number | null> {
     });
 }
 
+// 요청으로 받은 책등 비율 검사 (책등은 세로가 가로의 두 배보다 긴 이미지만 해당)
+export function isSpineRatio(value: unknown): value is number | null {
+    return value === null || (typeof value === "number" && value > 0 && value < 0.5);
+}
+
 /**
  * 책 세로 길이와 책등 이미지 비율로 두께를 추정하여 반환
  * - YES24 두께 값은 실제보다 크게 들어오는 경우가 많아 사용하지 않음

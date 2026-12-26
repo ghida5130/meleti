@@ -14,6 +14,7 @@ import categoryIcon from "@/public/bookPage/category.svg";
 // components
 import DivideLine from "@/components/ui/divideLine";
 import BookQuotes from "@/components/book/bookQuotes";
+import PlaceOnBookshelfButton from "@/components/book/placeOnBookshelfButton";
 import RelatedBooks from "@/components/book/relatedBooks";
 import SectionTitle from "@/components/ui/sectionTitle";
 import Book3DViewer from "@/components/book/viewer/book3DViewer";
@@ -78,7 +79,15 @@ export default async function BookDetailPage({ bookNum }: { bookNum: string }) {
                             {book.goodsSortNm}
                         </li>
                     </ul>
+                    <PlaceOnBookshelfButton
+                        itemId={bookNum}
+                        bookTitle={book.title}
+                        size={book.size}
+                        pages={book.pages}
+                    />
                 </section>
+                <DivideLine />
+                <BookQuotes itemId={bookNum} />
                 <DivideLine />
                 <section className={styles.section}>
                     <SectionTitle title="책 소개" />
@@ -90,8 +99,6 @@ export default async function BookDetailPage({ bookNum }: { bookNum: string }) {
                         </a>
                     </p>
                 </section>
-                <DivideLine />
-                <BookQuotes itemId={bookNum} />
                 <DivideLine />
                 <RelatedBooks itemId={bookNum} author={book.author} goodsSortNm={book.goodsSortNm} />
             </div>

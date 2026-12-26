@@ -5,11 +5,7 @@ import { fetchYes24Book, isYes24ItemId } from "@/lib/api/fetchYes24Book";
 import { addLibraryBook, getLibraryBooks } from "@/lib/library/library";
 import { getReadingRecordError, isReadingRecord, normalizeReadingRecord } from "@/lib/library/readingRecord";
 import { getDemoBooks } from "@/lib/demo/books";
-
-// 책등 비율 검사 - 책등은 세로가 가로의 두 배보다 긴 이미지만 해당 (loadSpineRatio와 같은 기준)
-function isSpineRatio(value: unknown): value is number | null {
-    return value === null || (typeof value === "number" && value > 0 && value < 0.5);
-}
+import { isSpineRatio } from "@/utils/book/spineThickness";
 
 // 사용자 서재 목록 조회
 // - req: 세션 쿠키

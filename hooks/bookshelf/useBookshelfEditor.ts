@@ -11,7 +11,7 @@ import { useToast } from "@/hooks/redux/useToast";
 import { useUserData } from "@/hooks/redux/useUserData";
 import { DEMO_WRITE_MESSAGE } from "@/lib/demo/demoUser";
 import { toBookshelfBook } from "@/utils/book/bookshelfBook";
-import { MAX_BOOKS_PER_SHELF, MAX_SHELF_INNER_WIDTH } from "@/utils/book/bookshelfLimits";
+import { canAddToShelf } from "@/utils/book/bookshelfLimits";
 
 // 책장 편집 (책을 꽂고 빼고 옮기기, 단 수와 재질 변경, 저장)
 // - 저장을 누르기 전까지는 화면에서만 바뀜
@@ -49,14 +49,10 @@ export function useBookshelfEditor(libraryBooks: UsersBookInfo[], savedBookshelv
     const placedIds = new Set(bookshelves.flatMap((item) => item.shelves.flatMap((shelf) => shelf.books)));
     const unplacedBooks = libraryBooks.filter((book) => !placedIds.has(book.id));
 
-    const getShelfThickness = (books: string[]) =>
-        books.reduce((sum, itemId) => sum + (shelfBookById.get(itemId)?.thickness ?? 0), 0);
-
-    // 해당 단에 책을 더 꽂을 수 있는지 확인 (권수, 두께 합 제한)
-    const canAddToShelf = (books: string[], itemId: string) => {
-        const thickness = shelfBookById.get(itemId)?.thickness ?? 0;
-        return books.length < MAX_BOOKS_PER_SHELF && getShelfThickness(books) + thickness <= MAX_SHELF_INNER_WIDTH;
-    };
+    const getThickness = (itemId: string) => shelfBookById.get(itemId)?.thickness ?? 0;
+    const getShelfThickness = (books: string[]) => books.reduce((sum, itemId) => sum + getThickness(itemId), 0);
+    const canAddBook = (books: string[], itemId: string) =>
+        canAddToShelf(books.map(getThickness), getThickness(itemId));
 
     // 보고 있는 책장의 내용을 변경
     const updateBookshelf = (nextBookshelf: BookshelfData) => {
@@ -119,7 +115,7 @@ export function useBookshelfEditor(libraryBooks: UsersBookInfo[], savedBookshelv
         isEdited: editedBookshelves !== null,
         isSaving,
         getShelfThickness,
-        canAddToShelf,
+        canAddBook,
         addShelf,
         removeLastShelf,
         addBookToShelf,

@@ -39,6 +39,20 @@ export async function getLibraryBook(uid: string, itemId: string): Promise<Users
     return doc.exists ? toLibraryBook(doc) : null;
 }
 
+// 서재에 새로 저장할 문서 내용
+export function createLibraryData(book: Yes24ItemLookupType, spineRatio: number | null, record: ReadingRecord) {
+    return {
+        ...record,
+        addedAt: admin.firestore.FieldValue.serverTimestamp(),
+        isbn13: book.isbn13,
+        title: book.title,
+        totalPages: book.pages ?? 0,
+        cover: book.cover,
+        size: { ...book.size, thickness: estimateThickness(book.size.height, spineRatio) },
+        quotes: [],
+    };
+}
+
 // 서재에 책 추가 - 이미 있는 책이면 추가하지 않고 false 반환
 export async function addLibraryBook(
     uid: string,
@@ -52,16 +66,7 @@ export async function addLibraryBook(
         const existing = await transaction.get(bookRef);
         if (existing.exists) return false;
 
-        transaction.set(bookRef, {
-            ...record,
-            addedAt: admin.firestore.FieldValue.serverTimestamp(),
-            isbn13: book.isbn13,
-            title: book.title,
-            totalPages: book.pages ?? 0,
-            cover: book.cover,
-            size: { ...book.size, thickness: estimateThickness(book.size.height, spineRatio) },
-            quotes: [],
-        });
+        transaction.set(bookRef, createLibraryData(book, spineRatio, record));
         return true;
     });
 }
