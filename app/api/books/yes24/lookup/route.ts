@@ -3,30 +3,6 @@ import { fetchYes24Book, isYes24ItemId } from "@/lib/api/fetchYes24Book";
 
 export const dynamic = "force-dynamic";
 
-export interface Yes24ItemLookupType {
-    itemId: number;
-    title: string;
-    subTitle: string;
-    author: string;
-    publisher: string;
-    publishDate: string;
-    isbn13: string | null;
-    description: string;
-    cover: string;
-    sideCover: string;
-    backCover: string;
-    goodsSortNm: string;
-    link: string;
-    pages: number | null;
-    weight: number | null;
-    // 도서 크기 (단위: mm)
-    size: {
-        width: number | null;
-        height: number | null;
-        thickness: number | null;
-    };
-}
-
 // YES24에서 도서 상세정보 조회
 // req: YES24 상품번호 (itemId)
 // res: 도서 상세정보

@@ -10,13 +10,7 @@ import {
     MAX_SHELF_COUNT,
     MAX_SHELF_INNER_WIDTH,
 } from "@/utils/book/bookshelfLimits";
-
-export interface BookshelfData {
-    // 책장 재질 (0: 나무, 1: 흰색, 2: 투명)
-    material: number;
-    // 위에서부터 1단, 2단, 3단 / books: 왼쪽부터 꽂힌 순서대로의 YES24 상품번호 (itemId)
-    shelves: { books: string[] }[];
-}
+import { BookshelfData } from "@/types/bookshelf";
 
 // 요청으로 받은 책장 하나의 형식 검사
 function isValidBookshelf(bookshelf: unknown): bookshelf is BookshelfData {

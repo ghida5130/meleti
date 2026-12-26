@@ -1,4 +1,4 @@
-export type HttpError = { status: number; message: string };
+import { HttpError } from "@/types/http";
 
 export async function authFetch<TData>(url: string, init?: RequestInit): Promise<TData> {
     const response = await fetch(url, { ...init, credentials: "include" });

@@ -1,13 +1,6 @@
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { clearUser, setUser, setUserImage } from "@/store/user/userSlice";
-
-interface userDataType {
-    uid: string;
-    name: string | null;
-    email: string | null;
-    userImage: string | null;
-    isDemo: boolean;
-}
+import { SessionUser } from "@/types/user";
 
 // - 사용자 화면 정보만 Redux에 보관
 export const useUserData = () => {
@@ -19,7 +12,7 @@ export const useUserData = () => {
     const isDemo = useAppSelector((state) => state.user.isDemo);
     const isLogin = !!uid;
 
-    const setUserData = (data: userDataType) => dispatch(setUser(data));
+    const setUserData = (data: SessionUser) => dispatch(setUser(data));
     const updateUserImage = (url: string) => dispatch(setUserImage(url));
     const clearUserData = () => {
         dispatch(clearUser());

@@ -1,18 +1,11 @@
 import { createHash, randomBytes } from "crypto";
 import { NextResponse } from "next/server";
 import { admin } from "@/lib/firebase/firebaseAdmin";
+import { SessionUser } from "@/types/user";
 
 export const SESSION_COOKIE = "meletiSession";
 export const DEMO_SESSION = "demo";
 const SESSION_AGE_SECONDS = 7 * 24 * 60 * 60;
-
-export type SessionUser = {
-    uid: string;
-    name: string | null;
-    email: string | null;
-    userImage: string | null;
-    isDemo: boolean;
-};
 
 function sessionId(token: string) {
     return createHash("sha256").update(token).digest("hex");

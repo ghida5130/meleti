@@ -2,7 +2,7 @@
 
 import { Canvas, ThreeEvent, useFrame, useThree } from "@react-three/fiber";
 import { Edges, Environment, Lightformer, OrbitControls } from "@react-three/drei";
-import { ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { CanvasTexture, Group, MathUtils, SRGBColorSpace } from "three";
 import styles from "./bookImage.module.scss";
 
@@ -12,62 +12,8 @@ import { getExposedBookFaces } from "@/utils/book/exposedBookFaces";
 
 // components
 import BookMesh, { disposeBookTextures } from "./bookMesh";
-
-// 책장에 꽂을 도서 (크기 단위: mm)
-export type BookshelfBook = {
-    itemId: string;
-    cover: string;
-    sideCover: string;
-    backCover: string;
-    width: number;
-    height: number;
-    thickness: number;
-};
-
-type BookshelfMaterial = {
-    type: "wood" | "white" | "transparent";
-    label: string;
-};
-
-type BoardProps = {
-    size: [number, number, number];
-    position: [number, number, number];
-    material: BookshelfMaterial;
-    woodTexture: CanvasTexture;
-};
-
-type ShelfBookProps = {
-    // 책장에 꽂혀 있을 때의 위치
-    position: [number, number, number];
-    isSelected: boolean;
-    onClick: (event: ThreeEvent<MouseEvent>) => void;
-    children: ReactNode;
-};
-
-type BookshelfProps = {
-    shelves: BookshelfBook[][];
-    material: BookshelfMaterial;
-    focusedShelf: number | null;
-    selectedBookId: string | null;
-    onSelectBook: (itemId: string | null) => void;
-    playInsert: boolean;
-};
-
-type Bookshelf3DViewerProps = {
-    // 단별로 꽂힌 책 (위에서부터 1단, 각 단은 왼쪽부터 꽂힌 순서)
-    shelves: BookshelfBook[][];
-    // 책장 재질 (0: 나무, 1: 흰색, 2: 투명)
-    material: number;
-    onMaterialChange: (material: number) => void;
-    // 확대해서 볼 단 (0: 1단, null: 책장 전체)
-    focusedShelf: number | null;
-    onFocusedShelfChange: (shelfIndex: number | null) => void;
-    // 선택한 책의 상품번호 (null: 선택한 책 없음)
-    selectedBookId: string | null;
-    onSelectBook: (itemId: string | null) => void;
-    // 책이 차례로 책장에 꽂히는 움직임을 재생할지 여부 (false: 준비되는 대로 바로 표시)
-    playInsert: boolean;
-};
+import { BookshelfMaterial } from "@/types/bookshelf";
+import { BoardProps, ShelfBookProps, BookshelfProps, Bookshelf3DViewerProps } from "@/types/props/bookshelf";
 
 // 책장 재질 (나무, 흰색: 유광, 투명: 외곽선만 남기고 투명하게 표시)
 // - 배열 순서가 저장되는 재질 값(0, 1, 2)

@@ -1,4 +1,5 @@
 import { BufferGeometry, Float32BufferAttribute } from "three";
+import { OutlinePoint, SpinePoint } from "@/types/bookViewer";
 
 // 책등 모서리를 둥글게 깎는 반지름 (두께와 세로 길이에 대한 비율 중 작은 쪽을 사용)
 const CORNER_RADIUS_PER_THICKNESS = 0.3;
@@ -6,12 +7,6 @@ const CORNER_RADIUS_PER_HEIGHT = 0.016;
 
 // 둥근 모서리 하나를 나누는 면의 수
 const CORNER_SEGMENTS = 6;
-
-// 위에서 내려다본 책의 한 지점 (x: 두께 방향, z: 너비 방향)
-type OutlinePoint = { x: number; z: number };
-
-// 책등의 세로줄 하나 (normalX, normalZ: 그 줄에서 면이 향하는 방향)
-type SpinePoint = OutlinePoint & { normalX: number; normalZ: number };
 
 /**
  * 책등과 표지, 뒷면이 만나는 모서리만 둥근 책 도형을 생성

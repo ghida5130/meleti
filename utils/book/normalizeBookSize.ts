@@ -1,8 +1,4 @@
-type NormalizeBookSizeType = {
-    width: number | null;
-    height: number | null;
-    depth: number | null;
-};
+import { NormalizeBookSizeType } from "@/types/bookViewer";
 
 /**
  * 도서 원본 크기를 기준 비율에 맞게 정규화하여 반환

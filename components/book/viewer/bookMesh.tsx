@@ -9,25 +9,7 @@ import { createBookGeometry } from "./bookGeometry";
 import bookPageTextureImage from "@/public/bookImage/bookPageTexture.webp";
 import backEmptyImage from "@/public/bookImage/backEmptyImage.webp";
 import sideEmptyImage from "@/public/bookImage/sideEmptyImage.webp";
-
-type BookMeshProps = {
-    cover: string;
-    sideCover: string;
-    backCover: string;
-    width: number;
-    height: number;
-    depth: number;
-    rotation?: [number, number, number];
-    // 어둡게 표시할지 여부 (다른 책을 강조할 때 사용)
-    dimmed?: boolean;
-    // 조명과 그림자의 영향을 받을지 여부 (기본: 이미지의 색을 그대로 표시)
-    lit?: boolean;
-    // 표지, 뒷면이 다른 책에 가려져 있는지 여부 (가려진 면은 이미지를 불러오지 않고 그리지도 않음)
-    coverHidden?: boolean;
-    backCoverHidden?: boolean;
-    // 한 권씩 차례로 책장에 비스듬히 들어와 꽂히는 움직임을 재생할지 여부 (기본: 이미지가 준비되는 대로 바로 표시)
-    playInsert?: boolean;
-};
+import { BookMeshProps } from "@/types/props/bookViewer";
 
 // 비스듬히 본 면의 이미지가 뭉개지지 않도록 하는 비등방성 필터링 단계 (기기가 지원하는 최댓값으로 자동 제한됨)
 export const TEXTURE_ANISOTROPY = 16;

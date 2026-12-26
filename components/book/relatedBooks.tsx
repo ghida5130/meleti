@@ -4,8 +4,7 @@ import { useInView } from "react-intersection-observer";
 import styles from "./book.module.scss";
 
 // types
-import { Yes24RelatedBooksType } from "@/app/api/books/yes24/related/route";
-import { Yes24ItemsType } from "@/types/yes24";
+import { Yes24ItemsType, Yes24RelatedBooksType } from "@/types/yes24";
 
 // hooks & utils
 import { usePublicGetQuery } from "@/hooks/queries/usePublicGetQuery";
@@ -16,14 +15,7 @@ import { bookCategories } from "@/utils/book/bookCategories";
 import SectionTitle from "@/components/ui/sectionTitle";
 import CarouselSlot from "./carousel/carouselSlot";
 import CarouselSkeleton from "./carousel/carouselSkeleton";
-
-interface RelatedBooksProps {
-    itemId: string;
-    // YES24 저자 표기 (예: "무라카미 하루키 저/홍은주 역")
-    author: string;
-    // YES24 분야 이름 (예: "국내도서-소설/시/희곡")
-    goodsSortNm: string;
-}
+import { RelatedBooksProps } from "@/types/props/book";
 
 // 불러오는 중에는 뼈대, 책이 없으면 안내 문구, 있으면 캐러셀
 function RelatedCarousel({ books, emptyText }: { books?: Yes24ItemsType[]; emptyText: string }) {

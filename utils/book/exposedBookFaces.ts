@@ -1,13 +1,4 @@
-type ShelvedBook = {
-    width: number;
-    height: number;
-};
-
-// 책의 표지, 뒷면이 드러나 있는지 여부
-export type ExposedBookFaces = {
-    cover: boolean;
-    backCover: boolean;
-};
+import { ShelvedBook, ExposedBookFaces } from "@/types/bookViewer";
 
 // 옆 책이 이 책의 면을 다 가리지 못하는지 판단 (옆에 책이 없거나, 옆 책이 더 낮거나 좁은 경우)
 function isExposedBeside(book: ShelvedBook, neighbor: ShelvedBook | undefined): boolean {

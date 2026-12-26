@@ -1,11 +1,4 @@
-type CalculateCompareBookSizeType = {
-    w1: number;
-    h1: number;
-    d1: number | null;
-    w2: number;
-    h2: number;
-    d2: number | null;
-};
+import { CalculateCompareBookSizeType } from "@/types/bookViewer";
 
 /**
  * 두 도서의 이미지 원본 크기를 기준 비율에 맞게 정규화하여 반환

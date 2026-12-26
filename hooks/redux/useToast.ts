@@ -1,11 +1,7 @@
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { hideToast, showToast } from "@/store/toast/toastSlice";
 import { useEffect } from "react";
-
-type ToastDataType = {
-    message: string;
-    type?: "success" | "error" | "info";
-};
+import { ToastDataType } from "@/types/toast";
 
 // toast redux store 사용 custom hook
 export const useToast = () => {

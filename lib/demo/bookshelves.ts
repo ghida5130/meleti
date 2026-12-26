@@ -1,6 +1,6 @@
-import type { BookshelfData } from "@/app/api/users/bookshelves/route";
 import { MAX_BOOKS_PER_SHELF } from "@/utils/book/bookshelfLimits";
 import { bookshelfTestBooks } from "./bookshelfTestBooks";
+import { BookshelfData } from "@/types/bookshelf";
 
 // 데모 계정에 미리 꽂아 둔 책장
 export function getDemoBookshelves(): BookshelfData[] {

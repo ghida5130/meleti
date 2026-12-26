@@ -3,22 +3,7 @@ import Link from "next/link";
 import styles from "./bookInfo.module.scss";
 
 // types
-import { Yes24ItemLookupType } from "@/app/api/books/yes24/lookup/route";
-
-type BookInfoProps = {
-    book1: Yes24ItemLookupType;
-    book2: Yes24ItemLookupType;
-    // 책등 이미지로 추정한 두께 (단위: mm)
-    thickness1: number | null;
-    thickness2: number | null;
-};
-
-type CompareRowProps = {
-    label: string;
-    values: [number | null, number | null];
-    unit: string;
-    prefix?: string;
-};
+import { CompareRowProps, BookInfoProps } from "@/types/props/book";
 
 // 숫자를 비교하는 한 줄 (값이 없으면 "-", 더 큰 쪽에 차이를 함께 표시)
 function CompareRow({ label, values, unit, prefix = "" }: CompareRowProps) {

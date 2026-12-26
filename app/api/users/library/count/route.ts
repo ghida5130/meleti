@@ -2,14 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { admin } from "@/lib/firebase/firebaseAdmin";
 import { verifySession } from "@/lib/auth/session";
 import { getDemoBooks } from "@/lib/demo/books";
+import { CountByStatusType } from "@/types/library";
 
 export const dynamic = "force-dynamic";
-
-export type CountByStatusType = {
-    finished: number;
-    wish: number;
-    reading: number;
-};
 
 // 사용자 서재 카테고리별 개수 반환
 // - req: 세션 쿠키

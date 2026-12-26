@@ -1,23 +1,10 @@
 import styles from "./bookshelfGraphic.module.scss";
+import { GraphicBook } from "@/types/layout";
 
 // 책이 놓이는 선반 윗면의 높이
 const FLOOR_Y = 168;
 
-type Book = {
-    x: number;
-    width: number;
-    height: number;
-    color: string;
-    // 제목과 장식의 색
-    ink: string;
-    title?: string;
-    // 책등 장식 (lines: 위아래 가는 선, label: 제목 종이, band: 아래쪽 띠지)
-    detail: "lines" | "label" | "band";
-    // 설명이 나타날 때 함께 들어 올리는 책
-    highlight?: string;
-};
-
-const books: Book[] = [
+const books: GraphicBook[] = [
     { x: 44, width: 25, height: 112, color: "#2f2d2b", ink: "#e9dccb", title: "밤의 서재", detail: "lines" },
     { x: 69, width: 31, height: 94, color: "#8a6a52", ink: "#5b4636", detail: "label" },
     { x: 100, width: 18, height: 116, color: "#fbf8f4", ink: "#b98d6c", detail: "band", highlight: styles.quoteBook },
@@ -30,11 +17,11 @@ const books: Book[] = [
 ];
 
 // 로고의 λ를 이루는 두 권 (선반에 닿는 모서리를 중심으로 기울임)
-const longBook: Book = { x: 255, width: 17, height: 136, color: "#2f2d2b", ink: "#e9dccb", detail: "lines" };
-const shortBook: Book = { x: 178, width: 14, height: 65, color: "#b98d6c", ink: "#fbf3ea", detail: "lines" };
+const longBook: GraphicBook = { x: 255, width: 17, height: 136, color: "#2f2d2b", ink: "#e9dccb", detail: "lines" };
+const shortBook: GraphicBook = { x: 178, width: 14, height: 65, color: "#b98d6c", ink: "#fbf3ea", detail: "lines" };
 
 // 단색 면으로 그린 책등 (오른쪽 그늘 한 면으로만 두께를 표현)
-const BookSpine = ({ x, width, height, color, ink, title, detail }: Book) => {
+const BookSpine = ({ x, width, height, color, ink, title, detail }: GraphicBook) => {
     const top = FLOOR_Y - height;
     const right = x + width;
 

@@ -4,13 +4,7 @@ import "react-datepicker/dist/react-datepicker.css";
 
 // date-fns (DatePicker locale)
 import { ko } from "date-fns/locale";
-
-type FinishedBookInfoProps = {
-    startedAt: Date | null;
-    setStartedAt: React.Dispatch<React.SetStateAction<Date | null>>;
-    finishedAt: Date | null;
-    setFinishedAt: React.Dispatch<React.SetStateAction<Date | null>>;
-};
+import { FinishedBookInfoProps } from "@/types/props/book";
 
 // 다 읽은 책의 정보 입력 (시작날짜, 완독날짜)
 export default function FinishedBookInfo({

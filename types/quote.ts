@@ -29,3 +29,5 @@ export interface QuoteInput {
 }
 
 export const QUOTE_MAX_LENGTH = 300;
+
+export type QuoteBook = Pick<QuoteInput, "itemId" | "bookTitle" | "bookAuthor" | "cover">;

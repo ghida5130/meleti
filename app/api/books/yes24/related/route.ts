@@ -3,16 +3,9 @@ import { fetchYes24Book, isYes24ItemId } from "@/lib/api/fetchYes24Book";
 import { fetchYes24AuthorBooks, fetchYes24Items } from "@/lib/api/fetchYes24Items";
 import { parseAuthorNames } from "@/utils/book/parseAuthorNames";
 import { bookCategories } from "@/utils/book/bookCategories";
-import { Yes24ItemsType } from "@/types/yes24";
+import { Yes24RelatedBooksType } from "@/types/yes24";
 
 export const dynamic = "force-dynamic";
-
-export interface Yes24RelatedBooksType {
-    // 같은 작가의 다른 책
-    authorBooks: Yes24ItemsType[];
-    // 같은 분야의 베스트셀러 (분야를 알 수 없으면 전체 베스트셀러)
-    categoryBooks: Yes24ItemsType[];
-}
 
 // 도서 상세의 관련 도서 조회
 // req: YES24 상품번호 (itemId)

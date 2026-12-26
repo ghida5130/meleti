@@ -6,11 +6,7 @@ import { useInfiniteQuery } from "@tanstack/react-query";
 import styles from "@/components/pages/search/searchResultPage.module.scss";
 import { Yes24SearchResponse } from "@/types/yes24";
 import Loading from "@/app/loading";
-
-interface SearchResultListProps {
-    query?: string;
-    categoryId?: string;
-}
+import { SearchResultListProps } from "@/types/props/search";
 
 // 검색 결과 목록 - "더 보기"를 누를 때마다 다음 페이지를 이어 붙임
 export default function SearchResultList({ query, categoryId }: SearchResultListProps) {

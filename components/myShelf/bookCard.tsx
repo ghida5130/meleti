@@ -1,7 +1,7 @@
-import { UsersBookInfo } from "@/app/api/users/library/route";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./myShelf.module.scss";
+import { UsersBookInfo } from "@/types/library";
 
 // 서재 목록의 책 한 권 (표지와 제목)
 export default function BookCard({ val }: { val: UsersBookInfo }) {

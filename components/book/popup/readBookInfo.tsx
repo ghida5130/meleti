@@ -4,13 +4,7 @@ import "react-datepicker/dist/react-datepicker.css";
 
 // date-fns (DatePicker locale)
 import { ko } from "date-fns/locale";
-
-type ReadBookInfoProps = {
-    startedAt: Date | null;
-    setStartedAt: React.Dispatch<React.SetStateAction<Date | null>>;
-    readPage: string;
-    setReadPage: React.Dispatch<React.SetStateAction<string>>;
-};
+import { ReadBookInfoProps } from "@/types/props/book";
 
 export default function ReadBookInfo({ startedAt, setStartedAt, readPage, setReadPage }: ReadBookInfoProps) {
     return (

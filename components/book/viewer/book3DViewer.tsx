@@ -25,17 +25,8 @@ import compareButtonIcon from "@/public/bookImage/compare.webp";
 import { useUserData } from "@/hooks/redux/useUserData";
 import { useToast } from "@/hooks/redux/useToast";
 import { normalizeBookSize } from "@/utils/book/normalizeBookSize";
-import type { Yes24ItemLookupType } from "@/app/api/books/yes24/lookup/route";
-
-type RotatingBookPropsType = {
-    rotationY: number;
-    cover: string;
-    sideCover: string;
-    backCover: string;
-    convertedWidth: number;
-    convertedHeight: number;
-    convertedDepth: number;
-};
+import { RotatingBookPropsType } from "@/types/props/bookViewer";
+import { Yes24ItemLookupType } from "@/types/yes24";
 
 const RotatingBook = ({
     rotationY,

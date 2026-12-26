@@ -1,9 +1,5 @@
 import { useQuery, UseQueryOptions } from "@tanstack/react-query";
-
-type HttpError = {
-    status: number;
-    message: string;
-};
+import { HttpError } from "@/types/http";
 
 export function usePublicGetQuery<TData>(
     url: string,

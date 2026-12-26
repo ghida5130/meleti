@@ -1,5 +1,5 @@
-import type { UsersBookInfo } from "@/app/api/users/library/route";
 import { bookshelfTestBooks } from "./bookshelfTestBooks";
+import { UsersBookInfo } from "@/types/library";
 
 export function getDemoBooks(): UsersBookInfo[] {
     const today = new Date();

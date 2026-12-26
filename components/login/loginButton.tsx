@@ -5,6 +5,7 @@ import { FirebaseError } from "firebase/app";
 import { useUserData } from "@/hooks/redux/useUserData";
 import { useToast } from "@/hooks/redux/useToast";
 import { signInDemo, signInWithGithub, signInWithGoogle } from "@/lib/firebase/auth";
+import { LoginButtonProps } from "@/types/props/login";
 
 // 로그인 창을 직접 닫은 경우는 실패로 안내하지 않음
 const CANCELED_ERROR_CODES = ["auth/popup-closed-by-user", "auth/cancelled-popup-request"];
@@ -21,11 +22,6 @@ function getLoginErrorMessage(errorCode: string) {
         default:
             return "로그인에 실패했습니다. 잠시 후 다시 시도해 주세요.";
     }
-}
-
-interface LoginButtonProps {
-    provider: "google" | "github" | "demo";
-    disabled?: boolean;
 }
 
 export default function LoginButton({ provider, disabled }: LoginButtonProps) {

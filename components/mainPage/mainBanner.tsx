@@ -1,5 +1,6 @@
 import { fetchYes24Items } from "@/lib/api/fetchYes24Items";
-import BannerSlider, { BannerSlide } from "./bannerSlider";
+import BannerSlider from "./bannerSlider";
+import { BannerSlide } from "@/types/mainPage";
 
 // 메인 화면 맨 위 배너 - 서비스 기능 소개와 이번 주 베스트셀러 1위를 번갈아 표시
 export default async function MainBanner() {

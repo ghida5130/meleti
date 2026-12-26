@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image, { StaticImageData } from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 import styles from "./myShelf.module.scss";
 
@@ -9,7 +9,6 @@ import styles from "./myShelf.module.scss";
 import totalReadIcon from "@/public/myShelf/totalRead.svg";
 import thisYearReadIcon from "@/public/myShelf/thisYearRead.svg";
 import planReadIcon from "@/public/myShelf/planRead.svg";
-import { UsersBookInfo } from "@/app/api/users/library/route";
 
 // hooks & utils
 import { useUserData } from "@/hooks/redux/useUserData";
@@ -18,6 +17,8 @@ import { useSecureGetQuery } from "@/hooks/queries/useSecureGetQuery";
 // components
 import Loading from "@/app/loading";
 import BookCard from "./bookCard";
+import { RecordBoxProps } from "@/types/props/myShelf";
+import { UsersBookInfo } from "@/types/library";
 
 // 서재 목록을 걸러 보는 탭 ("전체" 또는 독서 상태)
 const statusTabs = ["전체", "읽는 중인 책", "읽은 책", "읽고 싶은 책"];
@@ -111,14 +112,7 @@ export default function MyShelfClient() {
     );
 }
 
-interface recordBoxTypes {
-    imageSrc: StaticImageData;
-    imageAlt: string;
-    title: string;
-    data: string;
-}
-
-const RecordBox = ({ imageSrc, imageAlt, title, data }: recordBoxTypes) => {
+const RecordBox = ({ imageSrc, imageAlt, title, data }: RecordBoxProps) => {
     return (
         <div className={styles.recordBox}>
             <p>

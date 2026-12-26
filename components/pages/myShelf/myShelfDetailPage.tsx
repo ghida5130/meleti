@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./myShelfDetailPage.module.scss";
-import { UsersBookInfo } from "@/app/api/users/library/route";
 import { Quote } from "@/types/quote";
 import { useSecureGetQuery } from "@/hooks/queries/useSecureGetQuery";
 import Loading from "@/app/loading";
@@ -11,6 +10,7 @@ import DivideLine from "@/components/ui/divideLine";
 import SectionTitle from "@/components/ui/sectionTitle";
 import QuoteCard from "@/components/quote/quoteCard";
 import prevPageIcon from "@/public/myShelf/backArrow.svg";
+import { UsersBookInfo } from "@/types/library";
 
 export default function MyShelfDetailPage({ itemId }: { itemId: string }) {
     const { data: book, isLoading, error } = useSecureGetQuery<UsersBookInfo>(`/api/users/library/${itemId}`);

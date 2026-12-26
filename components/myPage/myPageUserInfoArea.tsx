@@ -4,7 +4,7 @@ import Image from "next/image";
 import styles from "./myPage.module.scss";
 
 // type
-import { CountByStatusType } from "@/app/api/users/library/count/route";
+import { CountByStatusType } from "@/types/library";
 
 // hooks & utils
 import { useUserData } from "@/hooks/redux/useUserData";

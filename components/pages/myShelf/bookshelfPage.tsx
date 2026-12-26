@@ -6,8 +6,8 @@ import { useState } from "react";
 import styles from "./bookshelfPage.module.scss";
 
 // types
-import type { UsersBookInfo } from "@/app/api/users/library/route";
-import type { BookshelfData } from "@/app/api/users/bookshelves/route";
+import { UsersBookInfo } from "@/types/library";
+import { BookshelfData, BookshelfBook } from "@/types/bookshelf";
 
 // hooks & utils
 import { useSecureGetQuery } from "@/hooks/queries/useSecureGetQuery";
@@ -18,7 +18,7 @@ import { MAX_BOOKS_PER_SHELF, MAX_SHELF_COUNT, MAX_SHELF_INNER_WIDTH } from "@/u
 
 // components
 import Loading from "@/app/loading";
-import Bookshelf3DViewer, { BookshelfBook } from "@/components/book/viewer/bookshelf3DViewer";
+import Bookshelf3DViewer from "@/components/book/viewer/bookshelf3DViewer";
 
 // 서재 도서를 3D 책장에 꽂을 도서 정보로 변환
 // - 크기를 알 수 없는 책은 꽂을 수 없으므로 null 반환

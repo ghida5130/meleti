@@ -9,11 +9,7 @@ import backArrow from "@/public/ui/backArrow.svg";
 // components
 import CategoryChips from "@/components/book/categoryChips";
 import SearchResultList from "@/components/search/searchResultList";
-
-interface SearchResultPageProps {
-    query?: string;
-    categoryId?: string;
-}
+import { SearchResultPageProps } from "@/types/props/search";
 
 // 검색 결과 화면 - 검색어가 없으면 선택한 분야의 베스트셀러를 표시
 export default function SearchResultPage({ query, categoryId }: SearchResultPageProps) {

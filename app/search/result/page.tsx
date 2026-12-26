@@ -1,7 +1,6 @@
 import SearchResultPage from "@/components/pages/search/searchResultPage";
 import { findBookCategory } from "@/utils/book/bookCategories";
-
-type SearchParams = { query?: string; categoryId?: string };
+import { SearchParams } from "@/types/props/search";
 
 export async function generateMetadata({ searchParams }: { searchParams: SearchParams }) {
     const title = searchParams.query ?? findBookCategory(searchParams.categoryId)?.name;

@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 
 // types
-import type { Yes24ItemLookupType } from "@/app/api/books/yes24/lookup/route";
+import { SpineRatio } from "@/types/bookViewer";
+import { BookCompareProps } from "@/types/props/book";
 
 // hooks & utils
 import { estimateThickness, loadSpineRatio } from "@/utils/book/spineThickness";
@@ -13,16 +14,6 @@ import { toXLImageUrl } from "@/utils/book/toXLImageUrl";
 import CompareBook3DViewer from "@/components/book/viewer/compareBook3DViewer";
 import BookImageError from "@/components/book/viewer/bookImageError";
 import BookInfo from "./bookInfo";
-
-// 책등 이미지의 가로/세로 비율
-// - undefined: 확인 중
-// - null: 책등 이미지 없음
-type SpineRatio = number | null | undefined;
-
-type BookCompareProps = {
-    book1: Yes24ItemLookupType;
-    book2: Yes24ItemLookupType;
-};
 
 // 책등 이미지를 불러와 가로/세로 비율을 반환
 function useSpineRatio(sideCover: string): SpineRatio {

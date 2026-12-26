@@ -6,8 +6,7 @@ import Image from "next/image";
 import styles from "./communityQuotePostPage.module.scss";
 
 // types
-import { Yes24ItemLookupType } from "@/app/api/books/yes24/lookup/route";
-import { QUOTE_MAX_LENGTH, QuoteInput } from "@/types/quote";
+import { QUOTE_MAX_LENGTH, QuoteInput, QuoteBook } from "@/types/quote";
 
 // hooks & utils
 import { useToast } from "@/hooks/redux/useToast";
@@ -17,8 +16,7 @@ import { useSecurePostMutation } from "@/hooks/queries/useSecurePostMutation";
 // components
 import PageTitle from "@/components/ui/pageTitle";
 import QuoteBookPicker from "@/components/quote/quoteBookPicker";
-
-type QuoteBook = Pick<QuoteInput, "itemId" | "bookTitle" | "bookAuthor" | "cover">;
+import { Yes24ItemLookupType } from "@/types/yes24";
 
 const visibilityOptions = [
     { isPublic: true, label: "공개", description: "커뮤니티에 게시됩니다" },

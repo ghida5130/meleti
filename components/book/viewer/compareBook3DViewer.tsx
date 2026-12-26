@@ -2,7 +2,7 @@
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Edges, Html, Line, OrbitControls } from "@react-three/drei";
-import { ReactNode, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Group, MathUtils } from "three";
 import styles from "./bookImage.module.scss";
 
@@ -11,45 +11,8 @@ import { calculateCompareBookSize } from "@/utils/book/calculateCompareBookSize"
 
 // components
 import BookMesh, { disposeBookTextures } from "./bookMesh";
-
-// 비교할 도서 (크기 단위: mm)
-type CompareBook = {
-    cover: string;
-    sideCover: string;
-    backCover: string;
-    width: number;
-    height: number;
-    thickness: number;
-};
-
-type CompareBook3DViewerProps = {
-    book1: CompareBook;
-    book2: CompareBook;
-};
-
-type Arrangement = {
-    type: "apart" | "together" | "stacked";
-    label: string;
-};
-
-// 책의 목표 위치 (y, z: 책 중심 위치, layAngle: 눕힌 각도)
-type BookPlacement = {
-    y: number;
-    z: number;
-    layAngle: number;
-};
-
-type ShelfBookProps = {
-    cover: string;
-    sideCover: string;
-    backCover: string;
-    width: number;
-    height: number;
-    depth: number;
-    x: number;
-    placement: BookPlacement;
-    children?: ReactNode;
-};
+import { Arrangement, CompareBook, BookPlacement } from "@/types/bookViewer";
+import { CompareShelfBookProps, CompareBook3DViewerProps } from "@/types/props/bookViewer";
 
 // 책 배치 방식 (띄우기: 살짝 떨어뜨려 세움, 붙이기: 딱 붙여 세움, 눕히기: 눕혀서 쌓음)
 const arrangements: Arrangement[] = [
@@ -70,7 +33,7 @@ const WALL_GAP = 0.15;
 
 // 선반 위에 놓인 책 (배치가 바뀌면 목표 위치와 각도로 부드럽게 이동)
 // - 책등이 정면(+x)을 향하도록 세워서 배치
-const ShelfBook = ({ cover, sideCover, backCover, width, height, depth, x, placement, children }: ShelfBookProps) => {
+const ShelfBook = ({ cover, sideCover, backCover, width, height, depth, x, placement, children }: CompareShelfBookProps) => {
     const positionRef = useRef<Group>(null);
     const layRef = useRef<Group>(null);
     const { invalidate } = useThree();

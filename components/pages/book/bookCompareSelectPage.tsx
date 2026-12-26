@@ -6,8 +6,7 @@ import styles from "./bookCompareSelectPage.module.scss";
 import Image from "next/image";
 
 // types
-import { Yes24ItemLookupType } from "@/app/api/books/yes24/lookup/route";
-import { Yes24SearchResultType } from "@/types/yes24";
+import { Yes24SearchResultType, Yes24ItemLookupType } from "@/types/yes24";
 
 // hooks & utils
 import { useToast } from "@/hooks/redux/useToast";

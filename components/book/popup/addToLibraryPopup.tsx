@@ -14,31 +14,8 @@ import { estimateThickness, loadSpineRatio } from "@/utils/book/spineThickness";
 // components
 import ReadBookInfo from "./readBookInfo";
 import FinishedBookInfo from "./finishedBookInfo";
-
-interface BookTypes {
-    itemId: string;
-    isbn13: string | null;
-    title: string;
-    totalPages: number;
-    cover: string;
-    sideCover: string;
-    // 책 가로, 세로 (단위: mm)
-    width: number | null;
-    height: number | null;
-}
-
-type AddToLibraryInput = {
-    itemId: string;
-    isbn13: string | null;
-    status: string;
-    title: string;
-    totalPages?: number;
-    cover?: string;
-    size: { width: number | null; height: number | null; thickness: number | null };
-    startedAt: Date | null;
-    finishedAt: Date | null;
-    readPage: number;
-};
+import { AddToLibraryPopupProps } from "@/types/props/book";
+import { AddToLibraryInput } from "@/types/library";
 
 export default function AddToLibraryPopup({
     itemId,
@@ -49,7 +26,7 @@ export default function AddToLibraryPopup({
     sideCover,
     width,
     height,
-}: BookTypes) {
+}: AddToLibraryPopupProps) {
     const [isOpen, setIsOpen] = useState(false);
     const [startedAt, setStartedAt] = useState<Date | null>(new Date());
     const [finishedAt, setFinishedAt] = useState<Date | null>(new Date());

@@ -3,14 +3,7 @@ import { fetchYes24Items } from "@/lib/api/fetchYes24Items";
 import SectionTitle from "@/components/ui/sectionTitle";
 import CarouselSlot from "./carouselSlot";
 import CarouselSkeleton from "./carouselSkeleton";
-
-interface BookCarouselSectionProps {
-    title: string;
-    // YES24 목록 종류 (bestseller, newproductAttention, bestsellerSteady)
-    type: string;
-    // YES24 분야 번호 (없으면 국내도서 전체)
-    categoryId?: string;
-}
+import { BookCarouselSectionProps } from "@/types/props/book";
 
 async function BookCarousel({ type, categoryId }: Omit<BookCarouselSectionProps, "title">) {
     const data = await fetchYes24Items(type, categoryId);

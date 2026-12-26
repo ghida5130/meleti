@@ -1,14 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
+import { UserState } from "@/types/user";
 
-interface userStateType {
-    uid: string | null;
-    name: string | null;
-    email: string | null;
-    userImage: string | null;
-    isDemo: boolean;
-}
-
-const initialState: userStateType = {
+const initialState: UserState = {
     uid: null,
     name: null,
     email: null,

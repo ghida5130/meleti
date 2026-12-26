@@ -1,7 +1,7 @@
 import { unstable_cache } from "next/cache";
 import { requestYes24 } from "@/lib/api/requestYes24";
 import { formatPublishDate } from "@/utils/book/formatPublishDate";
-import type { Yes24ItemLookupType } from "@/app/api/books/yes24/lookup/route";
+import { Yes24ItemLookupType } from "@/types/yes24";
 
 // 도서 상세정보 보관 시간 (초) - 같은 책을 하루 동안 YES24에 다시 요청하지 않음
 const CACHE_SECONDS = 86400;

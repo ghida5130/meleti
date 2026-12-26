@@ -1,11 +1,6 @@
 // store/slices/toastSlice.ts
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-
-type ToastState = {
-    message: string;
-    type?: "success" | "error" | "info";
-    visible: boolean;
-};
+import { ToastState } from "@/types/toast";
 
 const initialState: ToastState = {
     message: "",

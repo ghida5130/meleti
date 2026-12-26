@@ -1,12 +1,7 @@
 import { useMutation, UseMutationOptions } from "@tanstack/react-query";
 import { useUserData } from "../redux/useUserData";
-import { authFetch, HttpError } from "@/lib/api/authFetch";
-
-type UploadInput = {
-    file: File;
-    fileKey?: string;
-    fields?: Record<string, string | Blob>;
-};
+import { authFetch } from "@/lib/api/authFetch";
+import { UploadInput, HttpError } from "@/types/http";
 
 export function useSecureFilePostMutation<TData>(
     url: string,

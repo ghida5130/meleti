@@ -1,6 +1,7 @@
 import { useMutation, UseMutationOptions } from "@tanstack/react-query";
 import { useUserData } from "../redux/useUserData";
-import { authFetch, HttpError } from "@/lib/api/authFetch";
+import { authFetch } from "@/lib/api/authFetch";
+import { HttpError } from "@/types/http";
 
 export function useSecurePostMutation<TData, TVariables>(
     url: string,

@@ -1,13 +1,7 @@
 "use client";
 
 import { createContext, useContext, useState, ReactNode } from "react";
-
-interface BookContextType {
-    isPopupOpen: boolean;
-    setIsPopupOpen: (isOpen: boolean) => void;
-    selectedStatus: string;
-    setSelectedStatus: (status: string) => void;
-}
+import { BookContextType } from "@/types/props/book";
 
 const BookContext = createContext<BookContextType | undefined>(undefined);
 

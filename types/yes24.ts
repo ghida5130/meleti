@@ -50,3 +50,34 @@ export interface Yes24SearchResponse {
     items: Yes24SearchResultType[];
     hasMore: boolean;
 }
+
+export interface Yes24ItemLookupType {
+    itemId: number;
+    title: string;
+    subTitle: string;
+    author: string;
+    publisher: string;
+    publishDate: string;
+    isbn13: string | null;
+    description: string;
+    cover: string;
+    sideCover: string;
+    backCover: string;
+    goodsSortNm: string;
+    link: string;
+    pages: number | null;
+    weight: number | null;
+    // 도서 크기 (단위: mm)
+    size: {
+        width: number | null;
+        height: number | null;
+        thickness: number | null;
+    };
+}
+
+export interface Yes24RelatedBooksType {
+    // 같은 작가의 다른 책
+    authorBooks: Yes24ItemsType[];
+    // 같은 분야의 베스트셀러 (분야를 알 수 없으면 전체 베스트셀러)
+    categoryBooks: Yes24ItemsType[];
+}
