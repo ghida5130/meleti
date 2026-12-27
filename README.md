@@ -2,7 +2,7 @@
 
 <img src="others/meletiLogoShadow.png" width="300" alt="Meleti 로고" />
 
-<h3>사기 전에 내 책장에 먼저 꽂아 보세요</h3>
+<h3>나만의 모바일 서재</h3>
 
 책의 실제 크기를 3D로 확인하고 내 책장에 꽂아 보는 모바일 서재
 
