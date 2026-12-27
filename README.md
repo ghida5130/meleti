@@ -1,60 +1,191 @@
-# Meleti
-
 <div align="center">
-<br>
-<img width="400" alt="meleti logo" src="https://github.com/ghida5130/image-assets/blob/main/others/meleti_logo_shadow.png">
-<br><br>
-  <img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white">
-  <img src="https://img.shields.io/badge/typescript-3178C6?style=for-the-badge&logo=typescript&logoColor=white">
-  <img src="https://img.shields.io/badge/firebase-DD2C00?style=for-the-badge&logo=firebase&logoColor=white">
+
+<img src="others/meletiLogoShadow.png" width="300" alt="Meleti 로고" />
+
+<h3>책의 실제 크기를 3D로 확인하고 내 책장에 꽂아 보는 모바일 서재</h3>
+
+도서 검색과 독서 기록, 글귀 공유도 가능합니다.
+
+<a href="https://meleti-sigma.vercel.app/"><b>Meleti 바로가기</b></a>
+
+<br />
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/book-compare.webp" width="100%" alt="두 책을 선반에 나란히 놓고 돌려 보며 크기를 비교하는 화면" /></td>
+    <td width="50%"><img src="docs/images/bookshelf.webp" width="100%" alt="3단 책장에 책 60권이 한 권씩 꽂히는 화면" /></td>
+  </tr>
+  <tr>
+    <td align="center">두 권의 크기와 두께 비교</td>
+    <td align="center">서재의 책을 꽂아 보는 3D 책장</td>
+  </tr>
+</table>
+
 </div>
 
-## 배포 링크
-- https://meleti-sigma.vercel.app/
-<br><br>
+<br />
 
-## 프로젝트 간단 소개
-- Next.js와 firebase의 firestore로 개발했으며 개인 프로젝트입니다.
-- 도서정보, 도서검색 등 도서 전반의 기능에 YES24 Open API를 활용했습니다.
-- 유저별 독서기록 기능을 제공하며 책 정보 및 구절 공유 커뮤니티 기능을 제공합니다. 관련 데이터는 firestore에서 관리합니다.
-- 도서 상세페이지에는 SEO를 적용했고 three.js로 도서를 입체적으로 확인할 수 있습니다.
-<br><br>
+## 서비스 소개
 
-## Meleti - 나만의 모바일 서재
-### 📚 서비스 소개
-- 도서 정보 조회와 검색 기능을 제공하는 홈페이지입니다.
+온라인 서점에서는 책의 크기를 숫자로 보여 주거나 신용카드와 간단히 비교해 주는 정도의 정보만 제공합니다. 서점에 직접 가지 않으면 책이 실제로 어느 정도의 크기인지 가늠하기 어려웠습니다.
 
-### 🏆 카테고리별 조회
-- 베스트셀러 등 카테고리별로 도서 조회가 가능합니다.
+책을 구매하기 전에 전체적인 형태를 입체로 확인하고 다른 책과도 비교해 보고 싶었습니다. 우리 집 책장과 비슷하게 꾸민 책장에 꽂았을 때 어떤 모습일지도 미리 볼 수 있으면 좋겠다고 생각해 Meleti를 만들었습니다.
 
-### 📖 3D 도서 미리보기
-- 책을 구매하기 전 3D로 도서를 돌려보며 디자인, 크기, 두께를 확인할 수 있습니다.
+책을 찾고 읽은 내용을 남기는 것까지 한 서비스에서 할 수 있도록 도서 검색과 독서 기록, 글귀 공유 기능도 추가했습니다.
 
-### 💬 커뮤니티 기능
-- 책에서 인상 깊은 문장이나 책 정보 등을 공유하는 커뮤니티 기능을 제공합니다.
-<br><br>
+> **로그인하지 않아도 사용해 볼 수 있습니다.**<br />
+> 로그인 화면에서 `로그인 없이 둘러보기`를 누르면 샘플 서재와 책 60권이 꽂힌 책장을 볼 수 있습니다.
 
-## 화면 구성
+<br />
 
-- 도서 상세 페이지 - 책 둘러보기, 비교하기 (모바일)
-  
-<div style="display: flex; justify-content: center;">
-<img alt="meleti book detail page" src="https://raw.githubusercontent.com/ghida5130/image-assets/refs/heads/main/comma/projects/meleti/meleti_4.webp" height="600""/>
-<img alt="meleti book compare page" src="https://raw.githubusercontent.com/ghida5130/image-assets/refs/heads/main/comma/projects/meleti/meleti_5.webp" height="600" />
-</div>
-<br><br><br>
+## 주요 기능
 
-- 메인 페이지
+### 1. 3D로 책 살펴보기
 
-<img alt="meleti main page" src="https://raw.githubusercontent.com/ghida5130/image-assets/refs/heads/main/comma/projects/meleti/meleti_1.webp" width="600" />
-<br><br><br>
+- **도서 뷰어**<br />
+  표지와 책등, 뒷면을 돌려 보며 책의 비율과 두께를 확인합니다.
+- **크기 비교**<br />
+  두 권을 나란히 세우거나 눕혀서 비교합니다. 신용카드를 옆에 세워 크기를 가늠할 수도 있습니다.
 
-- 마이 페이지
+### 2. 내 책장 꾸미기
 
-<img alt="meleti mypage" src="https://raw.githubusercontent.com/ghida5130/image-assets/refs/heads/main/comma/projects/meleti/meleti_3.webp" width="600" />
-<br><br><br>
+- **3D 책장**<br />
+  서재에 담은 책을 최대 3단 책장에 꽂고 순서를 바꿉니다.
+- **책장 재질**<br />
+  나무, 흰색, 투명 중에서 선택합니다.
 
-- 도서 상세 페이지
+### 3. 독서 기록하기
 
-<img alt="meleti book detail page" src="https://raw.githubusercontent.com/ghida5130/image-assets/refs/heads/main/comma/projects/meleti/meleti_2.webp" width="600" />
+- **나의 서재**<br />
+  읽고 싶은 책부터 다 읽은 책까지 상태별로 모아 보고 읽은 쪽수를 기록합니다.
+- **독서 통계**<br />
+  월별로 읽은 책의 수를 그래프로 확인합니다.
 
+### 4. 책 찾고 글귀 나누기
+
+- **도서 검색**<br />
+  YES24의 도서 정보를 검색하고 분야별 베스트셀러를 살펴봅니다.
+- **커뮤니티**<br />
+  인상 깊었던 문장을 남기고 다른 사람이 남긴 글귀를 읽습니다.
+
+<br />
+
+<table>
+  <tr>
+    <th width="25%">홈</th>
+    <th width="25%">도서 상세</th>
+    <th width="25%">나의 서재</th>
+    <th width="25%">독서 통계</th>
+  </tr>
+  <tr>
+    <td><img src="docs/images/home.webp" width="100%" alt="배너와 베스트셀러가 있는 홈 화면" /></td>
+    <td><img src="docs/images/detail.webp" width="100%" alt="책을 3D로 보여 주는 도서 상세 화면" /></td>
+    <td><img src="docs/images/shelf.webp" width="100%" alt="읽는 중인 책의 진행률과 서재 목록" /></td>
+    <td><img src="docs/images/user.webp" width="100%" alt="월별 독서량 그래프가 있는 마이페이지" /></td>
+  </tr>
+</table>
+
+<br />
+
+## 사용 기술
+
+기획부터 디자인, 개발, 배포까지 혼자 진행한 개인 프로젝트입니다.
+
+- **Next.js, TypeScript**<br />
+  페이지마다 필요한 렌더링 방식이 달라 선택했습니다. 홈은 하루마다 다시 생성하고 도서 상세는 검색 엔진이 읽을 수 있도록 서버에서 렌더링합니다.
+- **Three.js, React Three Fiber**<br />
+  3D 책을 컴포넌트로 만들어 뷰어와 비교 화면, 책장에서 함께 사용합니다. 화면에 변화가 있을 때만 렌더링하도록 했습니다.
+- **TanStack Query, Redux Toolkit**<br />
+  서버에서 받아 온 데이터는 TanStack Query로, 로그인한 사용자와 알림 같은 화면의 상태는 Redux로 관리합니다.
+- **Firebase**<br />
+  데이터베이스와 소셜 로그인, 이미지 저장에 사용합니다. 데이터는 서버를 거쳐서만 읽고 쓰도록 했습니다.
+- **Jest, Lighthouse CI**<br />
+  PR을 올리면 테스트를 실행하고 도서 상세 페이지의 모바일 성능을 측정합니다.
+
+### 서비스 구조
+
+```mermaid
+flowchart LR
+    U[사용자] --> P[Next.js 화면]
+    P --> A[Next.js API]
+    A --> F[(Firebase)]
+    A --> Y[YES24 Open API]
+    A --> K[카카오 로그인]
+    P --> G[Google, GitHub 로그인]
+```
+
+### 폴더 구조
+
+```text
+app/          페이지와 API
+components/   화면을 구성하는 컴포넌트
+hooks/        데이터 조회와 책장 편집
+lib/          인증, 외부 API, 데이터베이스 처리
+utils/        두께 계산 등 공통 함수
+docs/         환경 설정과 구현 기록
+```
+
+<br />
+
+## 개발하면서 고민한 부분
+
+- **책 60권을 꽂은 책장이 열릴 때 화면이 멈추는 문제**<br />
+  가려진 면의 이미지는 불러오지 않고 나머지는 여러 프레임에 나눠 처리했습니다. 가장 긴 프레임이 723ms에서 27ms로 줄었습니다.
+- **실제와 다른 책 두께**<br />
+  도서 API의 두께 값이 실제보다 큰 경우가 많아 책등 이미지의 비율로 두께를 계산했습니다.
+- **서비스 규모에 맞는 로그인 방식**<br />
+  JWT의 토큰 재발급 과정이 서비스 규모에 비해 복잡해 서버 세션으로 변경했습니다.
+
+원인을 찾은 과정과 선택한 이유는 [문제 해결 기록](docs/problemSolving.md)에 정리했습니다. 닉네임 중복 방지나 회원 탈퇴 등 서버 쪽 구현은 [서버 구현 정리](docs/serverNotes.md)에 있습니다.
+
+<br />
+
+## AI 활용
+
+구현과 테스트 작성에 Claude를 활용했습니다. 어떤 기능을 만들고 어디까지 적용할지는 직접 결정했습니다.
+
+- **작업 규칙 정하기**<br />
+  AI가 기존 구조와 다른 코드를 만들거나 요청하지 않은 부분까지 수정하지 않도록 [AGENTS.md](AGENTS.md)에 규칙을 적어 두었습니다.
+- **결과를 확인하고 적용하기**<br />
+  성능은 수정 전후를 측정해 비교했습니다. 수치가 좋아져도 화면이 어색해지는 방법은 적용하지 않았습니다.
+- **구현한 이유 남기기**<br />
+  나중에 코드를 수정할 때 필요한 조건과 선택한 이유를 `docs`에 기록했습니다.
+
+<br />
+
+## 실행 방법
+
+Node.js 20과 Firebase 프로젝트, YES24 Open API 키가 필요합니다.
+
+**1. 저장소를 받고 패키지를 설치합니다.**
+
+```bash
+git clone https://github.com/ghida5130/meleti.git
+cd meleti
+npm ci
+```
+
+**2. 환경 변수 파일을 만들고 값을 입력합니다.**
+
+```bash
+cp .env.example .env.local
+```
+
+각 변수에 넣을 값은 [로컬 환경 변수](docs/localEnvironment.md)에 정리했습니다.
+
+**3. 개발 서버를 실행합니다.**
+
+```bash
+npm run dev
+```
+
+브라우저에서 `http://localhost:3000`으로 접속합니다. 테스트는 `npm test`로 실행합니다.
+
+<br />
+
+## 추가하고 싶은 기능
+
+- **실제 책장 크기 입력**<br />
+  지금은 꽂힌 책에 맞춰 책장의 크기가 정해집니다. 집에 있는 책장의 치수를 입력해 책이 들어가는지 확인할 수 있도록 하고 싶습니다.
+- **저사양 기기에서의 성능 확인**<br />
+  지금까지는 개발 환경에서만 측정해 실제 모바일 기기에서도 책장의 성능을 확인할 필요가 있습니다.
